@@ -1,867 +1,866 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maths Première – Exercices, Contrôles et Bac blanc</title>
-<script type="1b4370964761b97e2c69c8e0-text/javascript">
-/* Détecteur d'erreurs : placé tout en haut pour toujours fonctionner */
-window.__ok = false;
-function __showErr(msg){
-  try{
-    var d = document.getElementById("errbox");
-    if(!d){ d = document.createElement("div"); d.id = "errbox";
-      d.style.cssText = "background:#fee2e2;color:#991b1b;border:2px solid #dc2626;padding:14px;margin:12px;border-radius:10px;font:15px sans-serif;";
-      (document.body || document.documentElement).appendChild(d); }
-    d.innerHTML = "<b>Erreur :</b> " + msg + "<br><small>Envoie une capture de ce message pour que je corrige.</small>";
-  }catch(e){}
+<title>Maths Première – Exercices, Contrôles, Bac blanc</title>
+<script type="cca582d4044a6fe8941ae2f3-text/javascript">
+window.APP_OK = false;
+function showErr(m) {
+  var host = document.body || document.documentElement;
+  var b = document.getElementById("errbox");
+  if (!b) {
+    b = document.createElement("div");
+    b.id = "errbox";
+    b.style.cssText = "background:#fee2e2;color:#991b1b;border:2px solid #dc2626;padding:14px;margin:14px;border-radius:12px;font:15px sans-serif;";
+    host.insertBefore(b, host.firstChild);
+  }
+  b.innerHTML += "<div><b>Erreur :</b> " + m + "</div>";
 }
-window.onerror = function(m, s, l){ __showErr(m + " (ligne " + l + ")"); };
-setTimeout(function(){ if(!window.__ok){ __showErr("Le programme ne s'est pas lancé. Recharge la page. Si ce message reste, le fichier est peut-être incomplet."); } }, 5000);
+window.onerror = function (msg, src, line) { showErr(msg + " (ligne " + line + ")"); };
+setTimeout(function () {
+  if (!window.APP_OK) { showErr("le programme du site ne s’est pas lancé. Vérifie sur GitHub que le fichier index.html se termine bien par &lt;/html&gt; (le fichier est peut-être incomplet)."); }
+}, 4000);
 </script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f3f4fb;color:#1e1b4b;line-height:1.55}
-header{background:linear-gradient(120deg,#4338ca,#7c3aed);color:#fff;padding:14px 20px 10px;box-shadow:0 4px 18px rgba(79,70,229,.25)}
-.brand{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:800}
-.logo{background:#fff;color:#4338ca;width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:24px}
-.brand small{font-weight:500;opacity:.8;font-size:14px}
-#tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-#tabs button{border:0;background:rgba(255,255,255,.16);color:#fff;padding:9px 16px;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer}
-#tabs button.on{background:#fff;color:#4338ca}
-#chaps{display:flex;gap:8px;overflow-x:auto;padding:12px 20px;background:#fff;border-bottom:1px solid #e5e7eb}
-#chaps button{flex:0 0 auto;border:1px solid #c7d2fe;background:#eef2ff;color:#3730a3;padding:7px 13px;border-radius:999px;font-size:14px;cursor:pointer;font-weight:600}
-#chaps button.on{background:#4338ca;color:#fff;border-color:#4338ca}
-main{max-width:980px;margin:0 auto;padding:20px}
-h2{margin:6px 0 4px}
-.sub{color:#6b7280;margin:0 0 14px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#f3f4fa;color:#1e1b4b;line-height:1.55}
+header{background:linear-gradient(120deg,#4338ca,#7c3aed);color:#fff;padding:14px 18px 10px;box-shadow:0 4px 18px rgba(67,56,202,.25)}
+.top{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:12px;background:#fff;color:#4338ca;font-weight:800;font-size:26px;display:flex;align-items:center;justify-content:center}
+.top b{font-size:22px}.top span{opacity:.8;margin-left:6px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+nav button{border:0;border-radius:999px;padding:9px 16px;font-size:15px;font-weight:700;background:rgba(255,255,255,.16);color:#fff;cursor:pointer}
+nav button.on{background:#fff;color:#4338ca}
+main{max-width:1000px;margin:0 auto;padding:18px}
+.chaps{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px}
+.chaps button{flex:0 0 auto;border:1px solid #c7d2fe;background:#fff;color:#3730a3;border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer}
+.chaps button.on{background:#4338ca;color:#fff;border-color:#4338ca}
+h1{font-size:22px;margin:6px 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.card{background:#fff;border-radius:14px;padding:14px;border:1px solid #e5e7eb;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.04);transition:.15s}
-.card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(67,56,202,.15)}
-.card b{display:block;margin-bottom:4px}
-.card .t{color:#4b5563;font-size:14px}
-.card.done{border-color:#22c55e;background:#f0fdf4}
-.lv{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;margin-top:6px}
-.l1{background:#dcfce7;color:#166534}.l2{background:#dbeafe;color:#1e40af}.l3{background:#ffedd5;color:#9a3412}.l4{background:#fee2e2;color:#991b1b}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
-.btn{border:0;background:#4338ca;color:#fff;padding:9px 15px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer}
-.btn.g{background:#e0e7ff;color:#3730a3}
-.btn.v{background:#16a34a}
-.btn.o{background:#ea580c}
-.prog{height:8px;background:#e5e7eb;border-radius:9px;overflow:hidden;flex:1;min-width:120px}
-.prog i{display:block;height:100%;background:#22c55e}
-.sheet{background:#fff;border-radius:14px;padding:26px;border:1px solid #e5e7eb;box-shadow:0 4px 14px rgba(0,0,0,.05)}
-.head{text-align:center;border-bottom:2px solid #1e1b4b;padding-bottom:12px;margin-bottom:16px}
-.head h2{margin:0}
-.head p{margin:3px 0;color:#374151}
-.exo{margin:18px 0;padding-top:6px}
-.exo h3{margin:0 0 6px;font-size:17px}
-.corr{background:#f0fdf4;border-left:4px solid #22c55e;padding:10px 14px;border-radius:8px;margin-top:10px}
-ol{padding-left:22px}
-li{margin:5px 0}
-.c{text-align:center;margin:8px 0;font-size:17px}
-.f{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;margin:0 2px;line-height:1.2}
-.f>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
-table.tv{border-collapse:collapse;margin:10px 0;font-size:15px}
-table.tv td{border:1px solid #9ca3af;padding:4px 9px;text-align:center;min-width:28px}
-table.tv td:first-child{font-weight:700;background:#f9fafb}
+.card{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 8px rgba(30,27,75,.08);cursor:pointer;border:2px solid transparent}
+.card:hover{border-color:#a5b4fc}
+.card .num{font-weight:800;color:#4338ca}.card .tt{margin:4px 0 8px;font-size:14px}
+.lv{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
+.l1{background:#dcfce7;color:#166534}.l2{background:#e0f2fe;color:#075985}.l3{background:#fef3c7;color:#92400e}.l4{background:#fee2e2;color:#991b1b}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{border:1px solid #c7d2fe;background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;font-size:13px}
+.chip.on{background:#eef2ff;border-color:#4338ca;font-weight:700}
+.prog{height:10px;background:#e0e7ff;border-radius:99px;overflow:hidden;margin:4px 0 14px}.prog div{height:100%;background:#22c55e}
+.btn{border:0;border-radius:10px;padding:9px 15px;background:#4338ca;color:#fff;font-weight:700;font-size:14px;cursor:pointer;margin:4px 4px 4px 0}
+.btn.ghost{background:#eef2ff;color:#3730a3}.btn:disabled{opacity:.4}
+.bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.paper{background:#fff;border-radius:14px;padding:22px;box-shadow:0 2px 12px rgba(30,27,75,.1)}
+.paper h2{text-align:center;margin:8px 0 4px}.c{text-align:center;margin-top:0}
+.hd{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:#4b5563}
+.exo{border-top:1px solid #e5e7eb;padding-top:12px;margin-top:16px}
+.exo h3{font-size:17px;margin:0 0 6px}
+.cor{background:#f0fdf4;border-left:4px solid #22c55e;border-radius:8px;padding:10px 14px;margin-top:8px}
+.cor h4{margin:0 0 4px;color:#166534}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;margin:0 2px}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+.v{display:inline-block;position:relative;padding-top:.35em}
+.v:before{content:"→";position:absolute;top:-.45em;left:0;right:0;text-align:center;font-size:.75em}
+table.st{border-collapse:collapse;margin:8px 0;font-size:14px}
+table.st td,table.st th{border:1px solid #c7d2fe;padding:4px 9px;text-align:center}
+table.st th{background:#eef2ff}
 pre{background:#1e1b4b;color:#e0e7ff;padding:12px;border-radius:10px;overflow-x:auto;font-size:14px}
-svg{max-width:100%;height:auto;display:block;margin:8px auto}
-#chrono{font-weight:800;font-size:18px;color:#4338ca;min-width:80px}
-.rev label{display:inline-flex;gap:6px;align-items:center;background:#fff;border:1px solid #e5e7eb;padding:8px 12px;border-radius:10px;margin:4px;cursor:pointer}
-select{padding:8px;border-radius:8px;font-size:15px}
-footer{text-align:center;color:#6b7280;font-size:13px;padding:24px}
-@media print{header,#chaps,.bar,.noprint,footer{display:none!important}.sheet{border:0;box-shadow:none}main{padding:0}}
+.chr{font-weight:800;color:#b91c1c;margin-left:8px}
+.warn{color:#991b1b}
+.box{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(30,27,75,.08);margin-bottom:14px}
+.box label{display:inline-flex;align-items:center;gap:6px;margin:4px 14px 4px 0;cursor:pointer}
+footer{text-align:center;color:#6b7280;font-size:13px;padding:20px}
+@media print{header,.noprint,.chaps,footer{display:none!important}body{background:#fff}.paper{box-shadow:none;padding:0}.cor{display:none!important}}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><div class="logo">Σ</div>Maths Première <small>Spécialité</small></div>
-  <div id="tabs">
-    <button data-act="tab" data-v="ex">📝 Exercices</button>
-    <button data-act="tab" data-v="ct">🧪 Contrôles</button>
-    <button data-act="tab" data-v="cb">📋 Contrôles blancs</button>
-    <button data-act="tab" data-v="rev">🎓 Révision / Bac blanc</button>
-  </div>
+  <div class="top"><div class="logo">Σ</div><div><b>Maths Première</b><span>Spécialité</span></div></div>
+  <nav id="tabs"></nav>
 </header>
-<div id="chaps"></div>
-<main id="app">Chargement…</main>
-<footer>Maths Première – exercices et contrôles avec corrigés détaillés.</footer>
+<main id="app"><p>Chargement… (version 4)</p></main>
+<footer>Maths Première – version 4 – exercices et contrôles avec corrigés détaillés.</footer>
 
-<script type="1b4370964761b97e2c69c8e0-text/javascript">
-"use strict";
-/* ========== OUTILS ========== */
-function rng(seed){
-  var s = seed >>> 0;
-  function r(){ s = (s + 0x6D2B79F5) >>> 0; var t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
-  return {
-    f: r,
-    i: function(a, b){ return a + Math.floor(r() * (b - a + 1)); },
-    p: function(arr){ return arr[Math.floor(r() * arr.length)]; },
-    nz: function(a, b){ var v = 0, k = 0; while(v === 0 && k < 50){ v = a + Math.floor(r() * (b - a + 1)); k++; } return v === 0 ? 1 : v; }
-  };
+<script type="cca582d4044a6fe8941ae2f3-text/javascript">
+/* ================= OUTILS ================= */
+function Rnd(seed) {
+  var s = (Math.abs(Math.floor(seed)) % 2147483646) + 1;
+  var r = {};
+  r.f = function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483647; };
+  r.i = function (a, b) { return a + Math.floor(r.f() * (b - a + 1)); };
+  r.p = function (A) { return A[Math.floor(r.f() * A.length)]; };
+  r.nz = function (a, b) { var x = 0; while (x === 0) { x = r.i(a, b); } return x; };
+  r.s = function () { return r.f() < 0.5 ? -1 : 1; };
+  return r;
 }
-function gcd(a, b){ a = Math.abs(a); b = Math.abs(b); while(b){ var t = b; b = a % b; a = t; } return a || 1; }
-function z(x){
-  if(Math.abs(x) < 1e-12) return "0";
-  var v = Math.round(x * 10000) / 10000;
-  var s = Math.abs(v).toFixed(4);
-  s = s.replace(/0+$/, "").replace(/\.$/, "").replace(".", ",");
-  return (v < 0 ? "−" : "") + s;
+function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = b; b = a % b; a = t; } return a; }
+function N(n) { return n < 0 ? "−" + (-n) : "" + n; }
+function P(n) { return n < 0 ? "(" + N(n) + ")" : N(n); }
+function D(x, k) {
+  var s = x.toFixed(k);
+  if (s.indexOf(".") >= 0) { s = s.replace(/0+$/, "").replace(/\.$/, ""); }
+  if (s === "-0") { s = "0"; }
+  return s.replace("-", "−").replace(".", ",");
 }
-function sg(x){ return x < 0 ? " − " + z(-x) : " + " + z(x); }
-function FS(a, b){ return '<span class="f"><span>' + a + '</span><span>' + b + '</span></span>'; }
-function F(a, b){
-  if(b < 0){ a = -a; b = -b; }
-  var g = gcd(a, b); a = a / g; b = b / g;
-  if(b === 1) return z(a);
-  return (a < 0 ? "−" : "") + FS(Math.abs(a), b);
+function fr(a, b) { return "<span class='fr'><span>" + a + "</span><span>" + b + "</span></span>"; }
+function F(n, d) {
+  if (d < 0) { n = -n; d = -d; }
+  var g = gcd(n, d) || 1; n = n / g; d = d / g;
+  if (d === 1) { return N(n); }
+  return (n < 0 ? "−" : "") + fr(Math.abs(n), d);
 }
-function sq(n){
-  if(n < 0) return "?";
-  var k = 1, m = n;
-  for(var i = 2; i * i <= m; i++){ while(m % (i * i) === 0){ m = m / (i * i); k = k * i; } }
-  if(m === 1) return "" + k;
+function piF(n, d) {
+  if (d < 0) { n = -n; d = -d; }
+  if (n === 0) { return "0"; }
+  var g = gcd(n, d); n = n / g; d = d / g;
+  var a = Math.abs(n), sg = n < 0 ? "−" : "";
+  var top = (a === 1 ? "" : a) + "π";
+  if (d === 1) { return sg + top; }
+  return sg + fr(top, d);
+}
+function poly(cs, v) {
+  v = v || "x";
+  var n = cs.length - 1, o = "";
+  for (var k = 0; k <= n; k++) {
+    var c = cs[k], d = n - k;
+    if (c === 0) { continue; }
+    var a = Math.abs(c);
+    var b = d === 0 ? "" + a : (a === 1 ? "" : a) + v + (d > 1 ? "<sup>" + d + "</sup>" : "");
+    if (o === "") { o = (c < 0 ? "−" : "") + b; } else { o += (c < 0 ? " − " : " + ") + b; }
+  }
+  return o === "" ? "0" : o;
+}
+function terms(T) {
+  var o = "";
+  for (var i = 0; i < T.length; i++) {
+    var c = T[i][0], v = T[i][1];
+    if (c === 0) { continue; }
+    var a = Math.abs(c);
+    var b = v === "" ? "" + a : (a === 1 ? "" : a) + v;
+    if (o === "") { o = (c < 0 ? "−" : "") + b; } else { o += (c < 0 ? " − " : " + ") + b; }
+  }
+  return o === "" ? "0" : o;
+}
+function lin(a, v) { v = v || "x"; return a === 0 ? v : (a > 0 ? v + " − " + a : v + " + " + (-a)); }
+function fac(r, v) { return r === 0 ? (v || "x") : "(" + lin(r, v) + ")"; }
+function sq(a, v) { return a === 0 ? (v || "x") + "²" : "(" + lin(a, v) + ")²"; }
+function cf(a) { return a === 1 ? "" : (a === -1 ? "−" : N(a)); }
+function ex(e) { return "e<sup>" + e + "</sup>"; }
+function ce(c, e) { return cf(c) + ex(e); }
+function V(s) { return "<span class='v'>" + s + "</span>"; }
+function sb(n, nm) { return (nm || "u") + "<sub>" + n + "</sub>"; }
+function sqrtS(n) {
+  if (n === 0) { return "0"; }
+  var k = Math.floor(Math.sqrt(n));
+  while (k > 1 && n % (k * k) !== 0) { k--; }
+  var m = n / (k * k);
+  if (m === 1) { return "" + k; }
   return (k === 1 ? "" : k) + "√" + m;
 }
-function pl(cs, v){
-  v = v || "x";
-  var d = cs.length - 1, s = "";
-  for(var i = 0; i < cs.length; i++){
-    var c = cs[i], p = d - i;
-    if(c === 0) continue;
-    var a = Math.abs(c), t;
-    var vp = p === 0 ? "" : (p === 1 ? v : v + "<sup>" + p + "</sup>");
-    if(p === 0) t = z(a); else t = (a === 1 ? "" : z(a)) + vp;
-    if(s === "") s = (c < 0 ? "−" : "") + t; else s += (c < 0 ? " − " : " + ") + t;
-  }
-  return s === "" ? "0" : s;
-}
-function li(r, v){ v = v || "x"; if(r === 0) return v; return "(" + v + (r > 0 ? " − " + z(r) : " + " + z(-r)) + ")"; }
-function ol(a){ return "<ol><li>" + a.join("</li><li>") + "</li></ol>"; }
-function C(s){ return '<div class="c">' + s + '</div>'; }
-function iv(a, b, oa, ob){ return (oa ? "]" : "[") + a + " ; " + b + (ob ? "[" : "]"); }
-function ex(s){ return "e<sup>" + s + "</sup>"; }
+function Q(A) { var h = "<ol>"; for (var i = 0; i < A.length; i++) { h += "<li>" + A[i] + "</li>"; } return h + "</ol>"; }
+function sortN(A) { return A.slice().sort(function (a, b) { return a - b; }); }
 
-/* Tableau de signes automatique */
-function signTab(pts, labs, facs, totName, poles){
-  poles = poles || [];
-  var n = pts.length, h = '<table class="tv"><tr><td>x</td><td>−∞</td>';
-  for(var i = 0; i < n; i++) h += "<td></td><td>" + labs[i] + "</td>";
+/* tableau de signes */
+function stable(pts, rows) {
+  var h = "<table class='st'><tr><th>x</th><td>−∞</td>";
+  for (var i = 0; i < pts.length; i++) { h += "<td></td><td>" + N(pts[i]) + "</td>"; }
   h += "<td></td><td>+∞</td></tr>";
-  function tp(j){ if(j === 0) return pts[0] - 1; if(j === n) return pts[n - 1] + 1; return (pts[j - 1] + pts[j]) / 2; }
-  function row(name, fn, isTot){
-    var r = "<tr><td>" + name + "</td><td></td>";
-    for(var j = 0; j <= n; j++){
-      var v = fn(tp(j));
-      r += "<td>" + (v > 0 ? "+" : "−") + "</td>";
-      if(j < n){
-        var p = pts[j], cell = "";
-        if(isTot && poles.indexOf(p) >= 0) cell = "‖";
-        else if(Math.abs(fn(p)) < 1e-9) cell = "0";
-        r += "<td>" + cell + "</td>";
+  for (var r = 0; r < rows.length; r++) {
+    var R = rows[r];
+    h += "<tr><th>" + R.l + "</th><td></td>";
+    for (var k = 0; k <= pts.length; k++) {
+      var lo = k === 0 ? null : pts[k - 1], hi = k === pts.length ? null : pts[k];
+      var m = lo === null ? (hi === null ? 0 : hi - 1) : (hi === null ? lo + 1 : (lo + hi) / 2);
+      h += "<td>" + (R.f(m) > 0 ? "+" : "−") + "</td>";
+      if (k < pts.length) {
+        var p = pts[k], cell = "";
+        if (R.p && R.p.indexOf(p) >= 0) { cell = "||"; } else if (R.z.indexOf(p) >= 0) { cell = "0"; }
+        h += "<td>" + cell + "</td>";
       }
     }
-    return r + "<td></td></tr>";
+    h += "<td></td></tr>";
   }
-  for(var k = 0; k < facs.length; k++) h += row(facs[k].n, facs[k].f, false);
-  h += row(totName, function(x){ var p = 1; for(var k = 0; k < facs.length; k++) p *= facs[k].f(x); return p; }, true);
   return h + "</table>";
 }
-/* Tableau de variations : xs (bornes), sg (signes de f'), vals (valeurs de f) */
-function varTab(xs, sgs, vals, fn){
-  fn = fn || "f";
-  var h = '<table class="tv"><tr><td>x</td>';
-  for(var i = 0; i < xs.length; i++){ h += "<td>" + xs[i] + "</td>"; if(i < xs.length - 1) h += "<td></td>"; }
-  h += "</tr><tr><td>" + fn + "′(x)</td>";
-  for(i = 0; i < xs.length; i++){ var b = (i > 0 && i < xs.length - 1) ? "0" : ""; h += "<td>" + b + "</td>"; if(i < xs.length - 1) h += "<td>" + sgs[i] + "</td>"; }
-  h += "</tr><tr><td>" + fn + "</td>";
-  for(i = 0; i < xs.length; i++){ h += "<td>" + (vals[i] || "") + "</td>"; if(i < xs.length - 1) h += "<td style='font-size:20px'>" + (sgs[i] === "+" ? "↗" : "↘") + "</td>"; }
+/* ensemble solution d'une inéquation de signe */
+function solSet(pts, f, want, cl) {
+  var L = [];
+  for (var k = 0; k <= pts.length; k++) {
+    var lo = k === 0 ? null : pts[k - 1], hi = k === pts.length ? null : pts[k];
+    var m = lo === null ? (hi === null ? 0 : hi - 1) : (hi === null ? lo + 1 : (lo + hi) / 2);
+    if (f(m) * want > 0) {
+      var it = { lo: lo, hi: hi, lc: lo !== null && cl.indexOf(lo) >= 0, hc: hi !== null && cl.indexOf(hi) >= 0 };
+      var last = L.length ? L[L.length - 1] : null;
+      if (last && last.hi !== null && last.hi === lo && it.lc) { last.hi = hi; last.hc = it.hc; } else { L.push(it); }
+    }
+  }
+  var out = [];
+  for (var j = 0; j < L.length; j++) {
+    var I = L[j];
+    var a = I.lo === null ? "]−∞ ; " : (I.lc ? "[" : "]") + N(I.lo) + " ; ";
+    var b = I.hi === null ? "+∞[" : N(I.hi) + (I.hc ? "]" : "[");
+    out.push(a + b);
+  }
+  return out.length ? out.join(" ∪ ") : "∅";
+}
+/* tableau de variations */
+function vtab(xs, sg, vals, fn) {
+  var i, h = "<table class='st'><tr><th>x</th>";
+  for (i = 0; i < xs.length; i++) { h += "<td>" + xs[i] + "</td>"; if (i < xs.length - 1) { h += "<td></td>"; } }
+  h += "</tr><tr><th>" + fn + "′(x)</th>";
+  for (i = 0; i < xs.length; i++) { h += "<td>" + (i > 0 && i < xs.length - 1 ? "0" : "") + "</td>"; if (i < xs.length - 1) { h += "<td>" + sg[i] + "</td>"; } }
+  h += "</tr><tr><th>" + fn + "</th>";
+  for (i = 0; i < xs.length; i++) { h += "<td>" + (vals[i] || "") + "</td>"; if (i < xs.length - 1) { h += "<td>" + (sg[i] === "+" ? "↗" : "↘") + "</td>"; } }
   return h + "</tr></table>";
 }
-/* Petit traceur de courbes */
-function plot(fs, x0, x1, y0, y1){
-  var W = 380, H = 280;
-  function X(x){ return (x - x0) / (x1 - x0) * W; }
-  function Y(y){ return H - (y - y0) / (y1 - y0) * H; }
-  var s = '<svg viewBox="-20 -10 ' + (W + 40) + ' ' + (H + 30) + '" width="420">';
-  for(var gx = Math.ceil(x0); gx <= x1; gx++) s += '<line x1="' + X(gx) + '" y1="0" x2="' + X(gx) + '" y2="' + H + '" stroke="#eef" />';
-  for(var gy = Math.ceil(y0); gy <= y1; gy++) s += '<line x1="0" y1="' + Y(gy) + '" x2="' + W + '" y2="' + Y(gy) + '" stroke="#eef" />';
-  s += '<line x1="0" y1="' + Y(0) + '" x2="' + W + '" y2="' + Y(0) + '" stroke="#333" />';
-  s += '<line x1="' + X(0) + '" y1="0" x2="' + X(0) + '" y2="' + H + '" stroke="#333" />';
-  s += '<text x="' + (X(1) - 3) + '" y="' + (Y(0) + 14) + '" font-size="11">1</text><text x="' + (X(0) - 12) + '" y="' + (Y(1) + 4) + '" font-size="11">1</text>';
-  var cols = ["#4338ca", "#dc2626", "#16a34a"];
-  for(var k = 0; k < fs.length; k++){
-    var d = "", pen = false;
-    for(var i = 0; i <= 400; i++){
-      var x = x0 + (x1 - x0) * i / 400, y = fs[k].f(x);
-      if(!isFinite(y) || y > y1 + 2 || y < y0 - 2){ pen = false; continue; }
-      d += (pen ? "L" : "M") + X(x).toFixed(1) + " " + Y(y).toFixed(1) + " "; pen = true;
-    }
-    s += '<path d="' + d + '" fill="none" stroke="' + cols[k] + '" stroke-width="2" />';
-    s += '<text x="' + (W - 40) + '" y="' + (14 + 16 * k) + '" fill="' + cols[k] + '" font-size="14" font-weight="bold">' + fs[k].n + '</text>';
+
+/* ================= CH1 : SECOND DEGRÉ ================= */
+function d2_res(R, L) {
+  if (L >= 2 && R.i(0, 4) === 0) {
+    var b0 = R.i(-4, 4), c0 = Math.floor(b0 * b0 / 4) + R.i(1, 4), A = R.p([1, 2, -1]);
+    var cz = [A, A * b0, A * c0], dz = cz[1] * cz[1] - 4 * cz[0] * cz[2];
+    return { t: "Résolution d’une équation", q: "<p>Résoudre dans ℝ l’équation " + poly(cz) + " = 0.</p>",
+      c: "<p>a = " + N(cz[0]) + ", b = " + N(cz[1]) + ", c = " + N(cz[2]) + ".</p><p>Δ = b² − 4ac = " + P(cz[1]) + "² − 4 × " + P(cz[0]) + " × " + P(cz[2]) + " = " + N(dz) + ".</p><p>Δ &lt; 0 donc l’équation n’a aucune solution réelle : <b>S = ∅</b>.</p>" };
   }
-  return s + "</svg>";
-}
-
-/* ========== CHAPITRE 1 : SECOND DEGRÉ ========== */
-function g_reso(R, L){
-  var a = L === 1 ? 1 : R.nz(-3, 3), r1 = R.i(-6, 5), r2 = R.i(r1 + 1, 7);
-  var b = -a * (r1 + r2), c = a * r1 * r2, D = b * b - 4 * a * c, sD = Math.abs(a * (r1 - r2));
-  var q = ["Calculer le discriminant Δ de f(x) = " + pl([a, b, c]) + ".", "Résoudre dans ℝ l'équation f(x) = 0."];
-  var co = ["Δ = b² − 4ac = " + z(b) + "² − 4 × " + z(a) + " × " + z(c) + " = " + D + ".",
-    "Δ > 0 donc deux solutions : x₁ = " + FS("−b − √Δ", "2a") + " = " + FS(z(-b) + " − " + sD, z(2 * a)) + " et x₂ = " + FS(z(-b) + " + " + sD, z(2 * a)) + ". Donc S = {" + z(r1) + " ; " + z(r2) + "}."];
-  if(L >= 2){ q.push("En déduire la forme factorisée de f(x)."); co.push("f(x) = " + (a === 1 ? "" : a === -1 ? "−" : z(a)) + li(r1) + li(r2) + "."); }
-  if(L >= 3){
-    q.push("Dresser le tableau de signes de f(x).");
-    co.push("f est du signe de a = " + z(a) + " à l'extérieur des racines :" + signTab([r1, r2], [z(r1), z(r2)], [{n: "x " + sg(-r1), f: function(x){ return x - r1; }}, {n: "x " + sg(-r2), f: function(x){ return x - r2; }}, {n: "a = " + z(a), f: function(){ return a; }}], "f(x)"));
+  var a = L < 2 ? 1 : R.p([1, -1, 2, -2, 3]), r1 = R.i(-6, 4), r2 = r1 + R.i(1, 6);
+  var cs = [a, -a * (r1 + r2), a * r1 * r2], b = cs[1], c = cs[2], dl = b * b - 4 * a * c, s = Math.abs(a) * (r2 - r1);
+  var x1 = (-b - s) / (2 * a), x2 = (-b + s) / (2 * a);
+  var f = function (x) { return a * (x - r1) * (x - r2); };
+  var qs = ["Calculer le discriminant Δ.", "Résoudre l’équation f(x) = 0.", "Donner la forme factorisée de f(x)."];
+  var cc =["Δ = b² − 4ac = " + P(b) + "² − 4 × " + P(a) + " × " + P(c) + " = <b>" + dl + "</b>.",
+    "Δ &gt; 0 : deux solutions.<br>x<sub>1</sub> = " + fr("−b − √Δ", "2a") + " = " + fr(N(-b) + " − " + s, N(2 * a)) + " = " + N(x1) + " et x<sub>2</sub> = " + fr("−b + √Δ", "2a") + " = " + fr(N(-b) + " + " + s, N(2 * a)) + " = " + N(x2) + ".<br><b>S = {" + N(r1) + " ; " + N(r2) + "}</b>",
+    "f(x) = a(x − x<sub>1</sub>)(x − x<sub>2</sub>) = <b>" + cf(a) + fac(r1) + fac(r2) + "</b>."];
+  if (L >= 3) {
+    var w = R.s();
+    qs.push("Résoudre l’inéquation f(x) " + (w > 0 ? "≥" : "&lt;") + " 0 à l’aide d’un tableau de signes.");
+    cc.push("Un trinôme est du signe de a (ici a " + (a > 0 ? "&gt;" : "&lt;") + " 0) à l’extérieur des racines." + stable([r1, r2], [{ l: "f(x)", f: f, z: [r1, r2] }]) + "<b>S = " + solSet([r1, r2], f, w, w > 0 ? [r1, r2] : []) + "</b>");
   }
-  if(L >= 4){
-    q.push("Résoudre l'inéquation f(x) ≤ 0.");
-    co.push(a > 0 ? "f(x) ≤ 0 entre les racines : S = " + iv(z(r1), z(r2)) + "." : "f(x) ≤ 0 à l'extérieur des racines : S = ]−∞ ; " + z(r1) + "] ∪ [" + z(r2) + " ; +∞[.");
+  return { t: "Discriminant et factorisation", q: "<p>Soit f la fonction définie sur ℝ par f(x) = " + poly(cs) + ".</p>" + Q(qs), c: Q(cc) };
+}
+function d2_bic(R, L) {
+  var k = R.i(1, 3), Y1 = k * k, four = L >= 4 && R.i(0, 1) === 1;
+  var j = four ? (k === 1 ? R.i(2, 3) : 1) : 0;
+  var Y2 = four ? j * j : -R.i(1, 5);
+  var a = L < 2 ? 1 : R.p([1, 2, 3]);
+  var cs = [a, -a * (Y1 + Y2), a * Y1 * Y2], dl = cs[1] * cs[1] - 4 * a * cs[2], s = Math.abs(a * (Y1 - Y2));
+  var sol = four ? sortN([-k, k, -j, j]) : [-k, k];
+  var c2 = "x² = " + Y1 + " ⇔ x = " + k + " ou x = " + N(-k) + ".<br>";
+  c2 += Y2 < 0 ? "x² = " + N(Y2) + " est impossible car un carré est positif.<br>" : "x² = " + Y2 + " ⇔ x = " + j + " ou x = " + N(-j) + ".<br>";
+  c2 += "<b>S = {" + sol.map(N).join(" ; ") + "}</b>";
+  return { t: "Équation bicarrée",
+    q: "<p>On veut résoudre dans ℝ l’équation bicarrée (E) : " + poly([a, 0, cs[1], 0, cs[2]]) + " = 0.</p>" + Q(["On pose y = x². Écrire l’équation vérifiée par y, puis factoriser le polynôme en y obtenu.", "En déduire l’ensemble des solutions de (E)."]),
+    c: Q(["Avec y = x², (E) devient " + poly(cs, "y") + " = 0.<br>Δ = " + P(cs[1]) + "² − 4 × " + a + " × " + P(cs[2]) + " = " + dl + "; √Δ = " + s + ".<br>Racines : y<sub>1</sub> = " + N(Y1) + " et y<sub>2</sub> = " + N(Y2) + ".<br>Factorisation : " + poly(cs, "y") + " = <b>" + cf(a) + fac(Y1, "y") + fac(Y2, "y") + "</b>.", c2]) };
+}
+function d2_pos(R, L) {
+  var m = R.p([1, 2, 3]), d = R.p([-1, -2, 1, 2]), r1, r2;
+  do { r1 = R.i(-3, 3); r2 = r1 + R.i(1, 4); } while (r1 === d || r2 === d);
+  var al = m * (r1 + r2 - d), be = -m * r1 * r2, Nc = [-m, m * (r1 + r2), -m * r1 * r2];
+  var fx = fr(poly([al, be]), lin(d));
+  var num = function (x) { return -m * (x - r1) * (x - r2); };
+  var qf = function (x) { return num(x) / (x - d); };
+  var pts = sortN([r1, r2, d]);
+  var dl = Nc[1] * Nc[1] - 4 * Nc[0] * Nc[2];
+  return { t: "Position relative de deux courbes",
+    q: "<p>On considère les fonctions f : x ↦ " + fx + " définie sur ℝ \\ {" + N(d) + "} et g : x ↦ " + cf(m) + "x. On note C<sub>f</sub> et C<sub>g</sub> leurs courbes.</p>" +
+      Q(["Montrer que, pour tout réel x ≠ " + N(d) + ", f(x) − g(x) = " + fr(poly(Nc), lin(d)) + ".", "Résoudre dans ℝ l’inéquation " + fr(poly(Nc), lin(d)) + " ≥ 0 à l’aide d’un tableau de signes.", "En déduire la position relative des courbes C<sub>f</sub> et C<sub>g</sub>."]),
+    c: Q(["f(x) − g(x) = " + fr(poly([al, be]) + " − " + cf(m) + "x" + fac(d), lin(d)) + " = " + fr(poly([al, be]) + " − (" + poly([m, -m * d, 0]) + ")", lin(d)) + " = " + fr(poly(Nc), lin(d)) + ".<br><i>(On développe : " + cf(m) + "x" + fac(d) + " = " + poly([m, -m * d, 0]) + ".)</i>",
+      "Numérateur : Δ = " + P(Nc[1]) + "² − 4 × " + P(Nc[0]) + " × " + P(Nc[2]) + " = " + dl + ", racines " + N(r1) + " et " + N(r2) + " ; il est du signe de a = " + N(-m) + " (négatif) à l’extérieur des racines.<br>Le dénominateur " + lin(d) + " s’annule en " + N(d) + " (valeur interdite)." +
+      stable(pts, [{ l: poly(Nc), f: num, z: [r1, r2] }, { l: lin(d), f: function (x) { return x - d; }, z: [d] }, { l: "quotient", f: qf, z: [r1, r2], p: [d] }]) + "<b>S = " + solSet(pts, qf, 1, [r1, r2]) + "</b>",
+      "C<sub>f</sub> est au-dessus de C<sub>g</sub> sur " + solSet(pts, qf, 1, []) + " et en dessous sur " + solSet(pts, qf, -1, []) + ".<br>Elles se coupent aux points d’abscisses " + N(r1) + " et " + N(r2) + ", c’est-à-dire en (" + N(r1) + " ; " + N(m * r1) + ") et (" + N(r2) + " ; " + N(m * r2) + ")."]) };
+}
+var FIG = "<svg viewBox='0 0 260 190' width='240' style='float:right;margin:0 0 8px 10px'><rect x='20' y='20' width='200' height='140' fill='none' stroke='#1e1b4b' stroke-width='2'/><polygon points='70,160 220,110 170,20 20,70' fill='#c7d2fe' stroke='#1e1b4b'/><g font-size='14' fill='#1e1b4b'><text x='4' y='178'>A</text><text x='224' y='178'>B</text><text x='224' y='16'>C</text><text x='4' y='16'>D</text><text x='64' y='178'>M</text><text x='226' y='114'>N</text><text x='164' y='15'>P</text><text x='4' y='74'>Q</text></g></svg>";
+function d2_aire(R, L) {
+  var dims = R.p([[9, 7], [10, 6], [11, 5], [8, 4], [12, 8], [13, 7], [14, 6], [9, 3]]);
+  var A = dims[0], B = dims[1], k = (A + B) / 4, S = function (x) { return 2 * x * x - 4 * k * x + A * B; };
+  var x0 = R.i(1, k - 1), x1 = R.i(1, k - 1), T = S(x0), T2 = S(x1), y0 = 2 * k - x0, y1 = 2 * k - x1;
+  var c4 = y0 <= B ? "Les deux valeurs conviennent : <b>x = " + x0 + " ou x = " + y0 + "</b>." : y0 + " n’est pas dans [0 ; " + B + "] : <b>x = " + x0 + "</b>.";
+  var c5 = "<b>x ∈ [0 ; " + x1 + "[" + (y1 < B ? " ∪ ]" + y1 + " ; " + B + "]" : "") + "</b>";
+  return { t: "Un problème d’aire",
+    q: FIG + "<p>ABCD est un rectangle de côtés AB = " + A + " cm et AD = " + B + " cm. On place M, N, P et Q sur [AB], [BC], [CD] et [DA] tels que AM = BN = CP = DQ = x cm, où x ∈ [0 ; " + B + "]. On note S(x) l’aire, en cm², du parallélogramme MNPQ.</p>" +
+      Q(["Proposer une méthode pour calculer l’aire de MNPQ.", "Démontrer que, pour tout x de [0 ; " + B + "], S(x) = " + poly([2, -(A + B), A * B]) + ".", "Déterminer la valeur de x pour laquelle S(x) est minimale et préciser cette aire minimale.", "Déterminer les valeurs de x pour lesquelles S(x) = " + T + " cm².", "Déterminer les valeurs de x pour lesquelles S(x) &gt; " + T2 + " cm²."]) + "<div style='clear:both'></div>",
+    c: Q(["On retire à l’aire du rectangle (" + A * B + " cm²) les aires des 4 triangles rectangles AMQ, BNM, CPN et DQP.",
+      "AMQ et CPN ont pour côtés x et " + B + " − x : aire " + fr("x(" + B + " − x)", 2) + " chacun.<br>BNM et DQP ont pour côtés x et " + A + " − x : aire " + fr("x(" + A + " − x)", 2) + " chacun.<br>S(x) = " + A * B + " − x(" + B + " − x) − x(" + A + " − x) = " + A * B + " − " + B + "x + x² − " + A + "x + x² = <b>" + poly([2, -(A + B), A * B]) + "</b>.",
+      "a = 2 &gt; 0 : S admet un minimum en α = " + fr("−b", "2a") + " = " + fr(A + B, 4) + " = " + k + " (qui est bien dans [0 ; " + B + "]).<br>S(" + k + ") =<b>" + S(k) + " cm²</b>, minimum atteint pour <b>x = " + k + "</b>.",
+      "S(x) = " + T + " ⇔ " + poly([2, -4 * k, A * B - T]) + " = 0 ⇔ " + poly([1, -2 * k, (A * B - T) / 2]) + " = 0.<br>Δ = " + (4 * k * k) + " − " + (2 * (A * B - T)) + " = " + (4 * (k - x0) * (k - x0)) + ", racines " + x0 + " et " + y0 + ".<br>" + c4,
+      "S(x) &gt; " + T2 + " ⇔ " + poly([1, -2 * k, (A * B - T2) / 2]) + " &gt; 0. Les racines sont " + x1 + " et " + y1 + " ; le trinôme est positif à l’extérieur des racines : x &lt; " + x1 + " ou x &gt; " + y1 + ".<br>Avec x ∈ [0 ; " + B + "] : " + c5 + "."]) };
+}
+function d2_can(R, L) {
+  var a = L < 2 ? 1 : R.p([1, -1, 2, -2, 3]), al = R.i(-4, 4), t = R.i(1, 3);
+  var be = L >= 3 ? -a * t * t : R.i(-6, 6);
+  var cs = [a, -2 * a * al, a * al * al + be];
+  var can = cf(a) + sq(al) + (be === 0 ? "" : (be > 0 ? " + " : " − ") + Math.abs(be));
+  var vr = a > 0 ? "f est décroissante sur ]−∞ ; " + N(al) + "] et croissante sur [" + N(al) + " ; +∞[ ; minimum " + N(be) + " atteint en x = " + N(al) + "." : "f est croissante sur ]−∞ ; " + N(al) + "] et décroissante sur [" + N(al) + " ; +∞[ ; maximum " + N(be) + " atteint en x = " + N(al) + ".";
+  var qs = ["Déterminer la forme canonique de f(x).", "En déduire le tableau de variations de f et son extremum."], cc = [
+    "α = " + fr("−b", "2a") + " = " + fr(N(-cs[1]), N(2 * a)) + " = " + N(al) + " et β = f(" + N(al) + ") = " + N(be) + ".<br>Donc <b>f(x) = " + can + "</b>.", vr];
+  if (L >= 3) {
+    qs.push("Résoudre f(x) = 0 en utilisant la forme canonique.");
+    cc.push("f(x) = 0 ⇔ " + cf(a) + sq(al) + " = " + N(-be) + " ⇔ " + sq(al) + " = " + t * t + " ⇔ " + lin(al) + " = " + t + " ou " + lin(al) + " = −" + t + ".<br><b>S = {" + N(al - t) + " ; " + N(al + t) + "}</b>");
   }
-  return {t: "Résolution et signe d'un trinôme", q: "<p>Soit f la fonction définie sur ℝ par f(x) = " + pl([a, b, c]) + ".</p>" + ol(q), c: ol(co)};
+  return { t: "Forme canonique et variations", q: "<p>Soit f définie sur ℝ par f(x) = " + poly(cs) + ".</p>" + Q(qs), c: Q(cc) };
 }
-function g_bicar(R, L){
-  var a = R.i(1, 3), y1, y2;
-  if(L <= 2){ y1 = R.p([1, 4, 9]); y2 = -R.i(1, 5); }
-  else if(L === 3){ if(R.f() < 0.5){ y1 = R.p([1, 4, 9, 16]); y2 = -R.i(1, 6); } else { y1 = 1; y2 = R.p([4, 9, 16]); } }
-  else { y1 = R.p([2, 3, 5, 6, 8]); y2 = R.f() < 0.5 ? -R.i(1, 5) : R.p([1, 4, 9]); }
-  var b = -a * (y1 + y2), c = a * y1 * y2, D = b * b - 4 * a * c;
-  var sols = [];
-  [y1, y2].forEach(function(y){ if(y > 0){ sols.push("−" + sq(y)); sols.push(sq(y)); } });
-  var pos = [y1, y2].filter(function(y){ return y > 0; });
-  var expl = [y1, y2].map(function(y){ return y > 0 ? "x² = " + z(y) + " donne x = " + sq(y) + " ou x = −" + sq(y) : "x² = " + z(y) + " est impossible car un carré est positif"; }).join(" ; ");
-  var q = ["On pose y = x². Écrire l'équation vérifiée par y, puis factoriser le polynôme en y obtenu.", "En déduire l'ensemble des solutions de l'équation (E)."];
-  var co = ["En posant y = x², (E) devient " + pl([a, b, c], "y") + " = 0. Δ = " + z(b) + "² − 4 × " + a + " × " + z(c) + " = " + D + ", √Δ = " + Math.sqrt(D) + ". Racines : y = " + z(y1) + " et y = " + z(y2) + ". Donc " + pl([a, b, c], "y") + " = " + (a === 1 ? "" : a) + li(y1, "y") + li(y2, "y") + ".",
-    expl + ". Donc S = {" + sols.join(" ; ") + "}."];
-  if(L >= 3){ q.push("Factoriser 3x⁴ ... : écrire " + pl([a, 0, b, 0, c]) + " comme produit de deux trinômes en x."); co.push(pl([a, 0, b, 0, c]) + " = " + (a === 1 ? "" : a) + "(x² " + (y1 > 0 ? "− " + y1 : "+ " + (-y1)) + ")(x² " + (y2 > 0 ? "− " + y2 : "+ " + (-y2)) + ")."); q[2] = "Écrire " + pl([a, 0, b, 0, c]) + " comme produit de deux trinômes en x."; }
-  return {t: "Équation bicarrée", q: "<p>On veut résoudre dans ℝ l'équation bicarrée (E) :</p>" + C(pl([a, 0, b, 0, c]) + " = 0.") + ol(q), c: ol(co)};
+function d2_sp(R, L) {
+  var x1 = R.p([1, -1, 2, -2]), x2; do { x2 = R.i(-7, 7); } while (x2 === x1 || x2 === 0);
+  var a = L < 3 ? 1 : R.p([2, 3, -2]), cs = [a, -a * (x1 + x2), a * x1 * x2];
+  var u = R.i(-6, 8), v; do { v = R.i(-6, 8); } while (v === u);
+  var Sm = u + v, Pr = u * v, lo = Math.min(u, v), hi = Math.max(u, v);
+  return { t: "Somme et produit des racines",
+    q: "<p>Soit le trinôme f(x) = " + poly(cs) + ".</p>" + Q(["Vérifier que " + N(x1) + " est une racine évidente de f.", "En utilisant le produit des racines, déterminer l’autre racine.", "Déterminer deux nombres dont la somme vaut " + N(Sm) + " et le produit vaut " + N(Pr) + "."]),
+    c: Q(["f(" + N(x1) + ") = " + a + " × " + P(x1) + "² " + (cs[1] < 0 ? "− " + (-cs[1]) : "+ " + cs[1]) + " × " + P(x1) + " " + (cs[2] < 0 ? "− " + (-cs[2]) : "+ " + cs[2]) + " = 0.",
+      "x<sub>1</sub> × x<sub>2</sub> = " + fr("c", "a") + " = " + F(cs[2], a) + ", donc x<sub>2</sub> = " + fr(N(cs[2]), N(a * x1)) + " = <b>" + N(x2) + "</b>.",
+      "Ces nombres sont les racines de X² − " + P(Sm) + "X + " + P(Pr) + " = 0, soit " + poly([1, -Sm, Pr], "X") + " = 0.<br>Δ = " + (Sm * Sm - 4 * Pr) + ", racines " + N(lo) + " et " + N(hi) + ". <b>Les nombres sont " + N(lo) + " et " + N(hi) + ".</b>"]) };
 }
-function g_posit(R, L){
-  var c = R.i(1, 3), r1, r2;
-  do { r1 = R.i(-4, 3); r2 = R.i(r1 + 1, 4); } while(r1 === -1 || r2 === -1 || (r1 + r2 === -1 && r1 * r2 === 0));
-  var a = c * (1 + r1 + r2), b = -c * r1 * r2;
-  var N = [-c, c * (r1 + r2), -c * r1 * r2];
-  var fx = function(x){ return (a * x + b) / (x + 1); }, gx = function(x){ return c * x; };
-  var pts = [-1, r1, r2].sort(function(u, v){ return u - v; });
-  var labs = pts.map(z);
-  var num = function(x){ return -c * (x - r1) * (x - r2); }, den = function(x){ return x + 1; };
-  var tab = signTab(pts, labs, [{n: pl(N), f: num}, {n: "x + 1", f: den}], "quotient", [-1]);
-  var parts = [], n = pts.length;
-  function tp(j){ if(j === 0) return pts[0] - 1; if(j === n) return pts[n - 1] + 1; return (pts[j - 1] + pts[j]) / 2; }
-  var above = [], below = [];
-  for(var j = 0; j <= n; j++){
-    var L1 = j === 0 ? "−∞" : z(pts[j - 1]), R1 = j === n ? "+∞" : z(pts[j]);
-    var lo = j === 0 || pts[j - 1] === -1, ro = j === n || pts[j] === -1;
-    var pos = num(tp(j)) / den(tp(j)) > 0;
-    if(pos){ parts.push(iv(L1, R1, lo, ro)); above.push(iv(L1, R1, true, true)); } else below.push(iv(L1, R1, true, true));
+
+/* ================= CH 2 : SUITES NUMÉRIQUES ================= */
+function s_gen(R, L) {
+  var a = R.p([1, 2, 3]), b = R.p([-1, 1, -2, 2]), v0 = R.p([0, 1]), quad = L >= 3;
+  var u = [], v = [v0], i;
+  for (i = 0; i <= 4; i++) { u.push(a * i * i + b); }
+  for (i = 1; i <= 4; i++) { v.push(quad ? a * v[i - 1] * v[i - 1] + b : a * v[i - 1] + b); }
+  var rec = quad ? cf(a) + sb("n", "v") + "² " + (b < 0 ? "− " + (-b) : "+ " + b) : cf(a) + sb("n", "v") + " " + (b < 0 ? "− " + (-b) : "+ " + b);
+  var cv = "";
+  for (i = 1; i <= 4; i++) { cv += sb(i, "v") + " = " + a + " × " + P(v[i - 1]) + (quad ? "²" : "") + " " + (b < 0 ? "− " + (-b) : "+ " + b) + " = " + N(v[i]) + "<br>"; }
+  return { t: "Deux modes de génération",
+    q: "<p>On considère les suites (u<sub>n</sub>) et (v<sub>n</sub>) définies sur ℕ par u<sub>n</sub> = " + poly([a, 0, b], "n") + " et v<sub>0</sub> = " + v0 + ", v<sub>n+1</sub> = " + rec + ".</p>" + Q(["Calculer les trois premiers termes de ces suites.", "Calculer le cinquième terme de ces suites.", "Laquelle de ces suites est définie de façon explicite ? par récurrence ?"]),
+    c: Q(["u<sub>0</sub> = " + N(u[0]) + ", u<sub>1</sub> = " + N(u[1]) + ", u<sub>2</sub> = " + N(u[2]) + ".<br>v<sub>0</sub> = " + v0 + ", " + sb(1, "v") + " = " + N(v[1]) + ", " + sb(2, "v") + " = " + N(v[2]) + ".",
+      "Le 5<sup>e</sup> terme est celui d’indice 4 : u<sub>4</sub> = " + a + " × 16 " + (b < 0 ? "− " + (-b) : "+ " + b) + " = <b>" + N(u[4]) + "</b>.<br>" + cv + "Donc <b>v<sub>4</sub> = " + N(v[4]) + "</b>.",
+      "(u<sub>n</sub>) est explicite (on calcule u<sub>n</sub> directement à partir de n) ; (v<sub>n</sub>) est définie par récurrence (il faut le terme précédent)."]) };
+}
+function s_conj(R, L) {
+  var c = R.p([1, 2, 3, 4]), d = L < 3 ? 0 : R.i(-3, 5), v = [d], i;
+  for (i = 0; i < 5; i++) { v.push(v[i] + 2 * i + c); }
+  var fm = poly([1, c - 1, d], "n");
+  var qs = ["Calculer les cinq premiers termes de la suite (v<sub>n</sub>).", "Conjecturer une formule explicite donnant v<sub>n</sub> en fonction de n."];
+  var cc = ["v<sub>0</sub> = " + N(v[0]) + ", v<sub>1</sub> = " + N(v[1]) + ", v<sub>2</sub> = " + N(v[2]) + ", v<sub>3</sub> = " + N(v[3]) + ", v<sub>4</sub> = " + N(v[4]) + ".",
+    "Les écarts successifs sont " + c + ", " + (c + 2) + ", " + (c + 4) + ", " + (c + 6) + " : ils augmentent de 2, ce qui suggère un terme en n². On compare v<sub>n</sub> − n² : on trouve " + (c - 1) + "n " + (d < 0 ? "− " + (-d) : "+ " + d) + ".<br>Conjecture : <b>v<sub>n</sub> = " + fm + "</b> (vérification : n = 4 donne " + N(v[4]) + ")."];
+  if (L >= 3) {
+    qs.push("On pose w<sub>n</sub> = " + fm + ". Vérifier que w<sub>0</sub> = v<sub>0</sub> et que w<sub>n+1</sub> − w<sub>n</sub> = 2n + " + c + ".");
+    cc.push("w<sub>0</sub> = " + N(d) + " = v<sub>0</sub>. w<sub>n+1</sub> − w<sub>n</sub> = (n+1)² + " + (c - 1) + "(n+1) − n² − " + (c - 1) + "n = 2n + 1 + " + (c - 1) + " = 2n + " + c + ". Les deux suites ont le même premier terme et la même relation : elles sont égales.");
   }
-  var q = ["Conjecturer graphiquement la position relative des courbes C<sub>f</sub> et C<sub>g</sub>.",
-    "Montrer que, pour tout réel x ≠ −1, f(x) − g(x) = " + FS(pl(N), "x + 1") + ".",
-    "Résoudre dans ℝ l'inéquation " + FS(pl(N), "x + 1") + " ≥ 0 à l'aide d'un tableau de signes.",
-    "En déduire la position relative des courbes C<sub>f</sub> et C<sub>g</sub>."];
-  var co = ["Sur le graphique, les courbes semblent se couper aux points d'abscisses " + z(r1) + " et " + z(r2) + ".",
-    "f(x) − g(x) = " + FS(pl([a, b]), "x + 1") + " − " + FS(pl([c, 0]) + "(x + 1)", "x + 1") + " = " + FS(pl([a, b]) + " − (" + pl([c, c, 0]) + ")", "x + 1") + " = " + FS(pl(N), "x + 1") + ".",
-    "Le numérateur a pour racines " + z(r1) + " et " + z(r2) + " (Δ > 0, a = " + z(-c) + " < 0 : positif entre les racines). Le dénominateur s'annule en −1 (valeur interdite)." + tab + "S = " + parts.join(" ∪ ") + ".",
-    "C<sub>f</sub> est au-dessus de C<sub>g</sub> sur " + above.join(" ∪ ") + ", en dessous sur " + below.join(" ∪ ") + ". Elles se coupent aux points d'abscisses " + z(r1) + " et " + z(r2) + "."];
-  if(L<= 2){ q = q.slice(1, 3); co = co.slice(1, 3); }
-  var g = L >= 2 ? plot([{n: "C<sub>f</sub>".replace(/<[^>]+>/g, ""), f: fx}, {n: "Cg", f: gx}], -6, 5, -8, 10) : "";
-  return {t: "Position relative de deux courbes", q: "<p>On considère les fonctions f : x ↦ " + FS(pl([a, b]), "x + 1") + " et g : x ↦ " + pl([c, 0]) + ".</p>" + g + ol(q), c: ol(co)};
+  return { t: "Conjecture d’une formule explicite", q: "<p>Soit (v<sub>n</sub>) définie par v<sub>0</sub> = " + N(d) + " et v<sub>n+1</sub> = v<sub>n</sub> + 2n + " + c + ".</p>" + Q(qs), c: Q(cc) };
 }
-function g_aire(R, L){
-  var P = R.p([[9, 7], [10, 6], [11, 5], [12, 8], [13, 7], [11, 9], [14, 6]]), Lg = P[0], l = P[1], s = Lg + l, x0 = s / 4;
-  var S = function(x){ return 2 * x * x - s * x + Lg * l; };
-  var t = R.i(1, x0 - 1), t2 = s / 2 - t, k = S(t);
-  var u = R.i(1, x0 - 1); if(u === t && x0 > 2) u = (u % (x0 - 1)) + 1;
-  var v = s / 2 - u, K = S(u);
-  var sol4 = [t, t2].filter(function(x){ return x >= 0 && x <= l; });
-  var sol5 = "[0 ; " + u + "[" + (v < l ? " ∪ ]" + v + " ; " + l + "]" : "");
-  var fig = '<svg viewBox="0 0 300 210" width="300"><rect x="30" y="20" width="240" height="160" fill="none" stroke="#333" stroke-width="2"/><polygon points="80,180 270,130 220,20 30,70" fill="#c7d2fe" stroke="#4338ca" stroke-width="2"/><text x="14" y="196">A</text><text x="274" y="196">B</text><text x="274" y="16">C</text><text x="14" y="16">D</text><text x="76" y="198">M</text><text x="276" y="134">N</text><text x="214" y="14">P</text><text x="12" y="74">Q</text></svg>';
-  var q = ["Proposer une méthode pour calculer l'aire du parallélogramme MNPQ.",
-    "Démontrer que, pour tout réel x de l'intervalle [0 ; " + l + "], S(x) = " + pl([2, -s, Lg * l]) + ".",
-    "Déterminer la valeur de x pour laquelle l'aire S(x) est minimale, et préciser cette aire minimale.",
-    "Déterminer les valeurs de x pour lesquelles l'aire S(x) est égale à " + k + " cm².",
-    "Déterminer les valeurs de x pour lesquelles l'aire S(x) est supérieure à " + K + " cm²."];
-  var co = ["On retire à l'aire du rectangle les aires des quatre triangles rectangles AMQ, BNM, CPN et DQP.",
-    "AM = x et AQ = " + l + " − x, donc aire(AMQ) = " + FS("x(" + l + " − x)", 2) + " = aire(CPN). BM = " + Lg + " − x et BN = x, donc aire(BNM) = " + FS("x(" + Lg + " − x)", 2) + " = aire(DQP). S(x) = " + Lg * l + " − x(" + l + " − x) − x(" + Lg + " − x) = " + Lg * l + " − " + l + "x + x² − " + Lg + "x + x² = " + pl([2, -s, Lg * l]) + ".",
-    "S est un trinôme avec a = 2 > 0 : minimum en α = " + FS("−b", "2a") + " = " + FS(s, 4) + " = " + x0 + " ∈ [0 ; " + l + "]. S(" + x0 + ") = " + S(x0) + ". L'aire minimale est " + S(x0) + " cm² pour x = " + x0 + ".",
-    "S(x) = " + k + " ⇔ " + pl([2, -s, Lg * l - k]) + " = 0 ⇔ " + pl([1, -s / 2, (Lg * l - k) / 2]) + " = 0. Δ = " + (s * s / 4 - 2 * (Lg * l - k)) + ", racines " + t + " et " + t2 + ". Dans [0 ; " + l + "] : x ∈ {" + sol4.join(" ; ") + "}.",
-    "S(x) > " + K + " ⇔ " + pl([1, -s / 2, (Lg * l - K) / 2]) + " > 0. Racines " + u + " et " + v + " ; le trinôme (a > 0) est positif à l'extérieur des racines. Avec x ∈ [0 ; " + l + "] : S = " + sol5 + "."];
-  if(L <= 2){ q = q.slice(1, 4); co = co.slice(1, 4); }
-  return {t: "Un problème d'aire", q: "<p>ABCD est un rectangle de côtés AB = " + Lg + " cm et AD = " + l + " cm. On place M, N, P, Q sur les côtés tels que AM = BN = CP = DQ = x cm, où x ∈ [0 ; " + l + "]. On note S(x) l'aire, en cm², du parallélogramme MNPQ.</p>" + fig + ol(q), c: ol(co)};
-}
-function g_canon(R, L){
-  var a = L === 1 ? 1 : R.nz(-3, 3), al = R.i(-4, 4), be = R.i(-6, 6), k = R.i(1, 3);
-  var cs = [a, -2 * a * al, a * al * al + be], f = function(x){ return a * (x - al) * (x - al) + be; };
-  var can = (a === 1 ? "" : a === -1 ? "−" : z(a)) + (al === 0 ? "x²" : li(al) + "²") + (be === 0 ? "" : sg(be));
-  var q = ["Écrire f(x) = " + pl(cs) + " sous forme canonique.", "Dresser le tableau de variations de f.", "Préciser l'extremum de f."];
-  var co = ["α = " + FS("−b", "2a") + " = " + z(al) + " et β = f(α) = " + z(be) + ". Donc f(x) = " + can + ".",
-    varTab(["−∞", z(al), "+∞"], a > 0 ? ["−", "+"] : ["+", "−"], ["", z(be), ""]),
-    "a = " + z(a) + (a > 0 ? " > 0 : f admet un minimum égal à " : " < 0 : f admet un maximum égal à ") + z(be) + ", atteint en x = " + z(al) + "."];
-  if(L >= 3){ q.push("Résoudre f(x) = " + z(f(al + k)) + " en utilisant la forme canonique."); co.push(can + " = " + z(f(al + k)) + " ⇔ " + (a === 1 ? "" : z(a)) + li(al) + "² = " + z(a * k * k) + " ⇔ " + li(al) + "² = " + k * k + " ⇔ x = " + z(al - k) + " ou x = " + z(al + k) + "."); }
-  if(L >= 4){ q.push("Montrer que pour tout réel x, f(x) " + (a > 0 ? "≥ " : "≤ ") + z(be) + "."); co.push("Un carré est positif, donc " + li(al) + "² ≥ 0, et en multipliant par a = " + z(a) + (a > 0 ? " > 0 on garde le sens" : " < 0 on change le sens") + " ; en ajoutant " + z(be) + " : f(x) " + (a > 0 ? "≥ " : "≤ ") + z(be) + "."); }
-  return {t: "Forme canonique et variations", q: "<p>Soit f(x) = " + pl(cs) + " sur ℝ.</p>" + ol(q), c: ol(co)};
-}
-function g_sp(R, L){
-  if(L <= 2){
-    var a = R.nz(-2, 3), r1 = R.nz(-5, 5), r2 = R.i(-6, 6); if(r2 === r1) r2 = r1 + 1;
-    var b = -a * (r1 + r2), c = a * r1 * r2;
-    return {t: "Somme et produit des racines", q: "<p>On considère l'équation " + pl([a, b, c]) + " = 0.</p>" + ol(["Vérifier que " + z(r1) + " est solution.", "En utilisant le produit des racines, trouver l'autre solution sans calculer Δ."]),
-      c: ol([z(a) + " × " + z(r1) + "² " + sg(b) + " × " + z(r1) + sg(c) + " = " + (a * r1 * r1 + b * r1 + c) + ", donc " + z(r1) + " est solution.", "x₁x₂ = " + FS("c", "a") + " = " + F(c, a) + ", donc x₂ = " + F(c, a) + " ÷ " + z(r1) + " = " + z(r2) + "."])};
+function s_var(R, L) {
+  if (L >= 3) {
+    var a = R.i(1, 6), b; do { b = R.i(1, 6); } while (b === a);
+    return { t: "Sens de variation d’une suite",
+      q: "<p>Soit (u<sub>n</sub>) définie sur ℕ par u<sub>n</sub> = " + fr(poly([a, b], "n"), "n + 1") + ".</p>" + Q(["Calculer u<sub>0</sub>, u<sub>1</sub> et u<sub>2</sub>.", "Montrer que u<sub>n+1</sub> − u<sub>n</sub> = " + fr(N(a - b), "(n + 1)(n + 2)") + ".", "En déduire le sens de variation de (u<sub>n</sub>)."]),
+      c: Q(["u<sub>0</sub> = " + N(b) + ", u<sub>1</sub> = " + F(a + b, 2) + ", u<sub>2</sub> = " + F(2 * a + b, 3) + ".",
+        "u<sub>n+1</sub> − u<sub>n</sub> = " + fr("(" + poly([a, a + b], "n") + ")(n + 1) − (" + poly([a, b], "n") + ")(n + 2)", "(n + 1)(n + 2)") + ".<br>Numérateur : " + poly([a, 2 * a + b, a + b], "n") + " − (" + poly([a, 2 * a + b, 2 * b], "n") + ") = " + N(a - b) + ".",
+        "Le dénominateur est positif ; le numérateur vaut " + N(a - b) + (a > b ? " &gt; 0 : la suite est <b>strictement croissante</b>." : " &lt; 0 : la suite est <b>strictement décroissante</b>.")]) };
   }
-  var p = R.i(2, 9), qq = R.i(p + 1, 15), S = p + qq, P = p * qq;
-  return {t: "Deux nombres de somme et produit donnés", q: "<p>Un rectangle a un périmètre de " + 2 * S + " m et une aire de " + P + " m².</p>" + ol(["On note x et y ses dimensions. Montrer que x + y = " + S + " et xy = " + P + ".", "Montrer que x et y sont solutions de X² − " + S + "X + " + P + " = 0.", "En déduire les dimensions du rectangle."].concat(L >= 4 ? ["Existe-t-il un rectangle de périmètre " + 2 * S + " m et d'aire " + (S * S) + " m² ? Justifier."] : [])),
-    c: ol(["2(x + y) = " + 2 * S + " donc x + y = " + S + ", et l'aire donne xy = " + P + ".", "(X − x)(X − y) = X² − (x + y)X + xy = X² − " + S + "X + " + P + ", qui s'annule pour X = x et X = y.", "Δ = " + S * S + " − " + 4 * P + " = " + (S * S - 4 * P) + ", √Δ = " + (qq - p) + ", donc X = " + p + " ou X = " + qq + ". Le rectangle mesure " + p + " m sur " + qq + " m."].concat(L >= 4 ? ["Il faudrait X² − " + S + "X + " + S * S + " = 0 : Δ = " + S * S + " − " + 4 * S * S + " < 0. Impossible."] : []))};
+  var s = R.s(), A = R.i(1, 3), B = R.i(1 - A, 5), C = R.i(-5, 5), a2 = s * A, b2 = s * B;
+  return { t: "Sens de variation d’une suite",
+    q: "<p>Soit (u<sub>n</sub>) définie sur ℕ par u<sub>n</sub> = " + poly([a2, b2, C], "n") + ".</p>" + Q(["Calculer u<sub>0</sub>, u<sub>1</sub>, u<sub>2</sub>.", "Exprimer u<sub>n+1</sub> − u<sub>n</sub> en fonction de n.", "En déduire le sens de variation de la suite."]),
+    c: Q(["u<sub>0</sub> = " + N(C) + ", u<sub>1</sub> = " + N(a2 + b2 + C) + ", u<sub>2</sub> = " + N(4 * a2 + 2 * b2 + C) + ".",
+      "u<sub>n+1</sub> − u<sub>n</sub> = " + a2 + "(n+1)² + " + P(b2) + "(n+1) + " + P(C) + " − (" + poly([a2, b2, C], "n") + ") = <b>" + poly([2 * a2, a2 + b2], "n") + "</b>.",
+      "Pour n ≥ 0, " + poly([2 * a2, a2 + b2], "n") + (s > 0 ? " ≥ " : " ≤ ") + N(a2 + b2) + (s > 0 ? " &gt; 0 : la suite est <b>strictement croissante</b>." : " &lt; 0 : la suite est <b>strictement décroissante</b>.")]) };
 }
-function g_param(R, L){
-  var s = R.i(1, 5), k = s * s;
-  var q = ["Pour quelles valeurs de m l'équation x² + mx + " + k + " = 0 admet-elle une unique solution ? Calculer alors cette solution.", "Selon les valeurs de m, déterminer le nombre de solutions de l'équation."];
-  var co = ["Δ = m² − " + 4 * k + ". Unique solution si Δ = 0 ⇔ m² = " + 4 * k + " ⇔ m = " + 2 * s + " ou m = −" + 2 * s + ". Pour m = " + 2 * s + " : x = " + FS("−m", 2) + " = −" + s + " ; pour m = −" + 2 * s + " : x = " + s + ".",
-    "Δ = (m − " + 2 * s + ")(m + " + 2 * s + "), trinôme en m positif à l'extérieur des racines. Deux solutions si m < −" + 2 * s + " ou m > " + 2 * s + " ; une si m = ±" + 2 * s + " ; aucune si −" + 2 * s + " < m < " + 2 * s + "."];
-  if(L >= 3){ q.push("Pour m = " + (2 * s + 1) + ", calculer la somme et le produit des solutions sans les calculer."); co.push("S = −" + FS("b", "a") + " = −" + (2 * s + 1) + " et P = " + FS("c", "a") + " = " + k + "."); }
-  return {t: "Équation à paramètre", q: "<p>m désigne un nombre réel.</p>" + ol(q), c: ol(co)};
-}
-
-/* ========== CHAPITRE 2 : SUITES (GÉNÉRALITÉS) ========== */
-function g_twomodes(R, L){
-  var a = R.p([1, 2, 3]), c = R.p([-2, -1, 1]), v0 = R.p([0, 1, -1]);
-  var u = function(n){ return a * n * n + c; }, v = [v0];
-  for(var i = 0; i < 4; i++) v.push(a * v[i] * v[i] + c);
-  var q = ["Calculer les trois premiers termes de ces suites.", "Calculer le cinquième terme de ces suites."];
-  var co = ["u₀ = " + z(u(0)) + ", u₁ = " + z(u(1)) + ", u₂ = " + z(u(2)) + " ; v₀ = " + z(v[0]) + ", v₁ = " + a + " × " + z(v[0]) + "² " + sg(c) + " = " + z(v[1]) + ", v₂ = " + z(v[2]) + ".",
-    "Le cinquième terme est d'indice 4. u₄ = " + a + " × 4² " + sg(c) + " = " + z(u(4)) + ". Pour v il faut calculer les termes un par un : v₃ = " + z(v[3]) + ", v₄ = " + z(v[4]) + "."];
-  if(L >= 3){ q.push("Exprimer u<sub>n+1</sub> en fonction de n, puis u<sub>n+1</sub> − u<sub>n</sub>. En déduire le sens de variation de (u<sub>n</sub>)."); co.push("u<sub>n+1</sub> = " + a + "(n + 1)² " + sg(c) + " = " + pl([a, 2 * a, a + c], "n") + ". u<sub>n+1</sub> − u<sub>n</sub> = " + pl([2 * a, a], "n") + " > 0 pour n ≥ 0 : (u<sub>n</sub>) est croissante."); }
-  return {t: "Deux modes de génération", q: "<p>On considère les suites définies sur ℕ par u<sub>n</sub> = " + pl([a, 0, c], "n") + " et v₀ = " + z(v0) + ", v<sub>n+1</sub> = " + pl([a, 0, c], "v<sub>n</sub>") + ".</p>" + ol(q), c: ol(co)};
-}
-function g_conj(R, L){
-  var a = R.p([1, 1, 2, 3]), b = R.p([-1, 0, 1, 2]);
-  if(a + b === 0) b = 1;
-  var v = [0]; for(var n = 0; n < 6; n++) v.push(v[n] + 2 * a * n + (a + b));
-  var q = ["Calculer les cinq premiers termes de la suite (v<sub>n</sub>).", "Conjecturer une formule explicite donnant v<sub>n</sub> en fonction de n."];
-  var co = ["v₀ = 0, v₁ = " + v[1] + ", v₂ = " + v[2] + ", v₃ = " + v[3] + ", v₄ = " + v[4] + ".",
-    "Les différences v<sub>n+1</sub> − v<sub>n</sub> augmentent de " + 2 * a + " à chaque fois, ce qui suggère une forme an² + bn. Avec v₁ et v₂ : on conjecture v<sub>n</sub> = " + pl([a, b, 0], "n") + " (vérifier : v₃ = " + (9 * a + 3 * b) + ")."];
-  if(L >= 3){ q.push("Démontrer que la suite w<sub>n</sub> = " + pl([a, b, 0], "n") + " vérifie la même relation de récurrence et le même premier terme."); co.push("w₀ = 0 et w<sub>n+1</sub> − w<sub>n</sub> = " + a + "(2n + 1) " + sg(b) + " = " + pl([2 * a, a + b], "n") + ". Même relation et même premier terme, donc w<sub>n</sub> = v<sub>n</sub> pour tout n."); }
-  if(L >= 4){ q.push("Calculer v₂₀."); co.push("v₂₀ = " + a + " × 400 " + sg(20 * b) + " = " + (400 * a + 20 * b) + "."); }
-  return {t: "Conjecture d'une formule explicite", q: "<p>Soit (v<sub>n</sub>) définie par v₀ = 0 et v<sub>n+1</sub> = v<sub>n</sub> + " + pl([2 * a, a + b], "n") + ".</p>" + ol(q), c: ol(co)};
-}
-function g_var_suite(R, L){
-  var a = R.i(1, 3), b = R.i(-a + 1, 4), c = R.i(-5, 5);
-  var u = function(n){ return a * n * n + b * n + c; };
-  var q = ["Calculer u₀, u₁, u₂ et u₁₀.", "Exprimer u<sub>n+1</sub> − u<sub>n</sub> en fonction de n.", "En déduire le sens de variation de (u<sub>n</sub>)."];
-  var co = ["u₀ = " + z(u(0)) + ", u₁ = " + z(u(1)) + ", u₂ = " + z(u(2)) + ", u₁₀ = " + z(u(10)) + ".",
-    "u<sub>n+1</sub> − u<sub>n</sub> = " + a + "(2n + 1) " + sg(b) + " = " + pl([2 * a, a + b], "n") + ".",
-    "Pour n ≥ 0, " + pl([2 * a, a + b], "n") + " ≥ " + (a + b) + " > 0 : la suite est strictement croissante."];
-  if(L >= 3){ var A = u(R.i(6, 12)) - 1, n0 = 0; while(u(n0) <= A) n0++; q.push("Déterminer le plus petit entier n tel que u<sub>n</sub> > " + A + "."); co.push("La suite est croissante ; u<sub>" + (n0 - 1) + "</sub> = " + u(n0 - 1) + " ≤ " + A + " et u<sub>" + n0 + "</sub> = " + u(n0) + " > " + A + ". Donc n = " + n0 + "."); }
-  return {t: "Sens de variation d'une suite", q: "<p>Soit (u<sub>n</sub>) définie sur ℕ par u<sub>n</sub> = " + pl([a, b, c], "n") + ".</p>" + ol(q), c: ol(co)};
-}
-function g_rec(R, L){
-  var q0 = R.p([2, 3, -1, -2]), r = R.nz(-4, 4), u0 = R.i(-3, 4), u = [u0];
-  for(var i = 0; i < 5; i++) u.push(q0 * u[i] + r);
-  var q = ["Calculer u₁, u₂, u₃ et u₄.", "La suite semble-t-elle monotone ? Justifier."];
-  var mono = u.slice(0, 5).every(function(x, i, A){ return i === 0 || x >= A[i - 1]; }) ? "croissante" : u.slice(0, 5).every(function(x, i, A){ return i === 0 || x <= A[i - 1]; }) ? "décroissante" : "ni croissante ni décroissante";
-  var co = ["u₁ = " + z(q0) + " × " + z(u0) + sg(r) + " = " + z(u[1]) + ", u₂ = " + z(u[2]) + ", u₃ = " + z(u[3]) + ", u₄ = " + z(u[4]) + ".", "Avec ces termes, la suite semble " + mono + "."];
-  if(L >= 3){ q.push("Écrire une fonction Python qui renvoie u<sub>n</sub>."); co.push("<pre>def u(n):\n    v = " + u0 + "\n    for k in range(n):\n        v = " + q0 + " * v + " + r + "\n    return v</pre>"); }
-  return {t: "Suite définie par récurrence", q: "<p>Soit u₀ = " + z(u0) + " et u<sub>n+1</sub> = " + pl([q0, r], "u<sub>n</sub>") + ".</p>" + ol(q), c: ol(co)};
+function s_rang(R, L) {
+  var n1 = R.i(3, 9), n2 = R.i(-6, -1), T = R.i(-5, 20), cs = [1, -(n1 + n2), n1 * n2 + T];
+  var qs = ["Calculer u<sub>0</sub> et u<sub>1</sub>.", "Déterminer le rang n tel que u<sub>n</sub> = " + N(T) + "."];
+  var cc = ["u<sub>0</sub> = " + N(cs[2]) + "; u<sub>1</sub> = " + N(1 + cs[1] + cs[2]) + ".",
+    "u<sub>n</sub> = " + N(T) + " ⇔ " + poly([1, -(n1 + n2), n1 * n2], "n") + " = 0. Δ = " + ((n1 + n2) * (n1 + n2) - 4 * n1 * n2) + ", racines " + n1 + " et " + N(n2) + ". Comme n ∈ ℕ, on garde <b>n = " + n1 + "</b>."];
+  if (L >= 3) {
+    qs.push("À partir de quel rang a-t-on u<sub>n</sub> &gt; " + N(T) + " ?");
+    cc.push("u<sub>n</sub> − " + P(T) + " = (n − " + n1 + ")(n + " + (-n2) + ") ; pour n ≥ 0, n + " + (-n2) + " &gt; 0, donc le signe est celui de n − " + n1 + ".<b>u<sub>n</sub> &gt; " + N(T) + " pour n ≥ " + (n1 + 1) + "</b>.");
+  }
+  return { t: "Rang d’un terme", q: "<p>Soit (u<sub>n</sub>) définie sur ℕ par u<sub>n</sub> = " + poly(cs, "n") + ".</p>" + Q(qs), c: Q(cc) };
 }
 
-/* ========== CHAPITRE 3 : SUITES ARITHMÉTIQUES ET GÉOMÉTRIQUES ========== */
-function g_arith(R, L){
-  var u0 = R.i(-10, 20), r = R.nz(-5, 7), n = R.i(10, 30);
-  var un = u0 + n * r, S = (n + 1) * (u0 + un) / 2;
-  var q = ["Exprimer u<sub>n</sub> en fonction de n.", "Calculer u<sub>" + n + "</sub>."];
-  var co = ["(u<sub>n</sub>) est arithmétique : u<sub>n</sub> = u₀ + nr = " + pl([r, u0], "n") + ".", "u<sub>" + n + "</sub> = " + z(u0) + sg(n * r) + " = " + z(un) + "."];
-  if(L >= 2){ q.push("Calculer S = u₀ + u₁ + … + u<sub>" + n + "</sub>."); co.push("S = (nombre de termes) × " + FS("premier + dernier", 2) + " = " + (n + 1) + " × " + FS(z(u0) + sg(un), 2) + " = " + z(S) + "."); }
-  if(L >= 3){ var A = un + R.i(5, 40) * Math.abs(r), m = Math.ceil((A - u0) / r); if(r > 0){ if(u0 + m * r <= A) m++; q.push("Déterminer le plus petit n tel que u<sub>n</sub> > " + A + "."); co.push(pl([r, u0], "n") + " > " + A + " ⇔ n > " + F(A - u0, r) + ", donc n = " + m + "."); } }
-  return {t: "Suite arithmétique", q: "<p>(u<sub>n</sub>) est arithmétique de premier terme u₀ = " + z(u0) + " et de raison r = " + z(r) + ".</p>" + ol(q), c: ol(co)};
+/* ================= CH 3 : SUITES ARITHMÉTIQUES ET GÉOMÉTRIQUES ================= */
+function a_ari(R, L) {
+  var u0 = R.i(-10, 20), r = R.nz(-5, 7), k = R.i(10, 40), uk = u0 + k * r, m = R.i(20, 90), Vv = u0 + m * r;
+  var qs = ["Exprimer u<sub>n</sub> en fonction de n.", "Calculer u<sub>" + k + "</sub>."], cc = ["u<sub>n</sub> = u<sub>0</sub> + nr = <b>" + poly([r, u0], "n") + "</b>.", "u<sub>" + k + "</sub> = " + N(u0) + " + " + k + " × " + P(r) + " = <b>" + N(uk) + "</b>."];
+  if (L >= 2) { qs.push("Calculer S = u<sub>0</sub> + u<sub>1</sub> + … + u<sub>" + k + "</sub>."); cc.push("S = (nombre de termes) × " + fr("premier + dernier", 2) + " = " + (k + 1) + " × " + fr(N(u0) + " + " + P(uk), 2) + " = <b>" + D((k + 1) * (u0 + uk) / 2, 1) + "</b>."); }
+  if (L >= 3) { qs.push("Déterminer n tel que u<sub>n</sub> = " + N(Vv) + "."); cc.push(poly([r, u0], "n") + " = " + N(Vv) + " ⇔ " + cf(r) + "n = " + N(Vv - u0) + " ⇔ <b>n = " + m + "</b>."); }
+  return { t: "Suite arithmétique", q: "<p>(u<sub>n</sub>) est la suite arithmétique de premier terme u<sub>0</sub> = " + N(u0) + " et de raison r = " + N(r) + ".</p>" + Q(qs), c: Q(cc) };
 }
-function g_geom(R, L){
-  var u0 = R.nz(-4, 5), q0 = R.p([2, 3, -2]), n = R.i(5, 8);
-  var p = Math.pow(q0, n), un = u0 * p, S = u0 * (1 - Math.pow(q0, n + 1)) / (1 - q0);
-  var q = ["Exprimer u<sub>n</sub> en fonction de n.", "Calculer u<sub>" + n + "</sub>.", "Calculer S = u₀ + u₁ + … + u<sub>" + n + "</sub>."];
-  var co = ["u<sub>n</sub> = u₀ × q<sup>n</sup> = " + z(u0) + " × " + (q0 < 0 ? "(" + z(q0) + ")" : q0) + "<sup>n</sup>.", "u<sub>" + n + "</sub> = " + z(u0) + " × " + z(p) + " = " + z(un) + ".",
-    "S = u₀ × " + FS("1 − q<sup>" + (n + 1) + "</sup>", "1 − q") + " = " + z(u0) + " × " + FS("1 − " + (q0 < 0 ? "(" + z(q0) + ")" : q0) + "<sup>" + (n + 1) + "</sup>", z(1 - q0)) + " = " + z(S) + "."];
-  if(L >= 3){ q.push("La suite est-elle monotone ? Justifier."); co.push(q0 < 0 ? "Non : q < 0, les termes changent de signe à chaque rang." : "u<sub>n+1</sub> − u<sub>n</sub> = u<sub>n</sub>(q − 1) = " + z(u0 * (q0 - 1)) + " × " + q0 + "<sup>n</sup>, de signe constant : la suite est " + (u0 > 0 ? "croissante." : "décroissante.")); }
-  return {t: "Suite géométrique", q: "<p>(u<sub>n</sub>) est géométrique de premier terme u₀ = " + z(u0) + " et de raison q = " + z(q0) + ".</p>" + ol(q), c: ol(co)};
+function a_geo(R, L) {
+  var u0 = R.i(1, 5) * (L >= 3 ? R.s() : 1), q = L >= 3 ? R.p([2, 3, -2]) : R.p([2, 3]), k = R.i(5, 8), uk = u0 * Math.pow(q, k), S = 0, i;
+  for (i = 0; i <= k; i++) { S += u0 * Math.pow(q, i); }
+  var vr = q < 0 ? "q &lt; 0 : les termes changent de signe, la suite n’est <b>pas monotone</b>." : (u0 > 0 ? "q &gt; 1 et u<sub>0</sub> &gt; 0 : la suite est <b>croissante</b>." : "q &gt; 1 et u<sub>0</sub> &lt; 0 : la suite est <b>décroissante</b>.");
+  return { t: "Suite géométrique",
+    q: "<p>(u<sub>n</sub>) est la suite géométrique de premier terme u<sub>0</sub> = " + N(u0) + " et de raison q = " + N(q) + ".</p>" + Q(["Exprimer u<sub>n</sub> en fonction de n.", "Calculer u<sub>" + k + "</sub>.", "Calculer S = u<sub>0</sub> + u<sub>1</sub> + … + u<sub>" + k + "</sub>.", "Étudier le sens de variation de (u<sub>n</sub>)."]),
+    c: Q(["u<sub>n</sub> = u<sub>0</sub> × q<sup>n</sup> = <b>" + N(u0) + " × " + P(q) + "<sup>n</sup></b>.", "u<sub>" + k + "</sub> = " + N(u0) + " × " + P(q) + "<sup>" + k + "</sup> = <b>" + N(uk) + "</b>.",
+      "S = u<sub>0</sub> × " + fr("1 − q<sup>" + (k + 1) + "</sup>", "1 − q") + " = " + N(u0) + " × " + fr("1 − " + P(q) + "<sup>" + (k + 1) + "</sup>", "1 − " + P(q)) + " = <b>" + N(S) + "</b>.", vr]) };
 }
-function g_salaire(R, L){
-  var S0 = R.p([1500, 1600, 1800, 2000]), r = R.p([30, 40, 50]), t = R.p([2, 3]), n = R.i(5, 10);
-  var A = S0 + n * r, G = S0 * Math.pow(1 + t / 100, n);
-  var q = ["Contrat A : le salaire augmente de " + r + " € par an. Exprimer a<sub>n</sub> (salaire après n années) et calculer a<sub>" + n + "</sub>.",
-    "Contrat B : le salaire augmente de " + t + " % par an. Exprimer b<sub>n</sub> et calculer b<sub>" + n + "</sub> (arrondi au centime).",
-    "Quel contrat est le plus avantageux au bout de " + n + " ans ?"];
-  var co = ["(a<sub>n</sub>) arithmétique de raison " + r + " : a<sub>n</sub> = " + S0 + " + " + r + "n; a<sub>" + n + "</sub> = " + A + " €.",
-    "(b<sub>n</sub>) géométrique de raison " + z(1 + t / 100) + " : b<sub>n</sub> = " + S0 + " × " + z(1 + t / 100) + "<sup>n</sup> ; b<sub>" + n + "</sub> ≈ " + z(Math.round(G * 100) / 100) + " €.",
-    (G > A ? "Le contrat B" : "Le contrat A") + " donne le salaire le plus élevé au bout de " + n + " ans."];
-  if(L >= 3){ var k = 0; while(S0 * Math.pow(1 + t / 100, k) <= S0 + k * r) k++; q.push("À partir de quelle année le contrat B dépasse-t-il le contrat A ? (utiliser la calculatrice)"); co.push(k === 0 ? "Dès le départ." : "En tabulant, b<sub>n</sub> > a<sub>n</sub> pour la première fois à n = " + k + "."); }
-  return {t: "Comparer deux contrats", q: "<p>Un salarié commence avec un salaire mensuel de " + S0 + " €.</p>" + ol(q), c: ol(co)};
+function a_aux(R, L) {
+  var half = L >= 3, a = half ? 0.5 : R.p([2, 3]), l = half ?2 * R.nz(-3, 3) : R.nz(-4, 4), b = l * (1 - a), u0 = l + R.nz(-3, 3), v0 = u0 - l;
+  var as = half ? "0,5" : "" + a, bs = (b < 0 ? "− " + D(-b, 1) : "+ " + D(b, 1));
+  var u5 = v0 * Math.pow(a, 5) + l;
+  return { t: "Suite auxiliaire géométrique",
+    q: "<p>Soit (u<sub>n</sub>) définie par u<sub>0</sub> = " + N(u0) + " et u<sub>n+1</sub> = " + as + "u<sub>n</sub> " + bs + ". On pose v<sub>n</sub> = u<sub>n</sub> " + (l < 0 ? "+ " + (-l) : "− " + l) + ".</p>" + Q(["Montrer que (v<sub>n</sub>) est géométrique ; préciser sa raison et son premier terme.", "Exprimer v<sub>n</sub> puis u<sub>n</sub> en fonction de n.", "Calculer u<sub>5</sub>."]),
+    c: Q(["v<sub>n+1</sub> = u<sub>n+1</sub> " + (l < 0 ? "+ " + (-l) : "− " + l) + " = " + as + "u<sub>n</sub> " + bs + " " + (l < 0 ? "+ " + (-l) : "− " + l) + " = " + as + "u<sub>n</sub> " + (a * l > 0 ? "− " + D(a * l, 1) : "+ " + D(-a * l, 1)) + " = " + as + "(u<sub>n</sub> " + (l < 0 ? "+ " + (-l) : "− " + l) + ") = " + as + "v<sub>n</sub>.<br>(v<sub>n</sub>) est géométrique de raison <b>" + as + "</b> et de premier terme v<sub>0</sub> = " + N(u0) + " − " + P(l) + " = <b>" + N(v0) + "</b>.",
+      "v<sub>n</sub> = " + N(v0) + " × " + as + "<sup>n</sup> et <b>u<sub>n</sub> = " + N(v0) + " × " + as + "<sup>n</sup> " + (l < 0 ? "− " + (-l) : "+ " + l) + "</b>.",
+      "u<sub>5</sub> = " + N(v0) + " × " + as + "<sup>5</sup> " + (l < 0 ? "− " + (-l) : "+ " + l) + " = <b>" + D(u5, 5) + "</b>."]) };
 }
-function g_ag(R, L){
-  var q0 = R.p([2, 3]), l = R.nz(-4, 4), r = l * (1 - q0), u0 = l + R.nz(-3, 3);
-  var q = ["Calculer u₁ et u₂.", "On pose v<sub>n</sub> = u<sub>n</sub> " + sg(-l) + ". Montrer que (v<sub>n</sub>) est géométrique.", "En déduire v<sub>n</sub> puis u<sub>n</sub> en fonction de n."];
-  var u1 = q0 * u0 + r, u2 = q0 * u1 + r;
-  var co = ["u₁ = " + z(u1) + ", u₂ = " + z(u2) + ".",
-    "v<sub>n+1</sub> = u<sub>n+1</sub> " + sg(-l) + " = " + q0 + "u<sub>n</sub> " + sg(r) + sg(-l) + " = " + q0 + "u<sub>n</sub> " + sg(r - l) + " = " + q0 + "(u<sub>n</sub> " + sg(-l) + ") = " + q0 + "v<sub>n</sub>. Géométrique de raison " + q0 + ".",
-    "v₀ = " + z(u0 - l) + ", v<sub>n</sub> = " + z(u0 - l) + " × " + q0 + "<sup>n</sup>, donc u<sub>n</sub> = " + z(u0 - l) + " × " + q0 + "<sup>n</sup> " + sg(l) + "."];
-  if(L >= 4){ q.push("Calculer u₁₀."); co.push("u₁₀ = " + z(u0 - l) + " × " + Math.pow(q0, 10) + sg(l) + " = " + z((u0 - l) * Math.pow(q0, 10) + l) + "."); }
-  return {t: "Suite auxiliaire géométrique", q: "<p>Soit u₀ = " + z(u0) + " et, pour tout n, u<sub>n+1</sub> = " + pl([q0, r], "u<sub>n</sub>") + ".</p>" + ol(q), c: ol(co)};
-}
-function g_ident(R, L){
-  var a = R.i(2, 5), b = R.nz(-6, 6), c = R.i(2, 4), d = R.i(2, 3);
-  var q = ["u<sub>n</sub> = " + pl([a, b], "n") + " : arithmétique, géométrique ou ni l'un ni l'autre ?", "v<sub>n</sub> = " + c + " × " + d + "<sup>n</sup> : même question.", "w<sub>n</sub> = n² + " + c + " : même question."];
-  var co = ["u<sub>n+1</sub> − u<sub>n</sub> = " + a + " constant : arithmétique de raison " + a + ".", "v<sub>n+1</sub> ÷ v<sub>n</sub> = " + d + " (v<sub>n</sub> ≠ 0) : géométrique de raison " + d + ".", "w₀ = " + c + ", w₁ = " + (1 + c) + ", w₂ = " + (4 + c) + " : différences 1 et 3 non égales, quotients " + F(1 + c, c) + " et " + F(4 + c, 1 + c) + " différents : ni l'un ni l'autre."];
-  return {t: "Reconnaître une suite", q: ol(q), c: ol(co)};
+function a_pb(R, L) {
+  var C = R.p([1000, 1500, 2000, 2500, 3000]), t = R.p([2, 3, 4, 5]), Nn = R.i(5, 12), q = 1 + t / 100, A = R.p([40, 50, 60, 80, 100]);
+  var CN = C * Math.pow(q, Nn), DN = C + A * Nn, n = 0, c = C;
+  while (c <= 2 * C) { c = c * q; n++; }
+  return { t: "Placement : intérêts composés ou simples ?",
+    q: "<p>Léa place " + C + " € à intérêts composés de " + t + " % par an. On note C<sub>n</sub> le capital après n années (C<sub>0</sub> = " + C + "). Son frère place la même somme sur un livret qui rapporte " + A + " € par an : D<sub>n</sub> = capital après n années.</p>" + Q(["Quelle est la nature de (C<sub>n</sub>) ? de (D<sub>n</sub>) ?", "Exprimer C<sub>n</sub> et D<sub>n</sub> en fonction de n.", "Comparer les deux capitaux après " + Nn + " ans (arrondir au centime).", "Au bout de combien d’années le capital de Léa aura-t-il doublé ?"]),
+    c: Q(["Augmenter de " + t + " % revient à multiplier par " + D(q, 2) + " : (C<sub>n</sub>) est géométrique de raison " + D(q, 2) + ". (D<sub>n</sub>) est arithmétique de raison " + A + ".",
+      "<b>C<sub>n</sub> = " + C + " × " + D(q, 2) + "<sup>n</sup></b> et <b>D<sub>n</sub> = " + C + " + " + A + "n</b>.",
+      "C<sub>" + Nn + "</sub> ≈ " + D(CN, 2) + " € et D<sub>" + Nn + "</sub> = " + DN + " €. " + (CN > DN ? "Le placement de Léa est plus avantageux." : (CN < DN ? "Le livret de son frère est plus avantageux." : "Les deux sont égaux.")),
+      "On cherche le premier n tel que C<sub>n</sub> &gt; " + 2 * C + " (calculatrice ou programme) : C<sub>" + (n - 1) + "</sub> ≈ " + D(C * Math.pow(q, n - 1), 2) + " et C<sub>" + n + "</sub> ≈ " + D(C * Math.pow(q, n), 2) + ". <b>Il faut " + n + " ans.</b>"]) };
 }
 
-/* ========== CHAPITRE 4 : DÉRIVATION ========== */
-function g_taux(R, L){
-  var b = R.i(-5, 5), a = R.i(-3, 4), c = R.i(-4, 4);
-  var q = ["Pour h ≠ 0, montrer que " + FS("f(" + z(a) + " + h) − f(" + z(a) + ")", "h") + " = " + pl([1, 2 * a + b], "h") + ".", "En déduire que f est dérivable en " + z(a) + " et donner f′(" + z(a) + ")."];
-  var co = ["f(" + z(a) + " + h) = (" + z(a) + " + h)² " + sg(b) + "(" + z(a) + " + h)" + sg(c) + " = " + pl([1, 2 * a + b, a * a + b * a + c], "h") + " et f(" + z(a) + ") = " + z(a * a + b * a + c) + ". La différence vaut " + pl([1, 2 * a + b, 0], "h") + " ; on divise par h.", "Quand h tend vers 0, le taux tend vers " + z(2 * a + b) + ". Donc f′(" + z(a) + ") = " + z(2 * a + b) + "."];
-  if(L >= 3){ q.push("Donner l'équation de la tangente à C<sub>f</sub> au point d'abscisse " + z(a) + "."); var fa = a * a + b * a + c, m = 2 * a + b; co.push("y = f′(a)(x − a) + f(a) = " + z(m) + li(a) + sg(fa) + ", soit y = " + pl([m, fa - m * a]) + "."); }
-  return {t: "Nombre dérivé par le taux de variation", q: "<p>Soit f(x) = " + pl([1, b, c]) + ".</p>" + ol(q), c: ol(co)};
+/* ================= CH 4 : DÉRIVATION ================= */
+function dv_taux(R, L) {
+  var a = R.nz(-3, 3), b = R.i(-5, 5), c = R.i(-5, 5), x0 = R.i(-3, 3), m = 2 * a * x0 + b;
+  return { t: "Nombre dérivé par le taux de variation",
+    q: "<p>Soit f(x) = " + poly([a, b, c]) + " et h un réel non nul.</p>" + Q(["Montrer que f(" + N(x0) + " + h) − f(" + N(x0) + ") = " + poly([a, m, 0], "h") + ".", "En déduire le taux de variation de f entre " + N(x0) + " et " + N(x0) + " + h.", "En déduire que f est dérivable en " + N(x0) + " et donner f′(" + N(x0) + ")."]),
+    c: Q(["f(" + N(x0) + " + h) = " + a + "(" + N(x0) + " + h)² + " + P(b) + "(" + N(x0) + " + h) + " + P(c) + " = " + poly([a, m, a * x0 * x0 + b * x0 + c], "h") + ", et f(" + N(x0) + ") = " + N(a * x0 * x0 + b * x0 + c) + ". La différence vaut " + poly([a, m, 0], "h") + ".",
+      "τ(h) = " + fr(poly([a, m, 0], "h"), "h") + " = " + poly([a, m], "h") + ".", "Quand h tend vers 0, τ(h) tend vers " + N(m) + " : f est dérivable en " + N(x0) + " et <b>f′(" + N(x0) + ") = " + N(m) + "</b>."]) };
 }
-function g_deriv(R, L){
-  var a = R.nz(-3, 3), b = R.i(-5, 5), c = R.i(-6, 6), d = R.i(-5, 5);
-  var q = ["Dériver f(x) = " + pl([a, b, c, d]) + "."], co = ["f′(x) = " + pl([3 * a, 2 * b, c]) + "."];
-  var p = R.nz(-3, 3), s = R.nz(-4, 4), k = R.nz(-4, 4);
-  if(L >= 2){ q.push("Dériver g(x) = " + li(-s).replace(/[()]/g, "") .replace("x", (p === 1 ? "" : p === -1 ? "−" : z(p)) + "x") + " multiplié : g(x) = (" + pl([p, s]) + ")(x² " + sg(k) + ")."); co.push("Produit uv avec u = " + pl([p, s]) + ", v = x² " + sg(k) + " : g′ = u′v + uv′ = " + z(p) + "(x² " + sg(k) + ") + (" + pl([p, s]) + ") × 2x = " + pl([3 * p, 2 * s, p * k]) + "."); q[1] = "Dériver g(x) = (" + pl([p, s]) + ")(x² " + sg(k) + ")."; }
-  if(L >= 3){ var e = R.nz(-4, 4); if(p * e - s === 0) e = e + 1; q.push("Dériver h(x) = " + FS(pl([p, s]), "x " + sg(e)) + " sur un intervalle où x ≠ " + z(-e) + "."); co.push("Quotient u/v : h′ = " + FS("u′v − uv′", "v²") + " = " + FS(z(p) + "(x " + sg(e) + ") − (" + pl([p, s]) + ")", "(x " + sg(e) + ")²") + " = " + FS(z(p * e - s), "(x " + sg(e) + ")²") + "."); }
-  if(L >= 4){ q.push("Dériver k(x) = x√x sur ]0 ; +∞[."); co.push("k′(x) = 1 × √x + x × " + FS(1, "2√x") + " = √x + " + FS("√x", 2) + " = " + FS("3√x", 2) + "."); }
-  return {t: "Calcul de dérivées", q: ol(q), c: ol(co)};
+function dv_tan(R, L) {
+  var a = L < 3 ? 0 : R.nz(-2, 2), b = R.nz(-3, 3), c = R.i(-5, 5), d = R.i(-5, 5), x0 = R.i(-2, 2);
+  var f = function (x) { return a * x * x * x + b * x * x + c * x + d; };
+  var m = 3 * a * x0 * x0 + 2 * b * x0 + c, y0 = f(x0), p = y0 - m * x0;
+  var cs = a === 0 ? [b, c, d] : [a, b, c, d], dcs = a === 0 ? [2 * b, c] : [3 * a, 2 * b, c];
+  return { t: "Équation de tangente",
+    q: "<p>Soit f définie sur ℝ par f(x) = " + poly(cs) + ".</p>" + Q(["Calculer f′(x).", "Calculer f(" + N(x0) + ") et f′(" + N(x0) + ").", "Déterminer l’équation de la tangente T à la courbe de f au point d’abscisse " + N(x0) + "."]),
+    c: Q(["f′(x) = <b>" + poly(dcs) + "</b>.", "f(" + N(x0) + ") = " + N(y0) + " et f′(" + N(x0) + ") = " + N(m) + ".", "T : y = f′(a)(x − a) + f(a), soit y = " + N(m) + fac(x0) + " " + (y0 < 0 ? "− " + (-y0) : "+ " + y0) + ", donc <b>T : y = " + poly([m, p]) + "</b>."]) };
 }
-function g_tang(R, L){
-  var b = R.i(-4, 4), c = R.i(-5, 5), a = R.i(-3, 3);
-  var f = function(x){ return x * x + b * x + c; }, m = 2 * a + b, p = f(a) - m * a;
-  var q = ["Calculer f′(x).", "Déterminer l'équation de la tangente T à C<sub>f</sub> au point d'abscisse " + z(a) + "."];
-  var co = ["f′(x) = " + pl([2, b]) + ".", "f(" + z(a) + ") = " + z(f(a)) + ", f′(" + z(a) + ") = " + z(m) + ". T : y = " + z(m) + li(a) + sg(f(a)) + " = " + pl([m, p]) + "."];
-  if(L >= 2){ var k = b + 2 * R.i(-3, 3), x1 = (k - b) / 2; q.push("En quel point la tangente est-elle parallèle à la droite y = " + pl([k, 1]) + " ?"); co.push("f′(x) = " + z(k) + " ⇔ 2x " + sg(b) + " = " + z(k) + " ⇔ x = " + z(x1) + ". Point (" + z(x1) + " ; " + z(f(x1)) + ")."); }
-  if(L >= 4){ q.push("Étudier la position de C<sub>f</sub> par rapport à T."); co.push("f(x) − (" + pl([m, p]) + ") = " + pl([1, b - m, c - p]) + " = " + li(a) + "² ≥ 0 : C<sub>f</sub> est au-dessus de T."); }
-  return {t: "Tangente à une courbe", q: "<p>Soit f(x) = " + pl([1, b, c]) + ".</p>" + ol(q), c: ol(co)};
+function dv_der(R, L) {
+  var T = [
+    function () { var a = R.nz(-4, 4), b = R.i(-5, 5), c = R.i(-6, 6), d = R.i(-9, 9); return [poly([a, b, c, d]), poly([3 * a, 2 * b, c]), "(x<sup>n</sup>)′ = nx<sup>n−1</sup>"]; },
+    function () { var a = R.nz(-6, 6); return [fr(N(a), "x"), fr(N(-a), "x²"), "(1/x)′ = −1/x²"]; },
+    function () { var a = R.nz(-3, 3), b = R.i(-5, 5); return ["(" + poly([a, b]) + ")²", N(2 * a) + "(" + poly([a, b]) + ") = " + poly([2 * a * a, 2 * a * b]), "(u²)′ = 2u′u"]; },
+    function () { var a = R.nz(-3, 3), b = R.nz(-5, 5); return["(" + poly([a, b]) + ")√x", fr(poly([3 * a, b]), "2√x"), "(uv)′ = u′v + uv′ avec u′ = " + a + " et v′ = 1/(2√x) : f′(x) = " + a + "√x + " + fr(poly([a, b]), "2√x") + " = " + fr(poly([2 * a, 0]) + " + " + poly([a, b]), "2√x")]; },
+    function () { var a = R.nz(-4, 4), b, d; do { b = R.i(-5, 5); d = R.nz(-5, 5); } while (a * d - b === 0); return [fr(poly([a, b]), poly([1, d])), fr(N(a * d - b), "(" + poly([1, d]) + ")²"), "(u/v)′ = (u′v − uv′)/v² : numérateur " + a + "(" + poly([1, d]) + ") − (" + poly([a, b]) + ") = " + N(a * d - b)]; },
+    function () { var a = R.nz(-4, 4), b = R.nz(-5, 5); return [fr(1, poly([a, b])), fr(N(-a), "(" + poly([a, b]) + ")²"), "(1/v)′ = −v′/v²"]; }
+  ];
+  var idx = L < 2 ? [0, 1, 2] : (L < 3 ? [0, 2, 3, 5] : [2, 3, 4, 5]), qs = [], cc = [];
+  for (var i = 0; i < idx.length; i++) { var r = T[idx[i]](); qs.push("f(x) = " + r[0]); cc.push("f′(x) = <b>" + r[1] + "</b><br><i>" + r[2] + "</i>"); }
+  return { t: "Calculs de dérivées", q: "<p>Calculer la dérivée de chacune des fonctions suivantes (sur un intervalle où elle est dérivable).</p>" + Q(qs), c: Q(cc) };
 }
-function g_inv(R, L){
-  var a = R.p([1, 2, -1, -2, 3]);
-  var q = ["Rappeler la dérivée de f(x) = " + FS(1, "x") + " sur ]0 ; +∞[.", "Déterminer l'équation de la tangente à la courbe au point d'abscisse " + z(a) + "."];
-  var co = ["f′(x) = −" + FS(1, "x²") + ".", "f(" + z(a) + ") = " + F(1, a) + ", f′(" + z(a) + ") = " + F(-1, a * a) + ". y = " + F(-1, a * a) + "(x " + sg(-a) + ") " + (a > 0 ? "+ " + F(1, a) : "− " + F(1, -a)) + ", soit y = " + F(-1, a * a) + "x " + (a > 0 ? "+ " + F(2, a) : "− " + F(2, -a)) + "."];
-  if(L >= 3){ q.push("Cette tangente coupe l'axe des abscisses en un point. Lequel ?"); co.push("y = 0 ⇔ x = 2× " + z(a) + " = " + z(2 * a) + ". Point (" + z(2 * a) + " ; 0)."); }
-  return {t: "Tangente à l'hyperbole", q: "<p>Soit f(x) = " + FS(1, "x") + " (x ≠ 0).</p>" + ol(q), c: ol(co)};
-}
-
-/* ========== CHAPITRE 5 : VARIATIONS ET EXTREMUMS ========== */
-function g_cubic(R, L){
-  var p = R.i(-3, 1), q0 = R.i(p + 1, 3), d = R.i(-5, 5);
-  var cs = [2, -3 * (p + q0), 6 * p * q0, d], f = function(x){ return 2 * x * x * x - 3 * (p + q0) * x * x + 6 * p * q0 * x + d; };
-  var q = ["Calculer f′(x) et montrer que f′(x) = 6" + li(p) + li(q0) + ".", "Étudier le signe de f′(x) et dresser le tableau de variations de f.", "Préciser les extremums locaux de f."];
-  var co = ["f′(x) = " + pl([6, -6 * (p + q0), 6 * p * q0]) + " = 6(" + pl([1, -(p + q0), p * q0]) + ") = 6" + li(p) + li(q0) + ".",
-    "Trinôme de racines " + z(p) + " et " + z(q0) + ", a > 0 : positif à l'extérieur." + varTab(["−∞", z(p), z(q0), "+∞"], ["+", "−", "+"], ["", z(f(p)), z(f(q0)), ""]),
-    "Maximum local " + z(f(p)) + " en x = " + z(p) + " ; minimum local " + z(f(q0)) + " en x = " + z(q0) + "."];
-  if(L >= 4){ q.push("Donner l'équation de la tangente au point d'abscisse 0."); co.push("f(0) = " + z(d) + ", f′(0) = " + z(6 * p * q0) + " : y = " + pl([6 * p * q0, d]) + "."); }
-  return {t: "Étude d'une fonction polynôme de degré 3", q: "<p>Soit f(x) = " + pl(cs) + " sur ℝ.</p>" + ol(q), c: ol(co)};
-}
-function g_quot(R, L){
-  var a = R.nz(-3, 3), b = R.i(-5, 5), c = R.nz(-4, 4); if(a * c - b === 0) b = b + 1;
-  var num = a * c - b;
-  var q = ["Calculer f′(x) pour x > " + z(-c) + ".", "En déduire le sens de variation de f sur ]" + z(-c) + " ; +∞[."];
-  var co = ["f′(x) = " + FS(z(a) + "(x " + sg(c) + ") − (" + pl([a, b]) + ")", "(x " + sg(c) + ")²") + " = " + FS(z(num), "(x " + sg(c) + ")²") + ".", "Le dénominateur est positif et " + z(num) + (num > 0 ? " > 0 : f est croissante." : " < 0 : f est décroissante.")];
-  if(L >= 3){ var x1 = -c + 1; q.push("Calculer f(" + z(x1) + ") et donner l'équation de la tangente en ce point."); co.push("f(" + z(x1) + ") = " + z(a * x1 + b) + ", f′(" + z(x1) + ") = " + z(num) + " : y = " + z(num) + li(x1) + sg(a * x1 + b) + " = " + pl([num, a * x1 + b - num * x1]) + "."); }
-  return {t: "Variations d'une fonction quotient", q: "<p>Soit f(x) = " + FS(pl([a, b]), "x " + sg(c)) + ".</p>" + ol(q), c: ol(co)};
-}
-function g_boite(R, L){
-  var k = R.i(2, 5), Lg = 6 * k;
-  var q = ["On découpe un carré de côté x à chaque coin d'une plaque carrée de " + Lg + " cm de côté, puis on replie pour former une boîte sans couvercle. Montrer que son volume est V(x) = x(" + Lg + " − 2x)² pour x ∈ [0 ; " + 3 * k + "].",
-    "Montrer que V′(x) = (" + Lg + " − 2x)(" + Lg + " − 6x).", "Dresser le tableau de variations de V et en déduire le volume maximal."];
-  var co = ["La base est un carré de côté " + Lg + " − 2x et la hauteur vaut x.",
-    "V′(x) = (" + Lg + " − 2x)² + x × 2(" + Lg + " − 2x) × (−2) = (" + Lg + " − 2x)[(" + Lg + " − 2x) − 4x] = (" + Lg + " − 2x)(" + Lg + " − 6x).",
-    "Sur [0 ; " + 3 * k + "], " + Lg + " − 2x ≥ 0 ; V′ s'annule en x = " + k + "." + varTab(["0", z(k), z(3 * k)], ["+", "−"], ["0", z(16 * k * k * k), "0"], "V") + "Volume maximal : " + 16 * k * k * k + " cm³ pour x = " + k + " cm."];
-  return {t: "Optimisation : la boîte", q: ol(L<= 1 ? q.slice(0, 2) : q), c: ol(L <= 1 ? co.slice(0, 2) : co)};
-}
-function g_benef(R, L){
-  var p = R.i(1, 3), q0 = R.i(p + 2, 8), d = R.i(-40, -10), max = q0 + 2;
-  var B = function(x){ return -2 * x * x * x + 3 * (p + q0) * x * x - 6 * p * q0 * x + d; };
-  var q = ["Une entreprise produit x centaines d'objets (x ∈ [0 ; " + max + "]). Son bénéfice, en milliers d'euros, est B(x) = " + pl([-2, 3 * (p + q0), -6 * p * q0, d]) + ". Calculer B′(x) et le factoriser.", "Dresser le tableau de variations de B sur [0 ; " + max + "].", "Pour quelle production le bénéfice est-il maximal ?"];
-  var co = ["B′(x) = " + pl([-6, 6 * (p + q0), -6 * p * q0]) + " = −6" + li(p) + li(q0) + ".",
-    varTab(["0", z(p), z(q0), z(max)], ["−", "+", "−"], [z(B(0)), z(B(p)), z(B(q0)), z(B(max))], "B"),
-    "On compare B(0) = " + z(B(0)) + " et B(" + q0 + ") = " + z(B(q0)) + " : le maximum est " + z(Math.max(B(0), B(q0))) + " k€, pour x = " + (B(q0) >= B(0) ? q0 + " centaines d'objets." : "0.")];
-  return {t: "Bénéfice maximal", q: ol(q), c: ol(co)};
+function dv_hor(R, L) {
+  var p = R.i(1, 3), c = R.i(-6, 6), s = p + R.i(1, 2), m = 3 * (s * s - p * p);
+  var f = function (x) { return x * x * x - 3 * p * p * x + c; };
+  return { t: "Tangentes horizontales et parallèles",
+    q: "<p>Soit f(x) = " + poly([1, 0, -3 * p * p, c]) + " sur ℝ.</p>" + Q(["Calculer f′(x).", "Déterminer les points de la courbe où la tangente est horizontale.", "Existe-t-il des points où la tangente est parallèle à la droite d’équation y = " + m + "x + 1 ? Si oui, lesquels ?"]),
+    c: Q(["f′(x) = <b>" + poly([3, 0, -3 * p * p]) + "</b> = 3(x − " + p + ")(x + " + p + ").", "Tangente horizontale ⇔ f′(x) = 0 ⇔ x = " + p + " ou x = −" + p + ". <b>Points (" + p + " ; " + N(f(p)) + ") et (−" + p + " ; " + N(f(-p)) + ")</b>.",
+      "Parallèle ⇔ même coefficient directeur : f′(x) = " + m + " ⇔ 3x² = " + (m + 3 * p * p) + " ⇔ x² = " + s * s + " ⇔ x = ±" + s + ". <b>Points (" + s + " ; " + N(f(s)) + ") et (−" + s + " ; " + N(f(-s)) + ")</b>."]) };
 }
 
-/* ========== CHAPITRE 6 : EXPONENTIELLE ========== */
-function g_esimpl(R, L){
-  var a = R.i(1, 4), b = R.nz(-3, 3), c = R.i(2, 3), k = R.nz(-3, 3);
-  var q = ["Simplifier A = " + ex(a + "x") + " × " + ex(pl([-1, b])) + ".", "Simplifier B = " + FS(ex(pl([c, k])), ex("x")) + ".", "Simplifier C = (" + ex("x") + ")<sup>" + c + "</sup> × " + ex(z(-c) + "x") + "."];
-  var co = ["A = " + ex(pl([a - 1, b])) + ".", "B = " + ex(pl([c - 1, k])) + ".", "C = " + ex(c + "x") + " × " + ex(z(-c) + "x") + " = e<sup>0</sup> = 1."];
-  if(L >= 3){ q.push("Montrer que pour tout réel x, (" + ex("x") + " + " + ex("−x") + ")² − (" + ex("x") + " − " + ex("−x") + ")² = 4."); co.push("(A + B)² − (A − B)² = 4AB = 4 × " + ex("x") + " × " + ex("−x") + " = 4e<sup>0</sup> = 4."); }
-  return {t: "Calculs avec l'exponentielle", q: ol(q), c: ol(co)};
+/* ================= CH 5 : VARIATIONS ================= */
+function vr_cub(R, L) {
+  var r1 = R.i(-3, 1), r2 = r1 + R.i(1, 4), d = R.i(-8, 8), s = L >= 3 ? R.s() : 1;
+  var cs = [2 * s, -3 * s * (r1 + r2), 6 * s * r1 * r2, d];
+  var f = function (x) { return 2 * s * x * x * x - 3 * s * (r1 + r2) * x * x + 6 * s * r1 * r2 * x + d; };
+  return { t: "Variations d’un polynôme de degré 3",
+    q: "<p>Soit f(x) = " + poly(cs) + " sur ℝ.</p>" + Q(["Calculer f′(x) et montrer que f′(x) = " + N(6 * s) + fac(r1) + fac(r2) + ".", "Étudier le signe de f′(x).", "Dresser le tableau de variations de f (avec les extremums)."]),
+    c: Q(["f′(x) = " + poly([6 * s, -6 * s * (r1 + r2), 6 * s * r1 * r2]) + " = " + N(6 * s) + "(" + poly([1, -(r1 + r2), r1 * r2]) + ") = " + N(6 * s) + fac(r1) + fac(r2) + ".",
+      "Trinôme de racines " + N(r1) + " et " + N(r2) + ", du signe de " + N(6 * s) + " à l’extérieur des racines.",
+      vtab(["−∞", N(r1), N(r2), "+∞"], s > 0 ? ["+", "−", "+"] : ["−", "+", "−"], ["", N(f(r1)), N(f(r2)), ""], "f") + (s > 0 ? "Maximum local " + N(f(r1)) + " en " + N(r1) + ", minimum local " + N(f(r2)) + " en " + N(r2) + "." : "Minimum local " + N(f(r1)) + " en " + N(r1) + ", maximum local " + N(f(r2)) + " en " + N(r2) + ".")]) };
 }
-function g_eeq(R, L){
-  var a = R.i(2, 5), c = R.i(-2, 1), s = R.nz(-4, 4), b = R.i(-5, 5), d = b + s * (a - c);
-  var q = ["Résoudre " + ex(pl([a, b])) + " = " + ex(pl([c, d])) + ".", "Résoudre " + ex(pl([a, b])) + " ≥ 1."];
-  var co = ["La fonction exp est strictement croissante donc " + pl([a, b]) + " = " + pl([c, d]) + " ⇔ " + z(a - c) + "x = " + z(d - b) + " ⇔ x = " + z(s) + ".", "1 = e<sup>0</sup>, donc " + pl([a, b]) + " ≥ 0 ⇔ x ≥ " + F(-b, a) + ". S = [" + F(-b, a) + " ; +∞[."];
-  if(L >= 3){ var m = R.i(2, 4); q.push("Résoudre e<sup>2x</sup> " + sg(m - 1).replace(" + 0", " + 0") + "e<sup>x</sup> − " + m + " = 0 en posant X = e<sup>x</sup>."); co.push("X² " + sg(m - 1) + "X − " + m + " = 0 ⇔ (X − 1)(X + " + m + ") = 0. X = −" + m + " impossible car e<sup>x</sup> > 0 ; X = 1 ⇔ x = 0. S = {0}."); }
-  return {t: "Équations et inéquations", q: ol(q), c: ol(co)};
+function vr_quo(R, L) {
+  var a = R.nz(-4, 4), c = R.i(1, 4), b; do { b = R.i(-6, 6); } while (a * c - b === 0);
+  var k = a * c - b;
+  var qs = ["Justifier que f est dérivable sur I = ]−" + c + " ; +∞[ et calculer f′(x).", "En déduire le sens de variation de f sur I."];
+  var cc = ["f est un quotient de fonctions dérivables, le dénominateur ne s’annule pas sur I.<br>f′(x) = " + fr(a + "(x + " + c + ") − (" + poly([a, b]) + ")", "(x + " + c + ")²") + " = <b>" + fr(N(k), "(x + " + c + ")²") + "</b>.",
+    "Un carré est positif et " + N(k) + (k > 0 ? " &gt; 0 : f est <b>strictement croissante</b> sur I." : " &lt; 0 : f est <b>strictement décroissante</b> sur I.")];
+  if (L >= 3) { qs.push("Déterminer l’équation de la tangente à la courbe de f au point d’abscisse 0."); cc.push("f(0) = " + F(b, c) + " et f′(0) = " + F(k, c * c) + ". <b>T : y = " + F(k, c * c) + "x + " + F(b, c) + "</b>"); }
+  return { t: "Variations d’une fonction quotient", q: "<p>Soit f(x) = " + fr(poly([a, b]), "x + " + c) +".</p>" + Q(qs), c: Q(cc) };
 }
-function g_eder(R, L){
-  var a = R.p([1, -1]), b = R.i(-4, 4), x0 = -(a + b) / a;
-  var q = ["Montrer que f′(x) = (" + pl([a, a + b]) + ")" + ex("x") + ".", "Étudier le signe de f′(x) et dresser le tableau de variations de f.", "Donner l'extremum de f."];
-  var co = ["f = uv avec u = " + pl([a, b]) + ", v = e<sup>x</sup> : f′ = " + z(a) + ex("x") + " + (" + pl([a, b]) + ")" + ex("x") + " = (" + pl([a, a + b]) + ")" + ex("x") + ".",
-    "e<sup>x</sup> > 0, donc f′ est du signe de " + pl([a, a + b]) + ", qui s'annule en " + z(x0) + "." + varTab(["−∞", z(x0), "+∞"], a > 0 ? ["−", "+"] : ["+", "−"], ["", z(-a) + ex(z(x0)), ""]),
-    (a > 0 ? "Minimum" : "Maximum") + " f(" + z(x0) + ") = (" + z(a * x0 + b) + ")" + ex(z(x0)) + " = " + (a > 0 ? "−" : "") + ex(z(x0)) + "."];
-  return {t: "Étude d'une fonction avec exponentielle", q: "<p>Soit f(x) = (" + pl([a, b]) + ")" + ex("x") + " sur ℝ.</p>" + ol(q), c: ol(co)};
+function vr_box(R, L) {
+  var Lg = R.p([12, 18, 24, 30]), x = Lg / 6, Vm = 2 * Lg * Lg * Lg / 27;
+  return { t: "Optimisation : la boîte",
+    q: "<p>Dans une plaque carrée de " + Lg + " cm de côté, on découpe aux quatre coins un carré de côté x cm, puis on replie pour former une boîte sans couvercle. x ∈ ]0 ; " + Lg / 2 + "[.</p>" + Q(["Montrer que le volume vaut V(x) = x(" + Lg + " − 2x)² = " + poly([4, -4 * Lg, Lg * Lg, 0]) + ".", "Montrer que V′(x) = (2x − " + Lg + ")(6x − " + Lg + ").", "En déduire la valeur de x qui rend le volume maximal et ce volume."]),
+    c: Q(["Le fond est un carré de côté " + Lg + " − 2x et la hauteur vaut x : V(x) = x(" + Lg + " − 2x)². En développant : x(" + Lg * Lg + " − " + 4 * Lg + "x + 4x²) = " + poly([4, -4 * Lg, Lg * Lg, 0]) + ".",
+      "V′(x) = " + poly([12, -8 * Lg, Lg * Lg]) + " et (2x − " + Lg + ")(6x − " + Lg + ") = 12x² − " + 2 * Lg + "x − " + 6 * Lg + "x + " + Lg * Lg + " = " + poly([12, -8 * Lg, Lg * Lg]) + ".",
+      "Sur ]0 ; " + Lg / 2 + "[, 2x − " + Lg + " &lt; 0 ; 6x − " + Lg + " s’annule en " + x + "." + vtab(["0", "" + x, "" + Lg / 2], ["+", "−"], ["0", "" + Vm, "0"], "V") + "<b>Volume maximal : " + Vm + " cm³ pour x = " + x + " cm.</b>"]) };
 }
-function g_egeo(R, L){
-  var a = R.nz(-3, 3), u0 = R.i(1, 5);
-  var q = ["Montrer que la suite u<sub>n</sub> = " + u0 + ex(a + "n") + " est géométrique.", "Préciser sa raison et son sens de variation."];
-  var co = ["u<sub>n+1</sub> = " + u0 + ex(a + "n " + sg(a)) + " = " + u0 + ex(a + "n") + " × " + ex(z(a)) + " = " + ex(z(a)) + "u<sub>n</sub>.", "Raison q = " + ex(z(a)) + (a > 0 ? " > 1 et u₀ > 0 : suite croissante." : " ∈ ]0 ; 1[ et u₀ > 0 : suite décroissante.")];
-  return {t: "Exponentielle et suites", q: ol(q), c: ol(co)};
-}
-
-/* ========== CHAPITRE 7 : TRIGONOMÉTRIE ========== */
-var TRG = {0: ["1", "0"], 30: [FS("√3", 2), FS(1, 2)], 45: [FS("√2", 2), FS("√2", 2)], 60: [FS(1, 2), FS("√3", 2)], 90: ["0", "1"], 120: ["−" + FS(1, 2), FS("√3", 2)], 135: ["−" + FS("√2", 2), FS("√2", 2)], 150: ["−" + FS("√3", 2), FS(1, 2)], 180: ["−1", "0"]};
-function neg(s){ return s === "0" ? "0" : (s.charAt(0) === "−" ? s.slice(1) : "−" + s); }
-function trig(deg){ var a = Math.abs(deg), t = TRG[a]; return deg >= 0 ? t : [t[0], neg(t[1])]; }
-function piF(k, d){ if(k === 0) return "0"; var g = gcd(k, d); k = k / g; d = d / g; var s = k < 0 ? "−" : "", a = Math.abs(k), num = (a === 1 ? "" : a) + "π"; return d === 1 ? s + num : s + FS(num, d); }
-function g_rad(R, L){
-  var d1 = R.p([30, 45, 60, 120, 135, 150, 210, 300]), k = R.p([2, 3, 5, 7]), dd = R.p([3, 4, 6]);
-  var q = ["Convertir " + d1 + "° en radians.", "Convertir " + piF(k, dd) + " rad en degrés."];
-  var co = [d1 + "° = " + FS(d1 + " × π", 180) + " = " + piF(d1, 180) + " rad.", piF(k, dd) + " rad = " + FS(k + " × 180", dd) + " = " + (k * 180 / dd) + "°."];
-  if(L >= 2){ var d2 = R.p([45, 60, 150]); q.push("Un arc de cercle de rayon 3 cm intercepte un angle de " + d2 + "°. Calculer sa longueur exacte."); co.push("Longueur = rayon × angle en radians = 3 × " + piF(d2, 180) + " = " + piF(3 * d2, 180) + " cm."); }
-  return {t: "Radians et degrés", q: ol(q), c: ol(co)};
-}
-function g_mp(R, L){
-  var dd = R.p([3, 4, 6]), base = R.i(-dd + 1, dd), turns = R.nz(-4, 4), k = base + 2 * dd * turns;
-  var deg = base * 180 / dd, t = trig(deg);
-  var q = ["Déterminer la mesure principale de l'angle " + piF(k, dd) + ".", "En déduire cos(" + piF(k, dd) + ") et sin(" + piF(k, dd) + ")."];
-  var co = [piF(k, dd) + " = " + piF(base, dd) + " " + (turns > 0 ? "+ " : "− ") + Math.abs(turns) + " × 2π. Mesure principale : " + piF(base, dd) + " (dans ]−π ; π]).", "cos = " + t[0] + " et sin = " + t[1] + "."];
-  if(L >= 3){ q.push("Calculer cos(π − " + piF(base, dd) + ") et sin(π + " + piF(base, dd) + ")."); co.push("cos(π − x) = −cos x = " + neg(t[0]) + " ; sin(π + x) = −sin x = " + neg(t[1]) + "."); }
-  return {t: "Mesure principale et valeurs remarquables", q: ol(q), c: ol(co)};
-}
-function g_teq(R, L){
-  var deg = R.p([30, 45, 60, 120, 135, 150]), t = trig(deg), rad = piF(deg, 180);
-  var q = ["Résoudre dans ]−π ; π] l'équation cos x = " + t[0] + ".", "Résoudre dans ]−π ; π] l'équation sin x = " + t[1] + "."];
-  var s2 = 180 - deg;
-  var co = ["cos x = cos(" + rad + ") ⇔ x = " + rad + " ou x = −" + rad + " (à 2π près). S = {−" + rad + " ; " + rad + "}.", "sin x = sin(" + rad + ") ⇔ x = " + rad + " ou x = π − " + rad + " = " + piF(s2, 180) + ". S = {" + piF(Math.min(deg, s2), 180) + " ; " + piF(Math.max(deg, s2), 180) + "}."];
-  if(L >= 3){ q.push("Résoudre dans ]−π ; π] l'inéquation cos x ≥ " + trig(60)[0] + "."); co.push("Sur le cercle, cos x ≥ ½ pour les points à droite de la droite x = ½ : S = [−" + piF(1, 3) + " ; " + piF(1, 3) + "]."); }
-  return {t: "Équations trigonométriques", q: ol(q), c: ol(co)};
-}
-function g_pyth(R, L){
-  var t = R.p([[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25]]);
-  var q = ["Soit x ∈ ]" + FS("π", 2) + " ; π[ tel que sin x = " + FS(t[1], t[2]) + ". Calculer cos x.", "En déduire cos(−x), sin(π − x) et cos(π + x)."];
-  var co = ["cos² x = 1 − sin² x = 1 − " + FS(t[1] * t[1], t[2] * t[2]) + " = " + FS(t[0] * t[0], t[2] * t[2]) + ". Or cos x < 0 sur ]π/2 ; π[, donc cos x = −" + FS(t[0], t[2]) + ".", "cos(−x) = cos x = −" + FS(t[0], t[2]) + " ; sin(π − x) = sin x = " + FS(t[1], t[2]) + " ; cos(π + x) = −cos x = " + FS(t[0], t[2]) + "."];
-  return {t: "Relation cos² + sin² = 1", q: ol(q), c: ol(co)};
+function vr_ben(R, L) {
+  var a = R.i(1, 2), b = 3 * a + R.i(1, 3), M = b + R.i(1, 3), d = -R.i(10, 60);
+  var B = function (x) { return -2 * x * x * x + 3 * (a + b) * x * x - 6 * a * b * x + d; };
+  return { t: "Bénéfice maximal",
+    q: "<p>Une entreprise fabrique x centaines d’objets (x ∈ [0 ; " + M + "]). Son bénéfice, en milliers d’euros, est B(x) = " + poly([-2, 3 * (a + b), -6 * a * b, d]) + ".</p>" + Q(["Calculer B′(x) et vérifier que B′(x) = −6(x − " + a + ")(x − " + b + ").", "Dresser le tableau de variations de B sur [0 ; " + M + "].", "Quelle production maximise le bénéfice ? Quel est ce bénéfice maximal ?"]),
+    c: Q(["B′(x) = " + poly([-6, 6 * (a + b), -6 * a * b]) + " = −6(" + poly([1, -(a + b), a * b]) + ") = −6(x − " + a + ")(x − " + b + ").",
+      vtab(["0", "" + a, "" + b, "" + M], ["−", "+", "−"], [N(d), N(B(a)), N(B(b)), N(B(M))], "B"),
+      "Le maximum est le plus grand entre B(0) = " + N(d) + " et B(" + b + ") = " + N(B(b)) + ". <b>Il faut produire " + b + " centaines d’objets ; bénéfice maximal : " + N(B(b)) + " milliers d’euros.</b>"]) };
 }
 
-/* ========== CHAPITRE 8 : PRODUIT SCALAIRE ========== */
-function g_psco(R, L){
-  var a = R.nz(-5, 5), b = R.nz(-5, 5), c = R.nz(-5, 5), d = R.nz(-5, 5);
-  var ps = a * c + b * d, nu = a * a + b * b, nv = c * c + d * d;
-  var q = ["Calculer u⃗ · v⃗.", "Calculer ‖u⃗‖ et ‖v⃗‖.", "Les vecteurs sont-ils orthogonaux ?"];
-  var co = ["u⃗ · v⃗ = " + z(a) + " × " + z(c) + " + " + z(b) + " × " + z(d) + " = " + ps + ".", "‖u⃗‖ = √(" + nu + ") = " + sq(nu) + " ; ‖v⃗‖ = " + sq(nv) + ".", ps === 0 ? "Oui, le produit scalaire est nul." : "Non, le produit scalaire n'est pas nul."];
-  if(L >= 3){ var cs = ps / Math.sqrt(nu * nv), ang = Math.acos(cs) * 180 / Math.PI; q.push("Déterminer une valeur approchée au degré près de l'angle (u⃗ , v⃗)."); co.push("cos θ = " + FS(ps, sq(nu) + " × " + sq(nv)) + " ≈ " + z(Math.round(cs * 1000) / 1000) + ", donc θ ≈ " + Math.round(ang) + "°."); }
-  return {t: "Produit scalaire en repère orthonormé", q: "<p>u⃗(" + z(a) + " ; " + z(b) + ") et v⃗(" + z(c) + " ; " + z(d) + ").</p>" + ol(q), c: ol(co)};
+/* ================= CH 6 : EXPONENTIELLE ================= */
+function ex_simp(R, L) {
+  var a = R.nz(-4, 4), b = R.nz(-4, 4), c = R.i(-5, 5), k = R.i(2, 4), p = R.nz(-3, 3), q = R.i(-5, 5), r = R.nz(-3, 3), s = R.i(-5, 5);
+  var e1 = poly([a + b, c]), e2 = poly([k - 1, 0]), e3 = poly([p - r, q - s]);
+  return { t: "Propriétés algébriques de l’exponentielle",
+    q: "<p>Écrire chaque expression sous la forme e<sup>…</sup>.</p>" + Q(["A = " + ex(poly([a, 0])) + " × " + ex(poly([b, c])), "B = (e<sup>x</sup>)<sup>" + k + "</sup> × e<sup>−x</sup>", "C = " + fr(ex(poly([p, q])), ex(poly([r, s])))]),
+    c: Q(["e<sup>a</sup> × e<sup>b</sup> = e<sup>a+b</sup> : <b>A = " + ex(e1) + "</b>", "(e<sup>x</sup>)<sup>" + k + "</sup> = e<sup>" + k + "x</sup> : <b>B = " + ex(e2) + "</b>" + (k - 1 === 0 ? " = 1" : ""), "e<sup>a</sup>/e<sup>b</sup> = e<sup>a−b</sup> : <b>C = " + ex(e3) + "</b>" + (e3 === "0" ? " = 1" : "")]) };
 }
-function g_orth(R, L){
-  var b = R.p([1, 2, 3, 4]), a = R.nz(-4, 4), m = R.nz(-5, 5), c = -m * b / a;
-  if(c !== Math.round(c)){ a = b; c = -m; }
-  var q = ["Déterminer m pour que u⃗(m ; " + z(a) + ") et v⃗(" + z(b) + " ; " + z(c) + ") soient orthogonaux."];
-  var co = ["u⃗ · v⃗ = " + z(b) + "m " + sg(a * c) + " = 0 ⇔ m = " + F(-a * c, b) + "."];
-  if(L >= 3){ q.push("Avec cette valeur, calculer ‖u⃗ + v⃗‖²."); var mm = -a * c / b; co.push("‖u⃗ + v⃗‖² = ‖u⃗‖² + ‖v⃗‖² + 2u⃗·v⃗ = " + z(mm * mm + a * a) + " + " + (b * b + c * c) + " + 0 = " + z(mm * mm + a * a + b * b + c * c) + "."); }
-  return {t: "Vecteurs orthogonaux", q: ol(q), c: ol(co)};
+function ex_eq(R, L) {
+  var a = R.nz(-4, 4), c; do { c = R.nz(-4, 4); } while (c === a);
+  var b = R.i(-6, 6), d = R.i(-6, 6), a2 = R.nz(-3, 3), b2 = R.i(-5, 5), c2 = R.i(-5, 5), m = R.i(2, 6);
+  var qs = ["Résoudre " + ex(poly([a, b])) + " = " + ex(poly([c, d])) + ".", "Résoudre " + ex(poly([a2, b2])) + " ≤ " + ex(N(c2)) + "."];
+  var cc = ["e<sup>A</sup> = e<sup>B</sup> ⇔ A = B : " + poly([a, b]) + " = " + poly([c, d]) + " ⇔ " + N(a - c) + "x = " + N(d - b) + " ⇔ <b>x = " + F(d - b, a - c) + "</b>.",
+    "exp est strictement croissante : " + poly([a2, b2]) + " ≤ " + N(c2) + " ⇔ " + cf(a2) + "x ≤ " + N(c2 - b2) + " ⇔ <b>x " + (a2 > 0 ? "≤ " : "≥ ") + F(c2 - b2, a2) + "</b>" + (a2 < 0 ? " (on divise par un nombre négatif : le sens change)." : ".")];
+  if (L >= 3) { qs.push("Résoudre e<sup>2x</sup> + " + (m - 1) + "e<sup>x</sup> − " + m + " = 0 en posant X = e<sup>x</sup>."); cc.push("X² + " + (m - 1) + "X − " + m + " = 0 ; Δ = " + ((m - 1) * (m - 1) + 4 * m) + " = " + (m + 1) + "², racines 1 et −" + m + ". e<sup>x</sup> = −" + m + " est impossible (e<sup>x</sup> &gt; 0) ; e<sup>x</sup> = 1 ⇔ x = 0. <b>S = {0}</b>"); }
+  return { t: "Équations et inéquations", q: Q(qs), c: Q(cc) };
 }
-function g_kashi(R, L){
-  var b = R.i(3, 9), c = R.i(3, 9), A = R.p([60, 120]), cs = A === 60 ? 0.5 : -0.5;
-  var a2 = b * b + c * c - 2 * b * c * cs;
-  var q = ["Dans le triangle ABC, AB = " + c + ", AC = " + b + " et BAC = " + A + "°. Calculer AB⃗ · AC⃗.", "Calculer BC (valeur exacte)."];
-  var co = ["AB⃗ · AC⃗ = AB × AC × cos(" + A + "°) = " + c + " × " + b + " × " + (cs > 0 ? FS(1, 2) : "(−" + FS(1, 2) + ")") + " = " + z(b * c * cs) + ".", "Al-Kashi : BC² = AB² + AC² − 2AB⃗·AC⃗ = " + c * c + " + " + b * b + " − 2 × " + z(b * c * cs) + " = " + a2 + ", donc BC = " + sq(a2) + "."];
-  if(L >= 3){ q.push("Calculer cos(ABC) (valeur exacte)."); co.push("AC² = AB² + BC² − 2·AB·BC·cos(B) ⇒ cos B = " + FS(c * c + a2 - b * b, "2 × " + c + " × " + sq(a2)) + "."); }
-  return {t: "Formule d'Al-Kashi", q: ol(q), c: ol(co)};
+function ex_var(R, L) {
+  var a = R.p([1, -1, 2, -2]), xs = R.i(-3, 2), b = -a * (xs + 1);
+  return { t: "Étude d’une fonction avec exponentielle",
+    q: "<p>Soit f(x) = (" + poly([a, b]) + ")e<sup>x</sup> sur ℝ.</p>" + Q(["Montrer que f′(x) = (" + poly([a, a + b]) + ")e<sup>x</sup>.", "Étudier le signe de f′(x).", "Dresser le tableau de variations de f et donner son extremum."]),
+    c: Q(["(uv)′ = u′v + uv′ avec u = " + poly([a, b]) + ", v = e<sup>x</sup> : f′(x) = " + a + "e<sup>x</sup> + (" + poly([a, b]) + ")e<sup>x</sup> = (" + poly([a, a + b]) + ")e<sup>x</sup>.",
+      "e<sup>x</sup> &gt; 0, donc f′(x) a le signe de " + poly([a, a + b]) + ", qui s’annule en x = " + N(xs) + ".",
+      vtab(["−∞", N(xs), "+∞"], a > 0 ? ["−", "+"] : ["+", "−"], ["", ce(-a, N(xs)), ""], "f") + "<b>" + (a > 0 ? "Minimum" : "Maximum") + " : f(" + N(xs) + ") = " + ce(-a, N(xs)) + "</b>" + (xs === 0 ? " = " + N(-a) : "") + "."]) };
 }
-function g_tri(R, L){
-  var xA = R.i(-3, 3), yA = R.i(-3, 3), p = R.nz(-3, 3), q0 = R.nz(-3, 3), k = R.nz(-2, 2), right = L >= 2 && R.f() < 0.6;
-  var B = [xA + p, yA + q0], Cc = right ? [xA - k * q0, yA + k * p] : [xA + R.nz(-3, 3), yA + R.nz(-3, 3)];
-  var ab = [p, q0], ac = [Cc[0] - xA, Cc[1] - yA], ps = ab[0] * ac[0] + ab[1] * ac[1];
-  var q = ["Calculer les coordonnées de AB⃗ et AC⃗.", "Calculer AB⃗ · AC⃗.", "Le triangle ABC est-il rectangle en A ?"];
-  var co = ["AB⃗(" + z(ab[0]) + " ; " + z(ab[1]) + "), AC⃗(" + z(ac[0]) + " ; " + z(ac[1]) + ").", "AB⃗ · AC⃗ = " + z(ab[0] * ac[0]) + sg(ab[1] * ac[1]) + " = " + ps + ".", ps === 0 ? "Oui, AB⃗ · AC⃗ = 0." : "Non, AB⃗ · AC⃗ ≠ 0."];
-  return {t: "Triangle et produit scalaire", q: "<p>A(" + z(xA) + " ; " + z(yA) + "), B(" + z(B[0]) + " ; " + z(B[1]) + "), C(" + z(Cc[0]) + " ; " + z(Cc[1]) + ").</p>" + ol(q), c: ol(co)};
+function ex_tan(R, L) {
+  var k = R.p([1, 2, -1, 3]), c = R.i(-4, 4), m = k * c + 1;
+  return { t: "Tangente et exponentielle",
+    q: "<p>Soit f(x) = " + fac(-c) + ex(poly([k, 0])) + " sur ℝ.</p>" + Q(["Calculer f′(x).", "Calculer f(0) et f′(0).", "En déduire l’équation de la tangente en 0."]),
+    c: Q(["(e<sup>kx</sup>)′ = ke<sup>kx</sup>. f′(x) = " + ex(poly([k, 0])) + " + " + P(k) + fac(-c) + ex(poly([k, 0])) + " = <b>(" + poly([k, m]) + ")" + ex(poly([k, 0])) + "</b>.", "f(0) = " + N(c) + " et f′(0) = " + N(m) + ".", "<b>T : y = " + poly([m, c]) + "</b>"]) };
 }
 
-/* ========== CHAPITRE 9 : GÉOMÉTRIE REPÉRÉE ========== */
-function eqd(a, b, c){ var s = ""; if(a !== 0) s = pl([a, 0]).replace("x", "x"); if(b !== 0) s += (s === "" ? (b < 0 ? "−" : "") : (b < 0 ? " − " : " + ")) + (Math.abs(b) === 1 ? "" : Math.abs(b)) + "y"; if(c !== 0) s += sg(c); return s + " = 0"; }
-function g_droite(R, L){
-  var a = R.nz(-4, 4), b = R.nz(-4, 4), x0 = R.i(-4, 4), y0 = R.i(-4, 4), c = -a * x0 - b * y0;
-  var q = ["Déterminer une équation cartésienne de la droite d passant par A(" + z(x0) + " ; " + z(y0) + ") et de vecteur normal n⃗(" + z(a) + " ; " + z(b) + ").", "Donner un vecteur directeur de d."];
-  var co = ["d : " + z(a) + "x " + sg(b) + "y + c = 0 et A ∈ d donne c = " + z(c) + ". d : " + eqd(a, b, c) + ".", "u⃗(" + z(-b) + " ; " + z(a) + ") (on vérifie que n⃗ · u⃗ = 0)."];
-  if(L >= 3){ q.push("Déterminer l'équation de la droite d′ perpendiculaire à d passant par l'origine."); co.push("Un vecteur normal de d′ est u⃗(" + z(-b) + " ; " + z(a) + ") : d′ : " + eqd(-b, a, 0) + "."); }
-  return {t: "Droite et vecteur normal", q: ol(q), c: ol(co)};
+/* ================= CH 7 : TRIGONOMÉTRIE ================= */
+var CV = { 0: "1", 30: "√3/2", 45: "√2/2", 60: "1/2", 90: "0" }, SV = { 0: "0", 30: "1/2", 45: "√2/2", 60: "√3/2", 90: "1" };
+function trig(d) {
+  d = ((d % 360) + 360) % 360;
+  var r, a, b;
+  if (d <= 90) { r = d; a = 1; b = 1; } else if (d <= 180) { r = 180 - d; a = -1; b = 1; } else if (d <= 270) { r = d - 180; a = -1; b = -1; } else { r = 360 - d; a = 1; b = -1; }
+  var w = function (v, s) { return (v === "0" || s > 0) ? v : "−" + v; };
+  return [w(CV[r], a), w(SV[r], b)];
 }
-function g_cercle(R, L){
-  var h = R.i(-4, 4), k = R.i(-4, 4), r = R.i(1, 6), e = h * h + k * k - r * r;
-  var expd = "x² + y²" + (h !== 0 ? sg(-2 * h) + "x" : "") + (k !== 0 ? sg(-2 * k) + "y" : "") + (e !== 0 ? sg(e) : "") + " = 0";
-  var q = ["Montrer que l'ensemble des points M(x ; y) tels que " + expd + " est un cercle dont on précisera le centre et le rayon."];
-  var co = [(h !== 0 ? li(h) + "² − " + h * h : "x²") + (k !== 0 ? " + " + li(k, "y") + "² − " + k * k : " + y²") + (e !== 0 ? sg(e) : "") + " = 0 ⇔ " + (h !== 0 ? li(h) : "x") + "² + " + (k !== 0 ? li(k, "y") : "y") + "² = " + r * r + ". Cercle de centre Ω(" + z(h) + " ; " + z(k) + ") et de rayon " + r + "."];
-  if(L >= 3){ q.push("Le point A(" + z(h + r) + " ; " + z(k) + ") appartient-il au cercle ?"); co.push("ΩA = " + r + " = rayon : oui."); }
-  return {t: "Équation d'un cercle", q: ol(q), c: ol(co)};
+function tr_conv(R, L) {
+  var D1 = [30, 45, 60, 120, 135, 150, 210, 225, 270, 300, 315, 330], qs = [], cc = [], i;
+  for (i = 0; i < 3; i++) { var d = R.p(D1); qs.push(d + "° en radians"); cc.push(d + "° = " + d + " × " + fr("π", 180) + " = <b>" + piF(d, 180) + "</b> rad"); }
+  for (i = 0; i < 2; i++) { var n = R.p([3, 4, 6, 5, 12]), k = R.i(1, 2 * n - 1); qs.push(piF(k, n) + " rad en degrés"); cc.push(piF(k, n) + " = " + fr(k + " × 180", n) + " = <b>" + D(180 * k / n, 1) + "°</b>"); }
+  return { t: "Radians et degrés", q: "<p>Convertir :</p>" + Q(qs), c: "<p>On utilise π rad = 180°.</p>" + Q(cc) };
 }
-function g_tangc(R, L){
-  var h = R.i(-3, 3), k = R.i(-3, 3), t = R.p([[3, 4], [4, 3], [-3, 4], [3, -4]]), M = [h + t[0], k + t[1]];
-  var c = -t[0] * M[0] - t[1] * M[1];
-  var q = ["Écrire une équation du cercle C de centre Ω(" + z(h) + " ; " + z(k) + ") passant par M(" + z(M[0]) + " ; " + z(M[1]) + ").", "Déterminer une équation de la tangente à C en M."];
-  var co = ["ΩM² = " + t[0] * t[0] + " + " + t[1] * t[1] + " = 25, r = 5. C : " + (h ? li(h) : "x") + "² + " + (k ? li(k, "y") : "y") + "² = 25.", "La tangente est perpendiculaire à ΩM⃗(" + z(t[0]) + " ; " + z(t[1]) + "), vecteur normal. Équation : " + eqd(t[0], t[1], c) + "."];
-  return {t: "Tangente à un cercle", q: ol(q), c: ol(co)};
+function tr_mp(R, L) {
+  var n = R.p([3, 4, 6]), k = R.s() * R.i(2 * n + 1, 8 * n), kp = ((k % (2 * n)) + 2 * n) % (2 * n);
+  if (kp > n) { kp -= 2 * n; }
+  var tours = (k - kp) / (2 * n), cs = trig(180 * kp / n);
+  return { t: "Mesure principale",
+    q: "<p>On considère l’angle de mesure " + piF(k, n) + " rad.</p>" + Q(["Déterminer sa mesure principale (dans ]−π ; π]).", "Placer le point correspondant sur le cercle trigonométrique et donner son cosinus et son sinus."]),
+    c: Q(piF(k, n) === "" ? [] : [piF(k, n) + " = " + piF(kp, n) + " " + (tours < 0 ? "− " + (-tours) : "+ " + tours) + " × 2π. Comme " + piF(kp, n) + " ∈ ]−π ; π], <b>la mesure principale est " + piF(kp, n) + "</b>.",
+      "cos(" + piF(kp, n) + ") = <b>" + cs[0] + "</b> et sin(" + piF(kp, n) + ") = <b>" + cs[1] + "</b>."]) };
 }
-function g_diam(R, L){
-  var xA = R.i(-4, 2), yA = R.i(-4, 2), xB = xA + 2 * R.i(1, 3), yB = yA + 2 * R.i(-2, 3);
-  var h = (xA + xB) / 2, k = (yA + yB) / 2, r2 = ((xB - xA) * (xB - xA) + (yB - yA) * (yB - yA)) / 4;
-  var q = ["Déterminer le centre et le rayon du cercle de diamètre [AB].", "Montrer que M(x ; y) appartient à ce cercle si et seulement si MA⃗ · MB⃗ = 0, et en déduire une équation du cercle."];
-  var co = ["Centre : milieu I(" + z(h) + " ; " + z(k) + "), rayon " + FS("AB", 2) + " = " + sq(r2) + ".", "M ≠ A, B est sur le cercle ⇔ AMB est rectangle en M ⇔ MA⃗ · MB⃗ = 0 : (x " + sg(-xA) + ")(x " + sg(-xB) + ") + (y " + sg(-yA) + ")(y " + sg(-yB) + ") = 0, soit " + (h ? li(h) : "x") + "² + " + (k ? li(k, "y") : "y") + "² = " + r2 + "."];
-  return {t: "Cercle de diamètre donné", q: "<p>A(" + z(xA) + " ; " + z(yA) + ") et B(" + z(xB) + " ; " + z(yB) + ").</p>" + ol(q), c: ol(co)};
+function tr_val(R, L) {
+  var qs = [], cc = [];
+  for (var i = 0; i < 4; i++) { var n = R.p([3, 4, 6]), k; do { k = R.i(-n, 2 * n); } while (k === 0); var v = trig(180 * k / n); qs.push("cos(" + piF(k, n) + ") et sin(" + piF(k, n) + ")"); cc.push("cos = <b>" + v[0] + "</b> ; sin = <b>" + v[1] + "</b>"); }
+  return { t: "Valeurs remarquables", q: "<p>Donner les valeurs exactes (à l’aide du cercle trigonométrique) :</p>" + Q(qs), c: Q(cc) };
 }
-
-/* ========== CHAPITRE 10 : PROBABILITÉS CONDITIONNELLES ========== */
-function g_arbre(R, L){
-  var pA = R.p([20, 30, 40, 60, 70]) / 100, b1 = R.p([10, 20, 30, 80, 90]) / 100, b2 = R.p([5, 15, 25, 40, 60]) / 100;
-  var AB = pA * b1, AnB = (1 - pA) * b2, PB = AB + AnB;
-  var q = ["Construire un arbre pondéré.", "Calculer P(A ∩ B).", "Calculer P(B).", "Calculer P<sub>B</sub>(A) (arrondi à 0,001)."];
-  var co = ["Branches : P(A) = " + z(pA) + ", P(Ā) = " + z(1 - pA) + " ; P<sub>A</sub>(B) = " + z(b1) + ", P<sub>A</sub>(B̄) = " + z(1 - b1) + " ; P<sub>Ā</sub>(B) = " + z(b2) + ", P<sub>Ā</sub>(B̄) = " + z(1 - b2) + ".", "P(A ∩ B) = " + z(pA) + " × " + z(b1) + " = " + z(AB) + ".", "Formule des probabilités totales : P(B) = " + z(AB) + " + " + z(1 - pA) + " × " + z(b2) + " = " + z(PB) + ".", "P<sub>B</sub>(A) = " + FS("P(A ∩ B)", "P(B)") + " = " + FS(z(AB), z(PB)) + " ≈ " + z(Math.round(AB / PB * 1000) / 1000) + "."];
-  if(L <= 1){ q = q.slice(0, 3); co = co.slice(0, 3); }
-  return {t: "Arbre pondéré", q: "<p>P(A) = " + z(pA) + ", P<sub>A</sub>(B) = " + z(b1) + " et P<sub>Ā</sub>(B) = " + z(b2) + ".</p>" + ol(q), c: ol(co)};
+function nd(d) { d = ((d % 360) + 360) % 360; if (d > 180) { d -= 360; } return d; }
+function tr_eq(R, L) {
+  var r = R.p([30, 45, 60, 120, 135, 150]), v = trig(r)[0], s = R.p([30, 45, 60, -30, -45, -60]), w = trig(s)[1], s2 = nd(180 - s);
+  var A = sortN([-r, r]), B = sortN([s, s2]);
+  return { t: "Équations trigonométriques",
+    q: "<p>Résoudre dans ]−π ; π] :</p>" + Q(["cos x = " + v, "sin x = " + w]),
+    c: Q(["cos(" + piF(r, 180) + ") = " + v + "; les solutions sont x et −x : <b>S = {" + piF(A[0], 180) + " ; " + piF(A[1], 180) + "}</b>", "sin(" + piF(s, 180) + ") = " + w + " ; sin(π − x) = sin x donne aussi " + piF(s2, 180) + " : <b>S = {" + piF(B[0], 180) + " ; " + piF(B[1], 180) + "}</b>"]) };
 }
-function g_indep(R, L){
-  var a = R.p([2, 3, 4, 5]) / 10, b = R.p([2, 4, 5, 6]) / 10, ind = R.f() < 0.5, ab = ind ? a * b : Math.round((a * b + 0.05) * 100) / 100;
-  var q = ["Les événements A et B sont-ils indépendants ?", "Calculer P(A ∪ B)."];
-  var co = ["P(A) × P(B) = " + z(a * b) + (Math.abs(ab - a * b) < 1e-9 ? " = P(A ∩ B) : indépendants." : " ≠ " + z(ab) + " : non indépendants."), "P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = " + z(a + b - ab) + "."];
-  return {t: "Indépendance", q: "<p>P(A) = " + z(a) + ", P(B) = " + z(b) + ", P(A ∩ B) = " + z(ab) + ".</p>" + ol(q), c: ol(co)};
-}
-function g_table(R, L){
-  var fg = R.i(40, 90), fn = R.i(20, 60), gg = R.i(40, 90), gn = R.i(20, 60), T = fg + fn + gg + gn;
-  var q = ["On choisit un élève au hasard. Calculer P(F) et P(S).", "Calculer P<sub>F</sub>(S) et P<sub>S</sub>(F)."];
-  var co = ["P(F) = " + F(fg + fn, T) + ", P(S) = " + F(fg + gg, T) + ".", "P<sub>F</sub>(S) = " + F(fg, fg + fn) + " ; P<sub>S</sub>(F) = " + F(fg, fg + gg) + "."];
-  return {t: "Tableau croisé", q: '<p>Dans un lycée : <table class="tv"><tr><td></td><td>Sport (S)</td><td>Pas de sport</td></tr><tr><td>Filles (F)</td><td>' + fg + '</td><td>' + fn + '</td></tr><tr><td>Garçons</td><td>' + gg + '</td><td>' + gn + '</td></tr></table></p>' + ol(q), c: ol(co)};
-}
-function g_test(R, L){
-  var p = R.p([1, 2, 5]) / 100, se = R.p([95, 98, 99]) / 100, sp = R.p([90, 95, 97]) / 100;
-  var MT = p * se, T = MT + (1 - p) * (1 - sp);
-  var q = ["Calculer P(T).", "Calculer P<sub>T</sub>(M) (arrondi à 0,001). Commenter."];
-  var co = ["P(T) = " + z(p) + " × " + z(se) + " + " + z(1 - p) + " × " + z(1 - sp) + " = " + z(T) + ".", "P<sub>T</sub>(M) = " + FS(z(MT), z(T)) + " ≈ " + z(Math.round(MT / T * 1000) / 1000) + ". Même avec un test positif, la probabilité d'être malade reste faible car la maladie est rare."];
-  return {t: "Test de dépistage", q: "<p>Une maladie touche " + z(p * 100) + " % de la population. Le test est positif chez " + z(se * 100) + " % des malades (M) et négatif chez " + z(sp * 100) + " % des non-malades.</p>" + ol(q), c: ol(co)};
+function tr_form(R, L) {
+  var TF = [["cos(−x)", 1, 0], ["cos(π − x)", -1, 0], ["cos(π + x)", -1, 0], ["sin(π − x)", 0, 1], ["sin(π + x)", 0, -1], ["sin(−x)", 0, -1], ["cos(π/2 − x)", 0, 1], ["sin(π/2 − x)", 1, 0], ["cos(π/2 + x)", 0, -1], ["sin(π/2 + x)", 1, 0]];
+  var n = L < 3 ? 3 : 4, used = [], T = [], cc = 0, ss = 0, det = [];
+  while (used.length < n) { var j = R.i(0, TF.length - 1); if (used.indexOf(j) < 0) { used.push(j); } }
+  for (var i = 0; i < n; i++) { var k = R.p([1, 2, 3, -1, -2]), t = TF[used[i]]; T.push([k, t[0]]); cc += k * t[1]; ss += k * t[2]; det.push(t[0] + " = " + (t[1] ? (t[1] > 0 ? "" : "−") + "cos x" : (t[2] > 0 ? "" : "−") + "sin x")); }
+  return { t: "Formules de trigonométrie", q: "<p>Simplifier A(x) = " + terms(T) + ".</p>", c: "<p>" + det.join("<br>") + "</p><p><b>A(x) = " + terms([[cc, "cos x"], [ss, "sin x"]]) + "</b></p>" };
 }
 
-/* ========== CHAPITRE 11 : VARIABLES ALÉATOIRES ========== */
-function g_loi(R, L){
-  var xs = [R.i(-5, -1), 0, R.i(1, 4), R.i(5, 10)], ps = [R.p([1, 2, 3]) / 10, R.p([2, 3]) / 10, R.p([1, 2]) / 10];
-  ps.push(Math.round((1 - ps[0] - ps[1] - ps[2]) * 10) / 10);
-  var E = 0, E2 = 0; for(var i = 0; i < 4; i++){ E += xs[i] * ps[i]; E2 += xs[i] * xs[i] * ps[i]; }
-  var V = E2 - E * E;
-  var tb = '<table class="tv"><tr><td>xᵢ</td>' + xs.map(function(x){ return "<td>" + z(x) + "</td>"; }).join("") + '</tr><tr><td>P(X = xᵢ)</td><td>' + z(ps[0]) + '</td><td>' + z(ps[1]) + '</td><td>' + z(ps[2]) + '</td><td>p</td></tr></table>';
-  var q = ["Déterminer p.", "Calculer E(X).", "Calculer V(X) et σ(X) (arrondi à 0,01)."];
-  var co = ["La somme vaut 1 : p = 1 − " + z(ps[0] + ps[1] + ps[2]) + " = " + z(ps[3]) + ".", "E(X) = Σ xᵢ pᵢ = " + z(E) + ".", "V(X) = E(X²) − E(X)² = " + z(E2) + " − " + z(E * E) + " = " + z(V) + " ; σ(X) ≈ " + z(Math.round(Math.sqrt(V) * 100) / 100) + "."];
-  if(L >= 3){ q.push("Calculer E(2X − 3) et V(2X − 3)."); co.push("E(2X − 3) = 2E(X) − 3 = " + z(2 * E - 3) + " ; V(2X − 3) = 4V(X) = " + z(4 * V) + "."); }
-  return {t: "Loi d'une variable aléatoire", q: "<p>La loi de X est donnée par :</p>" + tb + ol(q), c: ol(co)};
+/* ================= CH 8 : PRODUIT SCALAIRE ================= */
+function ps_coord(R, L) {
+  var a = R.i(-5, 5), b = R.i(-5, 5), c = R.i(-5, 5), d = R.i(-5, 5), e = R.nz(-5, 5), f = R.nz(-4, 4), g = R.i(-5, 5), ps = a * c + b * d;
+  var qs = ["Calculer u⃗·v⃗.", "Calculer ‖u⃗‖ et ‖v⃗‖.", "Les vecteurs u⃗ et v⃗ sont-ils orthogonaux ?"], cc = ["u⃗·v⃗ = xx′ + yy′ = " + P(a) + " × " + P(c) + " + " + P(b) + " × " + P(d) + " = <b>" + N(ps) + "</b>.",
+    "‖u⃗‖ = √(" + a * a + " + " + b * b + ") = <b>" + sqrtS(a * a + b * b) + "</b> ; ‖v⃗‖ = √(" + c * c + " + " + d * d + ") = <b>" + sqrtS(c * c + d * d) + "</b>.", ps === 0 ? "u⃗·v⃗ = 0 : <b>oui, orthogonaux</b>." : "u⃗·v⃗ ≠ 0 : <b>non</b>."];
+  if (L >= 2) { qs.push("Déterminer m pour que w⃗(m ; " + N(e) + ") soit orthogonal à t⃗(" + N(f) + " ; " + N(g) + ")."); cc.push("w⃗·t⃗ = " + f + "m + " + P(e * g) + " = 0 ⇔ <b>m = " + F(-e * g, f) + "</b>."); }
+  return { t: "Produit scalaire en repère orthonormé", q: "<p>Dans un repère orthonormé, u⃗(" + N(a) + " ; " + N(b) + ") et v⃗(" + N(c) + " ; " + N(d) + ").</p>" + Q(qs), c: Q(cc) };
 }
-function g_jeu(R, L){
-  var m = R.i(2, 5), g6 = R.i(8, 15), gp = R.i(2, 5);
-  var E = (g6 - m) / 6 + 2 * (gp - m) / 6 - 3 * m / 6;
-  var q = ["On paye " + m + " € pour lancer un dé. Le 6 rapporte " + g6 + " €, le 2 ou le 4 rapportent " + gp + " €, les autres rien. X est le gain algébrique. Donner la loi de X.", "Calculer E(X). Le jeu est-il favorable au joueur ?"];
-  var co = ["X prend les valeurs " + z(g6 - m) + " (proba " + FS(1, 6) + "), " + z(gp - m) + " (proba " + FS(2, 6) + ") et " + z(-m) + " (proba " + FS(3, 6) + ").", "E(X) = " + FS(z(g6 - m) + sg(2 * (gp - m)) + sg(-3 * m), 6) + " = " + F(g6 - m + 2 * (gp - m) - 3 * m, 6) + " ≈ " + z(Math.round(E * 100) / 100) + " €. " + (E > 0 ? "Favorable au joueur." : E < 0 ? "Défavorable au joueur." : "Jeu équitable.")];
-  if(L >= 3){ q.push("Quel gain g pour le 6 rendrait le jeu équitable ?"); co.push("E(X) = 0 ⇔ (g − " + m + ") + " + 2 * (gp - m) + " − " + 3 * m + " = 0 ⇔ g = " + (m - 2 * (gp - m) + 3 * m) + " €."); }
-  return {t: "Jeu de dé", q: ol(q), c: ol(co)};
+function ps_angle(R, L) {
+  var a = R.i(2, 6), b = R.i(2, 6), th = R.p([60, 90, 120]), uv2 = th === 60 ? a * b : (th === 120 ? -a * b : 0);
+  var cs = th === 60 ? "1/2" : (th === 120 ? "−1/2" : "0");
+  return { t: "Produit scalaire, normes et angle",
+    q: "<p>‖u⃗‖ = " + a + ", ‖v⃗‖ = " + b + " et l’angle (u⃗, v⃗) mesure " + piF(th, 180) + ".</p>" + Q(["Calculer u⃗·v⃗.", "Calculer ‖u⃗ + v⃗‖.", "Calculer ‖u⃗ − v⃗‖."]),
+    c: Q(["u⃗·v⃗ = ‖u⃗‖ × ‖v⃗‖ × cos θ = " + a + " × " + b + " × " + cs + " = <b>" + F(uv2, 2) + "</b>.", "‖u⃗ + v⃗‖² = ‖u⃗‖² + 2u⃗·v⃗ + ‖v⃗‖² = " + a * a + " + " + P(uv2) + " + " + b * b + " = " + (a * a + b * b + uv2) + ", donc <b>‖u⃗ + v⃗‖ = " + sqrtS(a * a + b * b + uv2) + "</b>.", "‖u⃗ − v⃗‖² = " + a * a + " − " + P(uv2) + " + " + b * b + " = " + (a * a + b * b - uv2) + ", donc <b>‖u⃗ − v⃗‖ = " + sqrtS(a * a + b * b - uv2) + "</b>."]) };
 }
-function g_urne(R, L){
-  var r = R.i(2, 6), b = R.i(2, 6), v = R.i(1, 4), n = r + b + v, gr = R.i(1, 5), gb = R.nz(-3, 3), gv = R.i(5, 12);
-  var E = (r * gr + b * gb + v * gv) / n;
-  var q = ["Une urne contient " + r + " boules rouges, " + b + " bleues et " + v + " vertes. On tire une boule. Rouge : gain " + gr + "; bleue : gain " + z(gb) + " ; verte : gain " + gv + ". Donner la loi du gain X.", "Calculer E(X) et interpréter."];
-  var co = ["P(X = " + gr + ") = " + F(r, n) + ", P(X = " + z(gb) + ") = " + F(b, n) + ", P(X = " + gv + ") = " + F(v, n) + ".", "E(X) = " + FS(r * gr + " " + sg(b * gb) + " + " + v * gv, n) + " = " + F(r * gr + b * gb + v * gv, n) + " ≈ " + z(Math.round(E * 100) / 100) + ". Sur un grand nombre de tirages, le gain moyen est proche de cette valeur."];
-  return {t: "Urne et espérance", q: ol(q), c: ol(co)};
+function ps_kashi(R, L) {
+  var t = R.p([[8, 5, 7, 60], [8, 3, 7, 60], [15, 8, 13, 60], [16, 10, 14, 60], [3, 5, 7, 120], [7, 8, 13, 120], [5, 16, 19, 120], [6, 10, 14, 120]]);
+  var b = t[0], c = t[1], a = t[2], A = t[3], sgn = A === 60 ? -1 : 1;
+  return { t: "Formule d’Al-Kashi",
+    q: "<p>ABC est un triangle avec AC = " + b +", AB = " + c + " et l’angle BAC = " + A + "°.</p>" + Q(["Calculer le produit scalaire " + V("AB") + "·" + V("AC") + ".", "Calculer BC."]),
+    c: Q([V("AB") + "·" + V("AC") + " = AB × AC × cos(" + A + "°) = " + c + " × " + b + " × " + (A === 60 ? "1/2" : "(−1/2)") + " = <b>" + N(-sgn * b * c / 2) + "</b>.", "BC² = AB² + AC² − 2 " + V("AB") + "·" + V("AC") + " = " + c * c + " + " + b * b + " " + (sgn< 0 ? "−" : "+") + " " + b * c + " = " + a * a + ", donc <b>BC = " + a + "</b>."]) };
 }
-
-/* ========== CHAPITRE 12 : ALGORITHMIQUE PYTHON ========== */
-function g_pyrec(R, L){
-  var u0 = R.i(1, 5), a = R.p([2, 3]), b = R.nz(-3, 3), n = R.i(3, 5), v = u0;
-  for(var i = 0; i < n; i++) v = a * v + b;
-  var code = "def suite(n):\n    u = " + u0 + "\n    for i in range(n):\n        u = " + a + " * u + " + b + "\n    return u";
-  return {t: "Lire une fonction Python", q: "<pre>" + code + "</pre>" + ol(["Quelle suite cette fonction calcule-t-elle ?", "Que renvoie suite(" + n + ") ?"]), c: ol(["u₀ = " + u0 + " et u<sub>n+1</sub> = " + pl([a, b], "u<sub>n</sub>") + " ; suite(n) renvoie u<sub>n</sub>.", "On calcule pas à pas : suite(" + n + ") = " + v + "."])};
-}
-function g_pyseuil(R, L){
-  var u0 = R.i(1, 5), q = R.p([2, 3]), S = R.p([100, 500, 1000, 5000]), n = 0, u = u0;
-  while(u <= S){ u = u * q; n++; }
-  var code = "def seuil():\n    u = " + u0 + "\n    n = 0\n    while u &lt;= " + S + ":\n        u = " + q + " * u\n        n = n + 1\n    return n";
-  return {t: "Algorithme de seuil", q: "<pre>" + code + "</pre>" + ol(["Quelle est la suite étudiée ?", "Que renvoie seuil() ? Interpréter."]), c: ol(["Suite géométrique u<sub>n</sub> = " + u0 + " × " + q + "<sup>n</sup>.", "La fonction renvoie " + n + " : c'est le plus petit n tel que u<sub>n</sub> > " + S + " (u<sub>" + n + "</sub> = " + u + ")."])};
-}
-function g_pysomme(R, L){
-  var n = R.i(5, 12), p = R.p([1, 2]), s = 0;
-  for(var k = 1; k <= n; k++) s += Math.pow(k, p);
-  var code = "s = 0\nfor k in range(1, " + (n + 1) + "):\n    s = s + k**" + p + "\nprint(s)";
-  return {t: "Somme avec une boucle", q: "<pre>" + code + "</pre>" + ol(["Que calcule ce programme ?", "Quelle valeur est affichée ?"]), c: ol(["La somme 1" + (p === 2 ? "²" : "") + " + 2" + (p === 2 ? "²" : "") + " + … + " + n + (p === 2 ? "²" : "") + ".", "Il affiche " + s + (p === 1 ? " (= " + n + " × " + (n + 1) + " ÷ 2)." : ".")])};
-}
-function g_pydelta(R, L){
-  return {t: "Écrire une fonction : nombre de solutions", q: ol(["Écrire une fonction Python nb_solutions(a, b, c) qui renvoie le nombre de solutions de ax² + bx + c = 0 (a ≠ 0).", "Que renvoie nb_solutions(1, " + R.i(-6, 6) + ", 9) ?"]),
-    c: "<pre>def nb_solutions(a, b, c):\n    d = b**2 - 4*a*c\n    if d > 0:\n        return 2\n    elif d == 0:\n        return 1\n    else:\n        return 0</pre><p>On calcule Δ = b² − 36 et on compare à 0 : 2 solutions si |b| > 6, 1 si |b| = 6, 0 sinon.</p>"};
-}
-function g_pyliste(R, L){
-  var n = R.i(4, 7), a = R.i(2, 3), b = R.nz(-2, 3), lst = [];
-  for(var k = 0; k < n; k++) lst.push(a * k + b);
-  return {t: "Listes en Python", q: "<pre>L = [" + a + " * k + " + b + " for k in range(" + n + ")]\nprint(L)</pre>" + ol(["Qu'affiche ce programme ?", "Quelle est la nature de la suite des termes ?"]), c: ol(["[" + lst.join(", ") + "]", "Suite arithmétique de premier terme " + b + " et de raison " + a + "."])};
+function ps_carre(R, L) {
+  var a = R.p([2, 4, 6, 8]), h = a / 2, Pt = { A: [0, 0], B: [a, 0], C: [a, a], D: [0, a], I: [a, h], J: [h, a] };
+  var PR = [["A", "B", "A", "I"], ["A", "C", "B", "D"], ["A", "I", "B", "J"], ["A", "J", "D", "I"], ["A", "I", "A", "J"], ["D", "I", "A", "C"]], used = [], qs = [], cc = [];
+  while (used.length < 3) { var j = R.i(0, PR.length - 1); if (used.indexOf(j) < 0) { used.push(j); } }
+  for (var i = 0; i < 3; i++) {
+    var p = PR[used[i]], u = [Pt[p[1]][0] - Pt[p[0]][0], Pt[p[1]][1] - Pt[p[0]][1]], v = [Pt[p[3]][0] - Pt[p[2]][0], Pt[p[3]][1] - Pt[p[2]][1]], ps = u[0] * v[0] + u[1] * v[1];
+    qs.push(V(p[0] + p[1]) + "·" + V(p[2] + p[3]));
+    cc.push(V(p[0] + p[1]) + "(" + N(u[0]) + " ; " + N(u[1]) + "), " + V(p[2] + p[3]) + "(" + N(v[0]) + " ; " + N(v[1]) +") : produit = <b>" + N(ps) + "</b>" + (ps === 0 ? " (vecteurs orthogonaux)" : "") + ".");
+  }
+  return { t: "Produit scalaire dans un carré",
+    q: "<p>ABCD est un carré de côté " + a + ". I est le milieu de [BC] et J celui de [CD]. On se place dans le repère (A ; " + V("AB") + "/" + a + ", " + V("AD") + "/" + a + ").</p>" + Q(["Donner les coordonnées de A, B, C, D, I et J.", "Calculer : " + qs.join(" ; ") + "."]),
+    c: Q(["A(0 ; 0), B(" + a + " ; 0), C(" + a + " ; " + a + "), D(0 ; " + a + "), I(" + a + " ; " + h + "), J(" + h + " ; " + a + ").", cc.join("<br>")]) };
 }
 
-/* ========== CHAPITRES ========== */
+/* ================= CH 9 : GÉOMÉTRIE REPÉRÉE ================= */
+function eq(a, b, c) { return terms([[a, "x"], [b, "y"], [c, ""]]) + " = 0"; }
+function simp3(a, b, c) { var g = gcd(gcd(a, b), c) || 1; if (a < 0 || (a === 0 && b < 0)) { g = -g; } return [a / g, b / g, c / g]; }
+function ge_dr(R, L) {
+  var xA = R.i(-5, 5), yA = R.i(-5, 5), a = R.nz(-5, 5), b = R.i(-5, 5), c = -(a * xA + b * yA);
+  var xB = R.i(-5, 5), yB = R.i(-5, 5), xC, yC; do { xC = R.i(-5, 5); yC = R.i(-5, 5); } while (xC === xB && yC === yB);
+  var dx = xC - xB, dy = yC - yB, e2 = simp3(-dy, dx, dy * xB - dx * yB);
+  var qs = ["Déterminer une équation cartésienne de la droite d passant par A(" + N(xA) + " ; " + N(yA) + ") et de vecteur normal n⃗(" + N(a) + " ; " + N(b) + ")."];
+  var cc = ["M(x ; y) ∈ d ⇔ " + V("AM") + "·n⃗ = 0 ⇔ " + a + fac(xA) + " + " + P(b) + fac(yA, "y") + " = 0 ⇔ <b>" + eq(a, b, c) + "</b>."];
+  if (L >= 2) { qs.push("Déterminer une équation cartésienne de la droite d′ = (BC) avec B(" + N(xB) + " ; " + N(yB) + ") et C(" + N(xC) + " ; " + N(yC) + ")."); cc.push(V("BC") + "(" + N(dx) + " ; " + N(dy) + ") est directeur, donc n⃗′(" + N(-dy) + " ; " + N(dx) + ") est normal. On trouve <b>" + eq(e2[0], e2[1], e2[2]) + "</b> (on vérifie avec B et C)."); }
+  if (L >= 3) { var pa = a * e2[1] - b * e2[0], pe = a * e2[0] + b * e2[1]; qs.push("Les droites d et d′ sont-elles parallèles? perpendiculaires ?"); cc.push(pa === 0 ? "Les vecteurs normaux sont colinéaires : <b>d et d′ sont parallèles</b>." : (pe === 0 ? "n⃗·n⃗′ = 0 : <b>d et d′ sont perpendiculaires</b>." : "Les vecteurs normaux ne sont ni colinéaires (det = " + N(pa) + ") ni orthogonaux (produit scalaire = " + N(pe) + ") : <b>ni parallèles ni perpendiculaires</b>.")); }
+  return { t: "Équations de droites", q: "<p>Le plan est muni d’un repère orthonormé.</p>" + Q(qs), c: Q(cc) };
+}
+function ge_cer(R, L) {
+  var a = R.i(-4, 4), b = R.i(-4, 4), r = R.i(1, 6), a2 = R.i(-4, 4), b2 = R.i(-4, 4), r2 = R.i(1, 6), k2 = a2 * a2 + b2 * b2 - r2 * r2;
+  var qs = ["Donner une équation du cercle 𝒞 de centre Ω(" + N(a) + " ; " + N(b) + ") et de rayon " + r + ".", "Montrer que x² + y² " + terms([[-2 * a2, "x"], [-2 * b2, "y"], [k2, ""]]).replace(/^([^−])/, "+ $1") + " = 0 est l’équation d’un cercle ; préciser son centre et son rayon."];
+  var cc = ["<b>" + sq(a) + " + " + sq(b, "y") + " = " + r * r + "</b>.", "On complète les carrés : x² " + (a2 === 0 ? "" : (a2 > 0 ? "− " : "+ ") + Math.abs(2 * a2) + "x ") + "= " + sq(a2) + " − " + a2 * a2 + " et y² " + (b2 === 0 ? "" : (b2 > 0 ? "− " : "+ ") + Math.abs(2 * b2) + "y ") + "= " + sq(b2, "y") + " − " + b2 * b2 + ".<br>L’équation devient " + sq(a2) + " + " + sq(b2, "y") + " = " + r2 * r2 + " : <b>centre (" + N(a2) + " ; " + N(b2) + "), rayon " + r2 + "</b>."];
+  if (L >= 3) { var on = R.i(0, 1), xP = a + (on ? 0 : 1), yP = b + r, d2 = (xP - a) * (xP - a) + (yP - b) * (yP - b); qs.push("Le point P(" + N(xP) + " ; " + N(yP) + ") appartient-il à 𝒞 ?"); cc.push("ΩP² = " + P(xP - a) + "² + " + P(yP - b) + "² = " + d2 + (d2 === r * r ? " = r² : <b>oui</b>." : " ≠ " + r * r + " : <b>non</b>.")); }
+  return { t: "Équations de cercles", q: "<p>Repère orthonormé.</p>" + Q(qs), c: Q(cc) };
+}
+function ge_med(R, L) {
+  var xA = R.i(-5, 5), yA = R.i(-5, 5), dx = 2 * R.nz(-3, 3), dy = 2 * R.i(-3, 3), xB = xA + dx, yB = yA + dy, xI = xA + dx / 2, yI = yA + dy / 2;
+  var e = simp3(dx, dy, -(dx * xI + dy * yI)), on = R.i(0, 1), xC = xI - dy / 2 + (on ? 0 : 1), yC = yI + dx / 2, val = e[0] * xC + e[1] * yC + e[2];
+  return { t: "Médiatrice d’un segment",
+    q: "<p>A(" + N(xA) + " ; " + N(yA) + ") et B(" + N(xB) + " ; " + N(yB) + ") dans un repère orthonormé.</p>" + Q(["Calculer les coordonnées du milieu I de [AB].", "Déterminer une équation de la médiatrice Δ de [AB].", "Le point C(" + N(xC) + " ; " + N(yC) + ") est-il sur Δ ?"]),
+    c: Q(["<b>I(" + N(xI) + " ; " + N(yI) + ")</b>.", "Δ passe par I et a pour vecteur normal " + V("AB") + "(" + N(dx) + " ; " + N(dy) + ") : " + dx + fac(xI) + " + " + P(dy) + fac(yI, "y") + " = 0, soit <b>" + eq(e[0], e[1], e[2]) + "</b>.", "On remplace : " + N(e[0]) + " × " + P(xC) + " + " + P(e[1]) + " × " + P(yC) + " + " + P(e[2]) + " = " + N(val) + (val === 0 ? " : <b>oui</b>." : " ≠ 0 : <b>non</b>.")]) };
+}
+function ge_tan(R, L) {
+  var a = R.i(-3, 3), b = R.i(-3, 3), pq = R.p([[3, 4], [4, 3], [0, 5], [5, 0], [-3, 4], [3, -4], [-4, -3], [6, 8]]), p = pq[0], q = pq[1], r = Math.sqrt(p * p + q * q), xA = a + p, yA = b + q;
+  var e = simp3(p, q, -(p * xA + q * yA));
+  return { t: "Tangente à un cercle",
+    q: "<p>𝒞 est le cercle de centre Ω(" + N(a) + " ; " + N(b) + ") passant par A(" + N(xA) + " ; " + N(yA) + ").</p>" + Q(["Calculer le rayon de 𝒞.", "Déterminer une équation de la tangente T à 𝒞 en A."]),
+    c: Q(["r = ΩA = √(" + p * p + " + " + q * q + ") = <b>" + r + "</b>.", "T est perpendiculaire à (ΩA) : " + V("ΩA") + "(" + N(p) + " ; " + N(q) + ") est normal à T, et A ∈ T. <b>T : " + eq(e[0], e[1], e[2]) + "</b>."]) };
+}
+
+/* ================= CH 10 : PROBABILITÉS CONDITIONNELLES ================= */
+var CTX = [["Dans un lycée, on choisit un élève au hasard.", "A : « l’élève est demi-pensionnaire »", "B : « l’élève pratique un sport »"], ["Une usine fabrique des pièces sur deux machines ; on prend une pièce au hasard.", "A : « la pièce vient de la machine 1 »", "B : « la pièce est conforme »"], ["Un joueur de tennis sert.", "A : « la première balle est réussie »", "B : « le joueur gagne le point »"]];
+function pr_arb(R, L) {
+  var ct = R.p(CTX), pa = R.i(2, 8), q1 = R.i(1, 9), q2 = R.i(1, 9), ab = pa * q1, nab = (10 - pa) * q2, tot = ab + nab;
+  return { t: "Arbre pondéré et probabilités totales",
+    q: "<p>" + ct[0] + " On note " + ct[1] + " et " + ct[2] + ". On sait que P(A) = " + D(pa / 10, 1) + ", P<sub>A</sub>(B) = " + D(q1 / 10, 1) + " et P<sub>Ā</sub>(B) = " + D(q2 / 10, 1) + ".</p>" + Q(["Construire un arbre pondéré.", "Calculer P(A ∩ B).", "Montrer que P(B) = " + D(tot / 100, 2) + ".", "Calculer P<sub>B</sub>(A) (arrondir au millième)."]),
+    c: Q(["Branches : A (" + D(pa / 10, 1) + ") puis B (" + D(q1 / 10, 1) + ") ou B̄ (" + D(1 - q1 / 10, 1) + ") ; Ā (" + D(1 - pa / 10, 1) + ") puis B (" + D(q2 / 10, 1) + ") ou B̄ (" + D(1 - q2 / 10, 1) + ").",
+      "P(A ∩ B) = P(A) × P<sub>A</sub>(B) = " + D(pa / 10, 1) + " × " + D(q1 / 10, 1) + " = <b>" + D(ab / 100, 2) + "</b>.",
+      "Formule des probabilités totales : P(B) = P(A ∩ B) + P(Ā ∩ B) = " + D(ab / 100, 2) + " + " + D(1 - pa / 10, 1) + " × " + D(q2 / 10, 1) + " = " + D(ab / 100, 2) + " + " + D(nab / 100, 2) + " = <b>" + D(tot / 100, 2) + "</b>.",
+      "P<sub>B</sub>(A) = " + fr("P(A ∩ B)", "P(B)") + " = " + fr(D(ab / 100, 2), D(tot / 100, 2)) + " ≈ <b>" + D(ab / tot, 3) + "</b>."]) };
+}
+function pr_tab(R, L) {
+  var n11, n12, n21, n22;
+  if (L >= 3 && R.i(0, 1) === 1) { var a = R.i(2, 6) * 5, s = R.i(1, 3), t = R.i(1, 3); n11 = a; n12 = a * s; n21 = a * t; n22 = a * s * t; } else { n11 = R.i(10, 80); n12 = R.i(10, 80); n21 = R.i(10, 80); n22 = R.i(10, 80); }
+  var T = n11 + n12 + n21 + n22, rA = n11 + n12, cB = n11 + n21, ind = n11 * T === rA * cB;
+  return { t: "Tableau croisé et indépendance",
+    q: "<p>On interroge " + T + " personnes :</p><table class='st'><tr><th></th><th>B : fait du sport</th><th>B̄</th></tr><tr><th>A : moins de 18 ans</th><td>" + n11 + "</td><td>" + n12 + "</td></tr><tr><th>Ā</th><td>" + n21 + "</td><td>" + n22 + "</td></tr></table><p>On choisit une personne au hasard.</p>" + Q(["Calculer P(A), P(B) et P(A ∩ B).", "Calculer P<sub>A</sub>(B) et P<sub>B</sub>(A).", "Les événements A et B sont-ils indépendants ?"]),
+    c: Q(["P(A) = " + F(rA, T) + " ; P(B) = " + F(cB, T) + " ; P(A ∩ B) = " + F(n11, T) + ".", "P<sub>A</sub>(B) = " + F(n11, rA) + " ≈ " + D(n11 / rA, 3) + " ; P<sub>B</sub>(A) = " + F(n11, cB) + " ≈ " + D(n11 / cB, 3) + ".",
+      "P(A) × P(B) = " + F(rA * cB, T * T) + (ind ? " = P(A ∩ B) : <b>A et B sont indépendants</b>." : " ≈ " + D(rA * cB / (T * T), 4) + " ≠ P(A ∩ B) ≈ " + D(n11 / T, 4) + " : <b>A et B ne sont pas indépendants</b>.")]) };
+}
+function pr_ind(R, L) {
+  var a = R.i(1, 9), b = R.i(1, 9), ind = R.i(0, 1) === 1, ab = ind ? a * b : Math.max(1, Math.min(a, b) * 10 - R.i(1, 5)), un = a * 10 + b * 10 - ab;
+  ind = ab === a * b;
+  return { t: "Indépendance et réunion",
+    q: "<p>A et B sont deux événements avec P(A) = " + D(a / 10, 1) + ", P(B) = " + D(b / 10, 1) + " et P(A ∩ B) = " + D(ab / 100, 2) + ".</p>" + Q(["A et B sont-ils indépendants ?", "Calculer P(A ∪ B).", "Calculer P<sub>B</sub>(A)."]),
+    c: Q(["P(A) × P(B) = " + D(a * b / 100, 2) + (ind ? " = P(A ∩ B) : <b>indépendants</b>." : " ≠ " + D(ab / 100, 2) + " : <b>non indépendants</b>."), "P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = <b>" + D(un / 100, 2) + "</b>.", "P<sub>B</sub>(A) = " + fr(D(ab / 100, 2), D(b / 10, 1)) + " = <b>" + D(ab / (10 * b), 3) + "</b>."]) };
+}
+function pr_test(R, L) {
+  var p = R.p([0.01, 0.02, 0.05, 0.1]), se = R.p([0.9, 0.95, 0.98, 0.99]), fp = R.p([0.02, 0.03, 0.05, 0.1]), PT = p * se + (1 - p) * fp, PM = p * se / PT;
+  return { t: "Test de dépistage",
+    q: "<p>Une maladie touche " + D(p * 100, 0) + " % d’une population. Un test est positif chez " + D(se * 100, 0) + " % des malades et chez " + D(fp * 100, 0) + " % des personnes saines. On note M « la personne est malade » et T « le test est positif ».</p>" + Q(["Construire un arbre pondéré.", "Calculer P(T).", "Une personne a un test positif. Quelle est la probabilité qu’elle soit malade ? (au centième)", "Commenter ce résultat."]),
+    c: Q(["M (" + D(p, 2) + ") → T (" + D(se, 2) + ") ; M̄ (" + D(1 - p, 2) + ") → T (" + D(fp, 2) + ").", "P(T) = " + D(p, 2) + " × " + D(se, 2) + " + " + D(1 - p, 2) + " × " + D(fp, 2) + " = <b>" + D(PT, 4) + "</b>.", "P<sub>T</sub>(M) = " + fr(D(p * se, 4), D(PT, 4)) + " ≈ <b>" + D(PM, 2) + "</b>.", "Même avec un test positif, la probabilité d’être malade " + (PM < 0.5 ? "reste inférieure à 1/2 : la maladie est rare, donc beaucoup de positifs sont des « faux positifs »." : "est élevée, mais pas égale à 1 : il existe des faux positifs.")]) };
+}
+
+/* ================= CH 11 : VARIABLES ALÉATOIRES ================= */
+function va_loi(R, L) {
+  var x = [R.i(-5, 0)], i;
+  for (i = 1; i < 4; i++) { x.push(x[i - 1] + R.i(1, 4)); }
+  var p = [5 * R.i(1, 6), 5 * R.i(1, 6), 5 * R.i(1, 5)]; p.push(100 - p[0] - p[1] - p[2]);
+  var h = R.i(0, 3), E = 0, S2 = 0, row1 = "", row2 = "";
+  for (i = 0; i < 4; i++) { E += x[i] * p[i]; S2 += x[i] * x[i] * p[i]; row1 += "<td>" + N(x[i]) + "</td>"; row2 += "<td>" + (i === h ? "p" : D(p[i] / 100, 2)) + "</td>"; }
+  var Vv = (100 * S2 - E * E) / 10000;
+  return { t: "Loi, espérance et variance",
+    q: "<p>La loi de X est :</p><table class='st'><tr><th>x<sub>i</sub></th>" + row1 + "</tr><tr><th>P(X = x<sub>i</sub>)</th>" + row2 + "</tr></table>" + Q(["Calculer p.", "Calculer E(X).", "Calculer V(X) et σ(X) (au centième)."]),
+    c: Q(["La somme des probabilités vaut 1 : <b>p = " + D(p[h] / 100, 2) + "</b>.", "E(X) = Σ x<sub>i</sub>P(X = x<sub>i</sub>) = <b>" + D(E / 100, 2) + "</b>.", "V(X) = Σ x<sub>i</sub>²P(X = x<sub>i</sub>) − E(X)² = " + D(S2 / 100, 2) + " − " + P(E / 100).replace(".", ",") + "² = <b>" + D(Vv, 4) + "</b> ; σ(X) = √V(X) ≈ <b>" + D(Math.sqrt(Vv), 2) + "</b>."]) };
+}
+function va_de(R, L) {
+  var a = R.i(3, 12), b = R.i(1, 3), c = R.i(2, 5), num = a + 2 * b - 3 * c, af = 3 * c - 2 * b;
+  var qs = ["Donner la loi de probabilité du gain G.", "Calculer E(G). Le jeu est-il favorable au joueur ?"], cc = ["G prend les valeurs " + a + " (proba " + fr(1, 6) + "), " + b + " (proba " + F(2, 6) + ") et −" + c + " (proba " + F(3, 6) + ").", "E(G) = " + fr(a + " + 2 × " + b + " − 3 × " + c, 6) + " = <b>" + F(num, 6) + "</b> €. " + (num > 0 ? "E(G) &gt; 0 : favorable au joueur." : (num < 0 ? "E(G) &lt; 0 : défavorable au joueur." : "E(G) = 0 : jeu équitable."))];
+  if (L >= 3) { qs.push("Quel gain faudrait-il remplacer à la place de " + a + " € pour que le jeu soit équitable ?"); cc.push("On veut " + fr("g + " + 2 * b + " − " + 3 * c, 6) + " = 0, donc <b>g = " + af + " €</b>."); }
+  return { t: "Jeu de dé et espérance", q: "<p>On lance un dé équilibré. Si on obtient 6, on gagne " + a + " € ; si on obtient 4 ou 5, on gagne " + b + " € ; sinon on perd " + c + " €.</p>" + Q(qs), c: Q(cc) };
+}
+function va_urne(R, L) {
+  var r = R.i(2, 6), w = R.i(2, 6), n = r + w, n2 = n * n;
+  return { t: "Tirages avec remise",
+    q: "<p>Une urne contient " + r + " boules rouges et " + w + " blanches. On tire une boule, on la remet, puis on en tire une seconde. X = nombre de boules rouges obtenues.</p>" + Q(["Donner la loi de X.", "Calculer E(X)."]),
+    c: Q(["P(X = 0) = " + fr(w, n) + " × " + fr(w, n) + " = " + F(w * w, n2) + " ; P(X = 1) = 2 × " + fr(r, n) + " × " + fr(w, n) + " = " + F(2 * r * w, n2) + " ; P(X = 2) = " + F(r * r, n2) + ".", "E(X) = 0 × … + 1 × " + F(2 * r * w, n2) + " + 2 × " + F(r * r, n2) + " = <b>" + F(2 * r, n) + "</b>."]) };
+}
+function va_aff(R, L) {
+  var m = R.i(-5, 10), v = R.p([1, 4, 9, 16, 2, 3]), a = R.nz(-5, 5), b = R.i(-10, 10);
+  return { t: "Transformation affine d’une variable aléatoire",
+    q: "<p>X est une variable aléatoire avec E(X) = " + N(m) + " et V(X) = " + v + ". On pose Y = " + poly([a, b], "X") + ".</p>" + Q(["Calculer E(Y).", "Calculer V(Y) et σ(Y)."]),
+    c: Q(["E(aX + b) = aE(X) + b = " + N(a) + " × " + P(m) + " + " + P(b) + " = <b>" + N(a * m + b) + "</b>.", "V(aX + b) = a²V(X) = " + a * a + " × " + v + " = <b>" + a * a * v + "</b> ; σ(Y) = |a|σ(X) = <b>" + sqrtS(a * a * v) + "</b>."]) };
+}
+
+/* ================= CH 12 : ALGORITHMIQUE PYTHON ================= */
+function py_seuil(R, L) {
+  var u0 = R.p([100, 200, 500, 1000]), q = R.p([1.1, 1.2, 1.5, 2]), k = R.i(3, 10), S = u0 * k, u = u0, n = 0, pr = u0;
+  while (u <= S) { pr = u; u = q * u; n++; }
+  var qs = ("" + q);
+  return { t: "Algorithme de seuil",
+    q: "<p>On considère la suite définie par u<sub>0</sub> = " + u0 + " et u<sub>n+1</sub> = " + qs.replace(".", ",") + " × u<sub>n</sub>, et la fonction Python :</p><pre>def seuil(S):\n    u = " + u0 + "\n    n = 0\n    while u &lt;= S:\n        u = " + qs + " * u\n        n = n + 1\n    return n</pre>" + Q(["Expliquer ce que fait cette fonction.", "Que renvoie seuil(" + S + ") ?"]),
+    c: Q(["Elle calcule les termes successifs tant qu’ils sont inférieurs ou égaux à S et renvoie le <b>premier rang n tel que u<sub>n</sub> &gt; S</b>.", "u<sub>" + (n - 1) + "</sub> ≈ " + D(pr, 2) + " ≤ " + S + " et u<sub>" + n + "</sub> ≈ " + D(u, 2) + " &gt; " + S + ". <b>seuil(" + S + ") renvoie " + n + "</b>."]) };
+}
+function py_lire(R, L) {
+  var t = R.i(0, 2), n = R.i(4, 8), a = R.i(2, 5), s = t === 2 ? 1 : 0, k;
+  for (k = 1; k <= n; k++) { if (t === 0) { s += k * k; } else if (t === 1) { s += 2 * k - 1; } else { s = s * a; } }
+  var line = t === 0 ? "s = s + k**2" : (t === 1 ? "s = s + 2*k - 1" : "s = s * " + a);
+  var sens = t === 0 ? "la somme des carrés 1² + 2² + … + n²" : (t === 1 ? "la somme des n premiers nombres impairs (qui vaut n²)" : a + "<sup>n</sup>");
+  return { t: "Lire un programme Python",
+    q: "<pre>def f(n):\n    s = " + (t === 2 ? 1 : 0) + "\n    for k in range(1, n + 1):\n        " + line + "\n    return s</pre>" + Q(["Que renvoie f(" + n + ") ?", "Que calcule cette fonction en général ?"]),
+    c: Q(["k prend les valeurs 1, 2, …, " + n + ". <b>f(" + n + ") = " + s + "</b>.", "Elle calcule " + sens + "."]) };
+}
+function py_liste(R, L) {
+  var t = R.i(0, 2), n = R.i(5, 8), a = R.i(2, 5), b = R.i(-5, 5),Ls = [], k;
+  for (k = 0; k < n; k++) { if (t === 0) { Ls.push(a * k + b); } else if (t === 1) { Ls.push(k * k - a); } else if (k % a === 0) { Ls.push(k); } }
+  var code = t === 0 ? "[" + a + "*k + " + b + " for k in range(" + n + ")]" : (t === 1 ? "[k**2 - " + a + " for k in range(" + n + ")]" : "[k for k in range(" + n + ") if k % " + a + " == 0]");
+  var sm = 0; for (k = 0; k < Ls.length; k++) { sm += Ls[k]; }
+  return { t: "Listes en compréhension",
+    q: "<pre>L = " + code + "</pre>" + Q(["Écrire la liste L obtenue.", "Que valent len(L) et sum(L) ?"]),
+    c: Q(["range(" + n + ") donne k = 0, 1, …, " + (n - 1) + ". <b>L = [" + Ls.join(", ").replace(/-/g, "−") + "]</b>", "<b>len(L) = " + Ls.length + "</b> et <b>sum(L) = " + N(sm) + "</b>."]) };
+}
+function py_suite(R, L) {
+  var u0 = R.i(-3, 5), a = R.p([2, 3, -1]), b = R.i(-4, 4), n = R.i(3, 5), u = u0, k, vals = [u0];
+  for (k = 0; k < n; k++) { u = a * u + b; vals.push(u); }
+  return { t: "Programmer une suite",
+    q: "<p>(u<sub>n</sub>) est définie par u<sub>0</sub> = " + N(u0) + " et u<sub>n+1</sub> = " + cf(a) + "u<sub>n</sub> " + (b < 0 ? "− " + (-b) : "+ " + b) + ".</p>" + Q(["Écrire une fonction Python terme(n) qui renvoie u<sub>n</sub>.", "Que renvoie terme(" + n + ") ?"]),
+    c: Q(["<pre>def terme(n):\n    u = " + u0 + "\n    for k in range(n):\n        u = " + a + "*u + " + b + "\n    return u</pre>", "Valeurs successives : " + vals.map(N).join(" ; ") + ". <b>terme(" + n + ") = " + N(u) + "</b>."]) };
+}
+
+/* ================= CHAPITRES ================= */
 var CH = [
-  {n: "Second degré", e: "📐", g: [g_reso, g_bicar, g_posit, g_aire, g_canon, g_sp, g_param], ct: [1, 2, 3, 4, 5]},
-  {n: "Suites : généralités", e: "🔢", g: [g_twomodes, g_conj, g_var_suite, g_rec], ct: [0, 2, 1, 3, 0]},
-  {n: "Suites arithm. et géom.", e: "📈", g: [g_arith, g_geom, g_salaire, g_ag, g_ident], ct: [4, 0, 3, 1, 2]},
-  {n: "Dérivation", e: "✏️", g: [g_taux, g_deriv, g_tang, g_inv], ct: [3, 0, 2, 1, 3]},
-  {n: "Variations", e: "📉", g: [g_cubic, g_quot, g_boite, g_benef], ct: [1, 0, 2, 1, 3]},
-  {n: "Exponentielle", e: "🚀", g: [g_esimpl, g_eeq, g_eder, g_egeo], ct: [0, 1, 2, 3, 1]},
-  {n: "Trigonométrie", e: "🔄", g: [g_rad, g_mp, g_teq, g_pyth], ct: [0, 1, 2, 3, 1]},
-  {n: "Produit scalaire", e: "📏", g: [g_psco, g_orth, g_kashi, g_tri], ct: [1, 0, 2, 3, 1]},
-  {n: "Géométrie repérée", e: "📍", g: [g_droite, g_cercle, g_tangc, g_diam], ct: [1, 0, 3, 2, 0]},
-  {n: "Probabilités cond.", e: "🎲", g: [g_arbre, g_indep, g_table, g_test], ct: [2, 0, 3, 1, 0]},
-  {n: "Variables aléatoires", e: "🎰", g: [g_loi, g_jeu, g_urne], ct: [0, 1, 2, 0, 1]},
-  {n: "Algorithmique Python", e: "🐍", g: [g_pyrec, g_pyseuil, g_pysomme, g_pydelta, g_pyliste], ct: [0, 1, 2, 3, 4]}
+  { n: "Second degré", g: [d2_res, d2_bic, d2_pos, d2_aire, d2_can, d2_sp], c: [1, 2, 3, 4, 5] },
+  { n: "Suites numériques", g: [s_gen, s_conj, s_var, s_rang], c: [0, 1, 2, 3, 1] },
+  { n: "Suites arithm. et géom.", g: [a_ari, a_geo, a_aux, a_pb], c: [0, 1, 2, 3, 0] },
+  { n: "Dérivation", g: [dv_taux, dv_tan, dv_der, dv_hor], c: [0, 1, 2, 3, 1] },
+  { n: "Variations et extremums", g: [vr_cub, vr_quo, vr_box, vr_ben], c: [0, 1, 2, 3, 1] },
+  { n: "Exponentielle", g: [ex_simp, ex_eq, ex_var, ex_tan], c: [0, 1, 2, 3, 1] },
+  { n: "Trigonométrie", g: [tr_conv, tr_mp, tr_val, tr_eq, tr_form], c: [0, 1, 2, 3, 4] },
+  { n: "Produit scalaire", g: [ps_coord, ps_angle, ps_kashi, ps_carre], c: [0, 1, 2, 3, 1] },
+  { n: "Géométrie repérée", g: [ge_dr, ge_cer, ge_med, ge_tan], c: [0, 1, 2, 3, 1] },
+  { n: "Probabilités conditionnelles", g: [pr_arb, pr_tab, pr_ind, pr_test], c: [0, 1, 2, 3, 0] },
+  { n: "Variables aléatoires", g: [va_loi, va_de, va_urne, va_aff], c: [0, 1, 2, 3, 0] },
+  { n: "Algorithmique (Python)", g: [py_seuil, py_lire, py_liste, py_suite], c: [0, 1, 2, 3, 0] }
 ];
-var LV = ["", "Facile", "Moyen", "Difficile", "Très difficile"];
-function make(c, gi, L, seed){
-  try{
-    var g = CH[c].g[gi % CH[c].g.length];
-    var o = g(rng(seed), L);
-    if(!o || !o.q) throw new Error("vide");
-    return o;
-  }catch(e){
-    return {t: "Exercice indisponible", q: "<p>Cet exercice n'a pas pu être créé (" + e.message + "). Passe au suivant.</p>", c: "<p>—</p>"};
-  }
+var LV = ["Facile", "Moyen", "Difficile", "Très difficile"];
+var PTS = [3, 5, 6, 3, 3], PTB = [3, 3, 3, 4, 3, 4];
+function lvlOf(i) { return i < 8 ? 1 : (i < 15 ? 2 : (i < 23 ? 3 : 4)); }
+function make(ch, gi, seed, L) {
+  try { return CH[ch].g[gi](Rnd(seed), L); }
+  catch (e) { return { t: "Exercice", q: "<p class='warn'>Cet exercice n’a pas pu être créé (" + e.message + "). Choisis-en un autre.</p>", c: "" }; }
 }
-function exLevel(i){ return i < 8 ? 1 : i < 16 ? 2 : i < 23 ? 3 : 4; }
-function getEx(c, i){ return make(c, i, exLevel(i), 1000 * (c + 1) + i * 7 + 13); }
-function getCt(c, k){
-  var pts = [3, 5, 6, 3, 3], lv = [3, 3, 4, 3, 3], out = [];
-  for(var j = 0; j < 5; j++) out.push({p: pts[j], o: make(c, CH[c].ct[j], lv[j], 50000 + c * 997 + k * 131 + j * 17)});
-  return out;
-}
-function getCb(c, k){
-  var pts = [3, 3, 3, 4, 4, 3], lv = [3, 3, 4, 3, 4, 4], out = [], n = CH[c].g.length;
-  for(var j = 0; j < 6; j++) out.push({p: pts[j], o: make(c, (k + j) % n, lv[j], 90000 + c * 991 + k * 173 + j * 29)});
-  return out;
-}
+function exo(ch, i) { return make(ch, i % CH[ch].g.length, (ch + 1) * 7919 + i * 104729 + 17, lvlOf(i)); }
+function ctrl(ch, k) { var A = []; for (var j = 0; j < 5; j++) { A.push(make(ch, CH[ch].c[j], (ch + 1) * 1000003 + k * 7907 + j * 131 + 5, 3)); } return A; }
+function blanc(ch, k) { var A = [], g = CH[ch].g.length; for (var j = 0; j < 6; j++) { A.push(make(ch, (k + j) % g, (ch + 1) * 500009 + k * 6007 + j * 97 + 3, j < 3 ? 3 : 4)); } return A; }
 
-/* ========== INTERFACE ========== */
-var S = {tab: "ex", ch: 0, open: -1, filt: 0, rev: null, revSeed: 1};
-var timer = null, done = {};
-try{ done = JSON.parse(localStorage.getItem("mp_done") || "{}") || {}; }catch(e){ done = {}; }
-function saveDone(){ try{ localStorage.setItem("mp_done", JSON.stringify(done)); }catch(e){} }
-function $(id){ return document.getElementById(id); }
-
-function render(){
-  if(timer){ clearInterval(timer); timer = null; }
-  var tabs = document.querySelectorAll("#tabs button");
-  for(var i = 0; i < tabs.length; i++) tabs[i].className = tabs[i].getAttribute("data-v") === S.tab ? "on" : "";
-  var ch = $("chaps");
-  if(S.tab === "rev"){ ch.style.display = "none"; }
-  else {
-    ch.style.display = "flex";
-    var h = "";
-    for(i = 0; i < CH.length; i++) h += '<button data-act="ch" data-v="' + i + '" class="' + (i === S.ch ? "on" : "") + '">' + CH[i].e + " " + CH[i].n + "</button>";
-    ch.innerHTML = h;
-  }
-  var app = $("app");
-  if(S.tab === "ex") app.innerHTML = S.open < 0 ? listEx() : viewEx();
-  else if(S.tab === "ct") app.innerHTML = S.open < 0 ? listCt() : viewSheet(getCt(S.ch, S.open), "Contrôle n°" + (S.open + 1), 1);
-  else if(S.tab === "cb") app.innerHTML = S.open < 0 ? listCb() : viewSheet(getCb(S.ch, S.open), "Contrôle blanc n°" + (S.open + 1), 2);
-  else app.innerHTML = viewRev();
-  window.scrollTo(0, 0);
-}
-function listEx(){
-  var c = S.ch, n = 0, h = "";
-  for(var i = 0; i < 30; i++){
-    if(done[c + "-" + i]) n++;
-    var L = exLevel(i);
-    if(S.filt && S.filt !== L) continue;
-    var o = getEx(c, i);
-    h += '<div class="card' + (done[c + "-" + i] ? " done" : "") + '" data-act="open" data-v="' + i + '"><b>Exercice ' + (i + 1) + (done[c + "-" + i] ? " ✓" : "") + '</b><div class="t">' + o.t + '</div><span class="lv l' + L + '">' + LV[L] + '</span></div>';
-  }
-  var f = '<div class="bar">';
-  for(var k = 0; k<= 4; k++) f += '<button class="btn ' + (S.filt === k ? "" : "g") + '" data-act="filt" data-v="' + k + '">' + (k === 0 ? "Tous" : LV[k]) + "</button>";
-  f += '<div class="prog"><i style="width:' + (n / 30 * 100) + '%"></i></div><span>' + n + "/30 faits</span></div>";
-  return "<h2>" + CH[c].e + " " + CH[c].n + " — Exercices</h2><p class='sub'>Clique sur un exercice pour l'ouvrir. Niveaux du plus facile au plus difficile.</p>" + f + '<div class="grid">' + h + "</div>";
-}
-function viewEx(){
-  var c = S.ch, i = S.open, o = getEx(c, i), L = exLevel(i), key = c + "-" + i;
-  return '<div class="bar noprint"><button class="btn g" data-act="back">← Liste</button><button class="btn g" data-act="prev">◀ Précédent</button><button class="btn g" data-act="next">Suivant ▶</button><button class="btn ' + (done[key] ? "v" : "g") + '" data-act="done">' + (done[key] ? "✓ Fait" : "Marquer comme fait") + "</button></div>" +
-    '<div class="sheet"><h2>Exercice ' + (i + 1) + " — " + o.t + '</h2><span class="lv l' + L + '">' + LV[L] + "</span>" + '<div class="exo">' + o.q + '</div><button class="btn v noprint" data-act="corr" data-v="c0">Voir la correction</button><div class="corr" id="c0" hidden>' + o.c + "</div></div>";
-}
-function listCt(){
-  var h = "";
-  for(var k = 0; k < 30; k++) h += '<div class="card" data-act="open" data-v="' + k + '"><b>Contrôle n°' + (k + 1) + '</b><div class="t">5 exercices · 1 h · sur 20</div></div>';
-  return "<h2>" + CH[S.ch].e + " " + CH[S.ch].n + " — Contrôles</h2><p class='sub'>Niveau : interrogation écrite (même niveau et même longueur que l'IE n°4). Durée 1 h, calculatrice autorisée.</p><div class='grid'>" + h + "</div>";
-}
-function listCb(){
-  var h = "";
-  for(var k = 0; k < 5; k++) h += '<div class="card" data-act="open" data-v="' + k + '"><b>Contrôle blanc n°' + (k + 1) + '</b><div class="t">6 exercices · 2 h · sur 20</div></div>';
-  return "<h2>" + CH[S.ch].e + " " + CH[S.ch].n + " — Contrôles blancs</h2><p class='sub'>Sujets complets sur tout le chapitre.</p><div class='grid'>" + h + "</div>";
-}
-function sheetBody(list){
-  var h = "";
-  for(var j = 0; j < list.length; j++){
-    var e = list[j];
-    h += '<div class="exo"><h3>Exercice ' + (j + 1) + " (" + e.p + " point" + (e.p > 1 ? "s" : "") + ") — " + e.o.t + "</h3>" + e.o.q +
-      '<button class="btn g noprint" data-act="corr" data-v="c' + j + '">Voir la correction</button><div class="corr" id="c' + j + '" hidden>' + e.o.c + "</div></div>";
-  }
-  return h;
-}
-function viewSheet(list, title, hours){
-  return '<div class="bar noprint">' + (S.tab === "rev" ? "" : '<button class="btn g" data-act="back">← Liste</button>') +
-    '<button class="btn" data-act="chrono" data-v="' + hours + '">⏱ Lancer le chrono</button><span id="chrono">' + hours +':00:00</span>' +
-    '<button class="btn v" data-act="all">Afficher tout le corrigé</button><button class="btn o" data-act="print">🖨 Imprimer</button></div>' +
-    '<div class="sheet"><div class="head"><p>Nom et prénom : ..............................................</p><h2>' + title + "</h2><p>" + (S.tab === "rev" ? "Révision" : CH[S.ch].n) + "</p><p>Durée : " + hours + " heure" + (hours > 1 ? "s" : "") + " · Calculatrice autorisée · Note sur 20 points</p></div>" + sheetBody(list) + "</div>";
-}
-function viewRev(){
-  var h = "<h2>🎓 Révision / Bac blanc</h2><p class='sub'>Coche les chapitres, choisis la durée, puis crée ton sujet.</p><div class='rev'>";
-  for(var i = 0; i < CH.length; i++) h += '<label><input type="checkbox" id="rc' + i + '"' + (S.rev && S.rev.ch.indexOf(i) >= 0 ? " checked" : "") + "> " + CH[i].e + " " + CH[i].n + "</label>";
-  h += '</div><div class="bar" style="margin-top:12px">Durée : <select id="rdur"><option value="1">1 h (4 exercices)</option><option value="2">2 h (5 exercices)</option><option value="3">3 h (6 exercices)</option><option value="4" selected>4 h (8 exercices)</option></select><button class="btn" data-act="revgen">Créer le sujet</button>' + (S.rev ? '<button class="btn g" data-act="revgen">🔄 Nouveau sujet</button>' : "") + "</div>";
-  if(S.rev) h += viewSheet(S.rev.list, "Bac blanc", S.rev.h);
-  return h;
-}
-function genRev(){
-  var chs = [];
-  for(var i = 0; i < CH.length; i++){ var b = $("rc" + i); if(b && b.checked) chs.push(i); }
-  if(chs.length === 0){ alert("Coche au moins un chapitre."); return; }
-  var hrs = Number($("rdur").value);
-  var P = {1: [5, 5, 5, 5], 2: [4, 4, 4, 4, 4], 3: [3, 3, 3, 4, 4, 3], 4: [2, 2, 3, 3, 2, 3, 2, 3]}[hrs];
-  S.revSeed++;
-  var R = rng(Date.now() % 100000 + S.revSeed * 7919), list = [];
-  for(var j = 0; j < P.length; j++){ var c = chs[j % chs.length]; list.push({p: P[j], o: make(c, R.i(0, CH[c].g.length - 1), j % 2 ? 4 : 3, R.i(1, 999999))}); }
-  S.rev = {ch: chs, h: hrs, list: list};
-  render();
-  var sel = $("rdur"); if(sel) sel.value = String(hrs);
-}
-function startChrono(h){
-  if(timer) clearInterval(timer);
-  var t = h * 3600, el = $("chrono");
-  timer = setInterval(function(){
-    t--; if(!el) return;
-    if(t <= 0){ clearInterval(timer); timer = null; el.textContent = "Temps écoulé !"; return; }
-    var hh = Math.floor(t / 3600), mm = Math.floor(t % 3600 / 60), ss = t % 60;
-    el.textContent = hh + ":" + (mm < 10 ? "0" : "") + mm + ":" + (ss < 10 ? "0" : "") + ss;
+/* ================= INTERFACE ================= */
+var S = { tab: "ex", ch: 0, v: -1, f: 0, sel: [], dur: 2, rs: 1, rv: false };
+var DONE = {};
+try { DONE = JSON.parse(localStorage.getItem("mp_done") || "{}") || {}; } catch (e) { DONE = {}; }
+function isDone(c, i) { return !!DONE[c + "_" + i]; }
+function mark(i) { var k = S.ch + "_" + i; if (DONE[k]) { delete DONE[k]; } else { DONE[k] = 1; } try { localStorage.setItem("mp_done", JSON.stringify(DONE)); } catch (e) {} render(); }
+var TM = null;
+function stopT() { if (TM) { clearInterval(TM); TM = null; } }
+function chrono(min) {
+  stopT();
+  var end = Date.now() + min * 60000, el = document.getElementById("chr");
+  if (el) { el.innerHTML = "⏱ " + min + " min 00 s"; }
+  TM = setInterval(function () {
+    var r = Math.max(0, end - Date.now()), m = Math.floor(r / 60000), s = Math.floor((r % 60000) / 1000);
+    if (el) { el.innerHTML = "⏱ " + m + " min " + (s < 10 ? "0" : "") + s + " s"; }
+    if (r <= 0) { stopT(); if (el) { el.innerHTML = "⏰ Temps écoulé !"; } }
   }, 1000);
 }
-document.addEventListener("click", function(ev){
-  var t = ev.target;
-  while(t && t !== document && !(t.getAttribute && t.getAttribute("data-act"))) t = t.parentNode;
-  if(!t || t === document) return;
-  var a = t.getAttribute("data-act"), v = t.getAttribute("data-v");
-  try{
-    if(a === "tab"){ S.tab = v; S.open = -1; render(); }
-    else if(a === "ch"){ S.ch = Number(v); S.open = -1; render(); }
-    else if(a === "open"){ S.open = Number(v); render(); }
-    else if(a === "back"){ S.open = -1; render(); }
-    else if(a === "prev"){ S.open = (S.open + 29) % 30; render(); }
-    else if(a === "next"){ S.open = (S.open + 1) % 30; render(); }
-    else if(a === "filt"){ S.filt = Number(v); render(); }
-    else if(a === "done"){ var k = S.ch + "-" + S.open; if(done[k]) delete done[k]; else done[k] = 1; saveDone(); render(); }
-    else if(a === "corr"){ var el = $(v); if(el){ el.hidden = !el.hidden; t.textContent = el.hidden ? "Voir la correction" : "Masquer la correction"; } }
-    else if(a === "all"){ var cs = document.querySelectorAll(".corr"); for(var i = 0; i < cs.length; i++) cs[i].hidden = false; }
-    else if(a === "print"){ window.print(); }
-    else if(a === "chrono"){ startChrono(Number(v)); }
-    else if(a === "revgen"){ genRev(); }
-  }catch(e){ __showErr(e.message); }
-});
-try{ render(); window.__ok = true; }catch(e){ window.__ok = true; __showErr(e.message); }
+function tg(j) { var d = document.getElementById("c" + j); if (d) { d.style.display = d.style.display === "none" ? "block" : "none"; } }
+function tgAll(n) { for (var j = 0; j < n; j++) { var d = document.getElementById("c" + j); if (d) { d.style.display = "block"; } } }
+function go(t) { S.tab = t; S.v = -1; S.rv = false; render(); window.scrollTo(0, 0); }
+function setCh(c) { S.ch = c; S.v = -1; render(); }
+function openV(i) { S.v = i; render(); window.scrollTo(0, 0); }
+function back() { S.v = -1; render(); }
+function setF(f) { S.f = f; render(); }
+function tsel(i) { S.sel[i] = !S.sel[i]; render(); }
+function allSel(v) { for (var i = 0; i < CH.length; i++) { S.sel[i] = v; } render(); }
+function setDur(d) { S.dur = d; render(); }
+function newRev() { S.rs = Math.floor(Math.random() * 900000000) + 1; S.rv = true; render(); window.scrollTo(0, 0); }
+
+function sheet(title, sub, durTxt, min, exs, pts) {
+  var h = "<div class='paper'><div class='hd'><div>Nom et prénom : …………………………………</div><div>Classe : ……</div></div><h2>" + title + "</h2><p class='c'>" + sub + "<br>Durée : " + durTxt + " — Calculatrice autorisée — Note sur 20 points</p>";
+  h += "<div class='noprint'><button class='btn' onclick='chrono(" + min + ")'>▶ Lancer le chrono</button><span class='chr' id='chr'></span><br><button class='btn ghost' onclick='tgAll(" + exs.length + ")'>Afficher tout le corrigé</button><button class='btn ghost' onclick='window.print()'>🖨 Imprimer</button></div>";
+  for (var j = 0; j < exs.length; j++) {
+    var e = exs[j];
+    h += "<div class='exo'><h3>Exercice " + (j + 1) + " (" + pts[j] + " points) — " + e.t + "</h3>" + e.q + "<button class='btn sm noprint' onclick='tg(" + j + ")'>Voir la correction</button><div class='cor' id='c" + j + "' style='display:none'><h4>Correction</h4>" + e.c + "</div></div>";
+  }
+  return h + "</div>";
+}
+function chapBar() {
+  var h = "<div class='chaps noprint'>";
+  for (var i = 0; i < CH.length; i++) { h += "<button class='" + (S.ch === i ? "on" : "") + "' onclick='setCh(" + i + ")'>" + (i + 1) + ". " + CH[i].n + "</button>"; }
+  return h + "</div>";
+}
+function pageEx() {
+  if (S.v >= 0) {
+    var i = S.v, e = exo(S.ch, i), L = lvlOf(i);
+    var h = "<div class='bar noprint'><button class='btn ghost' onclick='back()'>← Retour à la liste</button><span><button class='btn ghost' " + (i > 0 ? "onclick='openV(" + (i - 1) + ")'" : "disabled") + ">◀</button> " + (i + 1) + " / 30 <button class='btn ghost' " + (i < 29 ? "onclick='openV(" + (i + 1) + ")'" : "disabled") + ">▶</button></span></div>";
+    h += "<div class='paper'><h2>Exercice " + (i + 1) + " — " + e.t + "</h2><p class='c'><span class='lv l" + L + "'>" + LV[L - 1] + "</span> · " + CH[S.ch].n + "</p>" + e.q;
+    h += "<div class='noprint'><button class='btn' onclick='tg(0)'>Voir la correction</button><button class='btn ghost' onclick='mark(" + i + ")'>" + (isDone(S.ch, i) ? "✅ Fait (annuler)" : "Marquer comme fait") + "</button></div><div class='cor' id='c0' style='display:none'><h4>Correction</h4>" + e.c + "</div></div>";
+    return h;
+  }
+  var nd = 0, k;
+  for (k = 0; k < 30; k++) { if (isDone(S.ch, k)) { nd++; } }
+  var o = "<h1>📝 " + CH[S.ch].n + " — 30 exercices</h1><div>" + nd + " / 30 faits</div><div class='prog'><div style='width:" + Math.round(nd * 100 / 30) + "%'></div></div><div class='filters'>";
+  for (var f = 0; f <= 4; f++) { o += "<button class='chip" + (S.f === f ? " on" : "") + "' onclick='setF(" + f + ")'>" + (f === 0 ? "Tous" : LV[f - 1]) + "</button>"; }
+  o += "</div><div class='grid'>";
+  for (k = 0; k < 30; k++) {
+    var Lk = lvlOf(k);
+    if (S.f && S.f !== Lk) { continue; }
+    o += "<div class='card' onclick='openV(" + k + ")'><div class='num'>Exercice " + (k + 1) + (isDone(S.ch, k) ? " ✅" : "") + "</div><div class='tt'>" + exo(S.ch, k).t + "</div><span class='lv l" + Lk + "'>" + LV[Lk - 1] + "</span></div>";
+  }
+  return o + "</div>";
+}
+function pageCt() {
+  if (S.v >= 0) { return "<div class='bar noprint'><button class='btn ghost' onclick='back()'>← Retour aux contrôles</button></div>" + sheet("Contrôle n°" + (S.v + 1), CH[S.ch].n, "1 heure", 60, ctrl(S.ch, S.v), PTS); }
+  var o = "<h1>🧪 " + CH[S.ch].n + " — 30 contrôles</h1><p>Chaque contrôle : 5 exercices (3 + 5 + 6 + 3 + 3 points),1 heure, au niveau de l’interrogation écrite.</p><div class='grid'>";
+  for (var k = 0; k < 30; k++) { o += "<div class='card' onclick='openV(" + k + ")'><div class='num'>Contrôle n°" + (k + 1) + "</div><div class='tt'>1 h · 5 exercices · /20</div></div>"; }
+  return o + "</div>";
+}
+function pageCb() {
+  if (S.v >= 0) { return "<div class='bar noprint'><button class='btn ghost' onclick='back()'>← Retour aux contrôles blancs</button></div>" + sheet("Contrôle blanc n°" + (S.v + 1), CH[S.ch].n + " — tout le chapitre", "2 heures", 120, blanc(S.ch, S.v), PTB); }
+  var o = "<h1>📋 " + CH[S.ch].n + " — contrôles blancs</h1><p>5 sujets de 2 heures sur tout le chapitre (6 exercices, /20).</p><div class='grid'>";
+  for (var k = 0; k < 5; k++) { o += "<div class='card' onclick='openV(" + k + ")'><div class='num'>Contrôle blanc n°" + (k + 1) + "</div><div class='tt'>2 h · 6 exercices · /20</div></div>"; }
+  return o + "</div>";
+}
+function pageRv() {
+  var sel = [], i;
+  for (i = 0; i < CH.length; i++) { if (S.sel[i]) { sel.push(i); } }
+  if (S.rv && sel.length) {
+    var n = { 1: 5, 2: 6, 3: 8, 4: 10 }[S.dur], R = Rnd(S.rs), A = [], pts = [], base = Math.floor(20 / n), rem = 20 - base * n, names = [];
+    for (var j = 0; j < n; j++) {
+      var ch = sel[j % sel.length], o = make(ch, R.i(0, CH[ch].g.length - 1), S.rs * 31 + j * 977 + 1, R.i(3, 4));
+      o.t = o.t + " <small>(" + CH[ch].n + ")</small>"; A.push(o); pts.push(base + (j < rem ? 1 : 0));
+    }
+    for (i = 0; i < sel.length; i++) { names.push(CH[sel[i]].n); }
+    return "<div class='bar noprint'><button class='btn ghost' onclick='S.rv=false;render()'>← Modifier les choix</button><button class='btn' onclick='newRev()'>🔄 Nouveau sujet</button></div>" + sheet("Bac blanc — Révision", names.join(", "), S.dur + (S.dur > 1 ? " heures" : " heure"), S.dur * 60, A, pts);
+  }
+  var h = "<h1>🎓 Révision / Bac blanc</h1><div class='box'><b>1. Coche les chapitres à réviser</b><br>";
+  for (i = 0; i < CH.length; i++) { h += "<label><input type='checkbox' " + (S.sel[i] ? "checked" : "") + " onchange='tsel(" + i + ")'> " + CH[i].n + "</label>"; }
+  h += "<br><button class='btn ghost' onclick='allSel(true)'>Tout cocher</button><button class='btn ghost' onclick='allSel(false)'>Tout décocher</button></div><div class='box'><b>2. Choisis la durée</b><br>";
+  for (var d = 1; d <= 4; d++) { h += "<button class='chip" + (S.dur === d ? " on" : "") + "' onclick='setDur(" + d + ")'>" + d + " h</button> "; }
+  h += "</div><button class='btn' " + (sel.length ? "onclick='newRev()'" : "disabled") + ">Créer le sujet</button>" + (sel.length ? "" : " <i>Coche au moins un chapitre.</i>");
+  return h;
+}
+function render() {
+  stopT();
+  var T = [["ex", "📝 Exercices"], ["ct", "🧪 Contrôles"], ["cb", "📋 Contrôles blancs"], ["rv", "🎓 Révision / Bac blanc"]], h = "";
+  for (var i = 0; i < T.length; i++) { h += "<button class='" + (S.tab === T[i][0] ? "on" : "") + "' onclick='go(\"" + T[i][0] + "\")'>" + T[i][1] + "</button>"; }
+  document.getElementById("tabs").innerHTML = h;
+  var body = "";
+  if (S.tab === "rv") { body = pageRv(); } else { body = chapBar() + (S.tab === "ex" ? pageEx() : (S.tab === "ct" ? pageCt() : pageCb())); }
+  document.getElementById("app").innerHTML = body;
+}
+try { render(); window.APP_OK = true; } catch (e) { showErr(e.message); }
 </script>
-<script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="1b4370964761b97e2c69c8e0-|49" defer></script></body>
+<script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="cca582d4044a6fe8941ae2f3-|49" defer></script></body>
+</html>
