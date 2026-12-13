@@ -3,941 +3,459 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maths Première – Exercices, contrôles et bac blanc</title>
+<title>Maths Première – Exercices, Contrôles & Bac blanc</title>
 <style>
-:root{--p:#5b3fd6;--bg:#f4f4fb;--txt:#1f2240;--mut:#6b6f8e;--ok:#16a34a;--bd:#e3e3f0}
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5}
-header{background:linear-gradient(90deg,#4338ca,#7c3aed);color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;position:sticky;top:0;z-index:10;box-shadow:0 4px 16px rgba(80,60,200,.25)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;margin-right:auto}
-.brand small{font-weight:500;opacity:.85;font-size:13px}
-.logo{background:#fff;color:var(--p);font-weight:800;border-radius:10px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:22px}
-nav button{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:999px;padding:9px 15px;font-size:15px;font-weight:600;cursor:pointer;margin:2px}
-nav button.on{background:#fff;color:var(--p)}
-#err{display:none;background:#fee2e2;color:#991b1b;border:2px solid #dc2626;padding:12px;margin:12px;border-radius:10px}
-main{max-width:1000px;margin:0 auto;padding:18px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
-.chip{border:1px solid var(--bd);background:#fff;border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer;color:var(--txt)}
-.chip.on{background:var(--p);color:#fff;border-color:var(--p)}
-h2{margin:8px 0 4px}.mut{color:var(--mut)}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f3f4fb;color:#1e1b4b;line-height:1.55}
+header{background:linear-gradient(120deg,#4338ca,#7c3aed);color:#fff;padding:14px 18px;position:sticky;top:0;z-index:10;box-shadow:0 4px 18px rgba(67,56,202,.25)}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.logo{background:#fff;color:#4338ca;font-weight:800;width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.brand b{font-size:21px}.brand span{opacity:.8;font-size:14px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button{border:0;background:rgba(255,255,255,.16);color:#fff;padding:9px 15px;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer}
+nav button.on{background:#fff;color:#4338ca}
+main{max-width:980px;margin:0 auto;padding:18px 14px 50px}
+#err{display:none;background:#fee2e2;color:#991b1b;border:2px solid #ef4444;padding:12px;margin:12px;border-radius:10px;font-weight:600}
+h2{margin:6px 0 12px;font-size:22px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px}
+.chip{flex:0 0 auto;border:2px solid #e0e7ff;background:#fff;color:#3730a3;padding:8px 13px;border-radius:12px;font-weight:600;cursor:pointer;font-size:14px}
+.chip.on{background:#4f46e5;color:#fff;border-color:#4f46e5}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:14px;cursor:pointer;position:relative}
-.card:hover{box-shadow:0 6px 18px rgba(60,40,160,.13)}
-.card b{display:block;margin-bottom:3px}
-.card .mut{font-size:13px}
-.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;margin-top:4px}
-.l1{background:#dcfce7;color:#166534}.l2{background:#e0f2fe;color:#075985}.l3{background:#fef3c7;color:#92400e}.l4{background:#fee2e2;color:#991b1b}
-.done{position:absolute;top:10px;right:12px;color:var(--ok);font-weight:800}
-.bar{height:8px;background:#e5e7f5;border-radius:9px;overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--ok)}
-.btn{background:var(--p);color:#fff;border:0;border-radius:10px;padding:9px 15px;font-size:15px;font-weight:600;cursor:pointer;margin:3px}
-.btn.g{background:#fff;color:var(--p);border:1px solid var(--p)}
-.btn.ok{background:var(--ok)}
-.btn[disabled]{opacity:.4}
-.paper{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:26px;margin-top:12px;font-family:Georgia,"Times New Roman",serif;font-size:17px}
-.head{text-align:center;border-bottom:2px solid #222;padding-bottom:10px;margin-bottom:10px}
-.head .row{display:flex;justify-content:space-between;flex-wrap:wrap;font-size:15px}
-.ex{margin:18px 0 8px;padding-top:8px;border-top:1px dashed #bbb}
-.ex h4{margin:0 0 6px;font-size:18px}
-li{margin:5px 0}
-.sol{display:none;background:#f0fdf4;border-left:4px solid var(--ok);padding:10px 14px;border-radius:8px;margin-top:8px;font-family:-apple-system,"Segoe UI",Arial,sans-serif;font-size:15px}
-.sol.show{display:block}
-.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em;margin:0 2px;line-height:1.2}
+.card{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 10px rgba(30,27,75,.07);cursor:pointer;border:2px solid transparent;transition:.15s}
+.card:hover{border-color:#a5b4fc;transform:translateY(-2px)}
+.card .t{font-weight:700;margin:6px 0 4px}.card .s{color:#6b7280;font-size:13px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
+.b1{background:#dcfce7;color:#166534}.b2{background:#dbeafe;color:#1e40af}.b3{background:#ffedd5;color:#9a3412}.b4{background:#fee2e2;color:#991b1b}.b0{background:#ede9fe;color:#5b21b6}
+.done{float:right;color:#16a34a;font-weight:800}
+.bar{height:10px;background:#e0e7ff;border-radius:99px;overflow:hidden;margin:6px 0 14px}.bar div{height:100%;background:linear-gradient(90deg,#22c55e,#16a34a)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.btn{border:0;background:#4f46e5;color:#fff;padding:9px 14px;border-radius:10px;font-weight:600;cursor:pointer;font-size:14px;margin:3px 3px 3px 0}
+.btn.sec{background:#eef2ff;color:#3730a3}.btn.ok{background:#16a34a}.btn.warn{background:#f59e0b}
+.btn:disabled{opacity:.5}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:12px;background:#fff;padding:10px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.timer{font-weight:800;font-size:18px;padding:6px 12px;background:#1e1b4b;color:#fff;border-radius:10px;margin-left:auto}
+.paper{background:#fff;border-radius:14px;padding:22px;box-shadow:0 2px 14px rgba(30,27,75,.08)}
+.phead{display:flex;justify-content:space-between;flex-wrap:wrap;color:#374151;font-size:14px;border-bottom:1px dashed #c7d2fe;padding-bottom:10px;margin-bottom:12px}
+.ptitle{text-align:center;margin:8px 0 16px}.ptitle h1{font-size:22px;margin:0}.ptitle div{color:#4b5563;font-size:14px}
+.exo{border-top:2px solid #eef2ff;padding:14px 0}
+.exo h3{margin:0 0 8px;font-size:17px;color:#312e81}
+.tag{display:inline-block;background:#f5f3ff;color:#6d28d9;font-size:12px;padding:2px 8px;border-radius:6px;margin-bottom:6px}
+.qs{padding-left:24px}.qs li{margin:6px 0}
+.sol{display:none;background:#f0fdf4;border-left:4px solid #22c55e;padding:10px 14px;border-radius:8px;margin-top:8px}
+.sol.show{display:block}.sol h4{margin:0 0 4px;color:#166534}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;margin:0 2px}
 .fr>span:first-child{border-bottom:1px solid currentColor;padding:0 2px}
-table.ts{border-collapse:collapse;margin:8px 0;font-size:14px;background:#fff}
-table.ts td,table.ts th{border:1px solid #999;padding:4px 8px;text-align:center;min-width:26px}
-table.ts th{background:#f3f3fa}
-pre{background:#1e1e2e;color:#e5e7eb;padding:12px;border-radius:8px;overflow:auto;font-size:14px;font-family:Menlo,Consolas,monospace}
-svg{max-width:100%;height:auto;display:block;margin:8px 0}
-.timer{font-size:24px;font-weight:800;font-family:Menlo,monospace;color:var(--p)}
-.top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
-.box{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px;margin:10px 0}
-label.ck{display:inline-block;margin:4px 8px 4px 0;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:6px 10px}
-select{font-size:15px;padding:6px;border-radius:8px}
-@media print{header,.noprint,#err{display:none!important}.paper{border:0;padding:0}main{padding:0}.sol.show{display:block}}
-@media(max-width:600px){.brand{font-size:17px}nav button{padding:7px 10px;font-size:13px}.paper{padding:14px;font-size:16px}}
+.tb{border-collapse:collapse;margin:8px 0;font-size:14px}
+.tb td,.tb th{border:1px solid #c7d2fe;padding:4px 8px;text-align:center;min-width:26px}
+.tb th{background:#eef2ff}
+.code{background:#1e1b4b;color:#e0e7ff;padding:12px;border-radius:10px;overflow-x:auto;font-size:14px;font-family:Menlo,Consolas,monospace}
+svg.plot,svg.tree,svg.fig{max-width:380px;width:100%;display:block;margin:8px 0;background:#fff}
+svg .g{stroke:#e5e7eb;stroke-width:1}svg .ax{stroke:#111;stroke-width:1.4}svg .tk{font-size:9px;fill:#555}
+svg.tree line{stroke:#4338ca;stroke-width:1.5}svg .pl{font-size:11px;fill:#b45309;text-anchor:middle}svg .nd{font-size:15px;font-weight:700;fill:#1e1b4b}
+.box{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.05);margin-bottom:12px}
+.muted{color:#6b7280;font-size:14px}
+footer{text-align:center;color:#6b7280;font-size:13px;padding:20px}
+@media(max-width:600px){.brand b{font-size:18px}nav button{font-size:13px;padding:7px 11px}.paper{padding:14px}}
+@media print{header,.tools,.btn,footer,.chips{display:none!important}body{background:#fff}.paper{box-shadow:none;padding:0}.sol{display:none}.sol.show{display:block}}
 </style>
+<script type="c0659fde5dbbc287d71c85ba-text/javascript">
+window.onerror=function(m,s,l){var b=document.getElementById("err");if(b){b.style.display="block";b.textContent="Erreur : "+m+" (ligne "+l+")";}};
+</script>
 </head>
 <body>
 <header>
-  <div class="brand"><div class="logo">Σ</div><div>Maths Première <small>Spécialité</small></div></div>
-  <nav>
-    <button id="t-ex" onclick="if (!window.__cfRLUnblockHandlers) return false; goTab('ex')" data-cf-modified-ff158454c494ed7f810bee30-="">📝 Exercices</button>
-    <button id="t-ct" onclick="if (!window.__cfRLUnblockHandlers) return false; goTab('ct')" data-cf-modified-ff158454c494ed7f810bee30-="">🧪 Contrôles</button>
-    <button id="t-cb" onclick="if (!window.__cfRLUnblockHandlers) return false; goTab('cb')" data-cf-modified-ff158454c494ed7f810bee30-="">📋 Contrôles blancs</button>
-    <button id="t-bac" onclick="if (!window.__cfRLUnblockHandlers) return false; goTab('bac')" data-cf-modified-ff158454c494ed7f810bee30-="">🎓 Révision / Bac blanc</button>
-  </nav>
+<div class="brand"><div class="logo">Σ</div><b>Maths Première</b><span>Spécialité</span></div>
+<nav id="tabs">
+<button data-a="tab" data-v="ex">📝 Exercices</button>
+<button data-a="tab" data-v="ct">🧪 Contrôles</button>
+<button data-a="tab" data-v="cb">📋 Contrôles blancs</button>
+<button data-a="tab" data-v="rv">🎓 Révision / Bac blanc</button>
+</nav>
 </header>
 <div id="err"></div>
-<script type="ff158454c494ed7f810bee30-text/javascript">
-window.onerror=function(msg,src,line){var e=document.getElementById('err');if(e){e.style.display='block';e.innerHTML+='<b>Erreur :</b> '+msg+' (ligne '+line+')<br>';}return false;};
-</script>
-<main id="app"><p>Chargement…</p></main>
-<script type="ff158454c494ed7f810bee30-text/javascript">
-/* ================= OUTILS ================= */
-function mk(seed){var a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
-function hs(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
-function ri(r,a,b){return a+Math.floor(r()*(b-a+1));}
-function nz(r,a,b){var x=0,k=0;while(x===0&&k<60){x=ri(r,a,b);k++;}return x===0?1:x;}
-function pick(r,t){return t[Math.floor(r()*t.length)];}
-function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a||1;}
-function N(x){var v=Math.round(x*10000)/10000;if(v===0)v=0;var s=String(Math.abs(v)).replace('.',',');return (v<0?'−':'')+s;}
-function N2(x){var v=Math.round(x*100)/100;if(v===0)v=0;var s=Math.abs(v).toFixed(2).replace('.',',');return (v<0?'−':'')+s;}
-function P0(x){return x<0?'('+N(x)+')':N(x);}
-function SG(x){return x<0?'− '+N(-x):'+ '+N(x);}
-function cf(a){return a===1?'':(a===-1?'−':N(a));}
-function FS(a,b){return '<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>';}
-function F(n,d){if(d<0){n=-n;d=-d;}var g=gcd(n,d);n=n/g;d=d/g;if(d===1)return N(n);return (n<0?'−':'')+FS(Math.abs(n),d);}
-function P(c,v){v=v||'x';var n=c.length-1,s='';for(var i=0;i<=n;i++){var a=c[i],d=n-i;if(Math.abs(a)<1e-12)continue;var ab=Math.abs(a);var cs=(ab===1&&d>0)?'':N(ab);var vs=d===0?'':(d===1?v:v+'<sup>'+d+'</sup>');if(s===''){s=(a<0?'−':'')+cs+vs;}else{s+=(a<0?' − ':' + ')+cs+vs;}}return s===''?'0':s;}
-function LF(x0,v){v=v||'x';return x0===0?v:'('+v+(x0>0?' − '+N(x0):' + '+N(-x0))+')';}
-function LIN(arr){var s='';for(var i=0;i<arr.length;i++){var a=arr[i][0],v=arr[i][1];if(a===0)continue;var ab=Math.abs(a),cs=(ab===1&&v!=='')?'':N(ab);if(s==='')s=(a<0?'−':'')+cs+v;else s+=(a<0?' − ':' + ')+cs+v;}return s===''?'0':s;}
-function TERM(a,v){if(a===0)return '';return (a<0?' − ':' + ')+((Math.abs(a)===1&&v!=='')?'':N(Math.abs(a)))+v;}
-function Q(n,d){d=d||1;if(d<0){n=-n;d=-d;}var g=gcd(n,d);return {n:n/g,d:d/g};}
-function qa(a,b){return Q(a.n*b.d+b.n*a.d,a.d*b.d);}
-function qsb(a,b){return Q(a.n*b.d-b.n*a.d,a.d*b.d);}
-function qm(a,b){return Q(a.n*b.n,a.d*b.d);}
-function qd(a,b){return Q(a.n*b.d,a.d*b.n);}
-function qf(a){return F(a.n,a.d);}
-function qv(a){return a.n/a.d;}
-function fp(a){return a.d===1?String(a.n):a.n+'/'+a.d;}
-function sqs(n){var k=1,m=n;for(var i=2;i*i<=m;i++){while(m%(i*i)===0){m=m/(i*i);k*=i;}}return {k:k,m:m};}
-function SQ(n){if(n===0)return '0';var s=sqs(n);return s.m===1?String(s.k):(s.k===1?'':s.k)+'√'+s.m;}
-function RT(p,q){var s=sqs(p*q),g=gcd(s.k,q),k=s.k/g,d=q/g;var num=s.m===1?String(k):(k===1?'':k)+'√'+s.m;return d===1?num:FS(num,d);}
-function piS(k,d){if(k===0)return '0';var g=gcd(k,d);k=k/g;d=d/g;var a=Math.abs(k),num=(a===1?'':a)+'π',s=k<0?'−':'';return d===1?s+num:s+FS(num,d);}
-function sub(v,i){return v+'<sub>'+i+'</sub>';}
-function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-function code(lines){return '<pre>'+esc(lines.join('\n'))+'</pre>';}
-function EX(t,intro,pairs,n){n=Math.max(1,Math.min(n||pairs.length,pairs.length));var q='',s='';for(var i=0;i<n;i++){q+='<li>'+pairs[i][0]+'</li>';s+='<li>'+pairs[i][1]+'</li>';}return {t:t,q:intro+'<ol>'+q+'</ol>',s:'<ol>'+s+'</ol>'};}
+<main id="app">Chargement…</main>
+<footer>Maths Première – exercices et contrôles avec corrigés détaillés.</footer>
+<script type="c0659fde5dbbc287d71c85ba-text/javascript">
+"use strict";
+/* ---------- Outils ---------- */
+function mk(seed){var s=seed>>>0;function r(){s=(s+0x6D2B79F5)>>>0;var t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;}
+return{f:r,i:function(a,b){return a+Math.floor(r()*(b-a+1));},n:function(a,b){var v=0,k=0;while(v===0&&k<100){v=a+Math.floor(r()*(b-a+1));k++;}return v||1;},p:function(A){return A[Math.floor(r()*A.length)];}};}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=b;b=a%b;a=t;}return a||1;}
+function N(x){if(Math.abs(x-Math.round(x))<1e-9)x=Math.round(x);else x=Math.round(x*10000)/10000;var s=String(Math.abs(x)).replace(".",",");return(x<0?"−":"")+s;}
+function D(x,k){var p=Math.pow(10,k);return N(Math.round(x*p)/p);}
+function F(a,b){return "<span class='fr'><span>"+a+"</span><span>"+b+"</span></span>";}
+function fr(n,d){if(d<0){n=-n;d=-d;}var g=gcd(n,d);n/=g;d/=g;if(d===1)return N(n);return(n<0?"−":"")+F(N(Math.abs(n)),N(d));}
+function lc(t){var s="";for(var i=0;i<t.length;i++){var c=t[i][0],v=t[i][1];if(!c)continue;var a=Math.abs(c),m=(a===1&&v)?"":N(a),term=m+v;if(s==="")s=(c<0?"−":"")+term;else s+=(c<0?" − ":" + ")+term;}return s||"0";}
+function P(cs,v){v=v||"x";var d=cs.length-1,t=[];for(var i=0;i<=d;i++){var p=d-i;t.push([cs[i],p===0?"":(p===1?v:v+"<sup>"+p+"</sup>")]);}return lc(t);}
+function X(r,v){v=v||"x";if(r===0)return v;return "("+v+(r>0?" − "+N(r):" + "+N(-r))+")";}
+function kf(a){return a===1?"":(a===-1?"−":N(a));}
+function par(x){return x<0?"("+N(x)+")":N(x);}
+function S(c){return c===0?"":(c<0?" − "+N(-c):" + "+N(c));}
+function U(v,i){return v+"<sub>"+i+"</sub>";}
+function rt(n){if(n<0)return "?";var k=1;for(var i=2;i*i<=n;i++){while(n%(i*i)===0){n/=i*i;k*=i;}}return n===1?N(k):(k===1?"":N(k))+"√"+n;}
+function pt(v,l){return{v:v,l:(l===undefined?N(v):l)};}
+function bar(L){return L+"\u0305";}
+function eE(n){return n===0?"1":(n===1?"e":"e<sup>"+N(n)+"</sup>");}
+function pfn(n,d){if(n===0)return "0";var g=gcd(n,d);n/=g;d/=g;if(d<0){n=-n;d=-d;}var s=n<0?"−":"",a=Math.abs(n),t=(a===1?"":a)+"π";return d===1?s+t:s+F(t,d);}
+function pf(deg){return pfn(deg,180);}
+function nm(d){d=((d%360)+360)%360;if(d>180)d-=360;return d;}
+var CO={0:"1",30:"√3/2",45:"√2/2",60:"1/2",90:"0",120:"−1/2",135:"−√2/2",150:"−√3/2",180:"−1",210:"−√3/2",225:"−√2/2",240:"−1/2",270:"0",300:"1/2",315:"√2/2",330:"√3/2"};
+var SI={0:"0",30:"1/2",45:"√2/2",60:"√3/2",90:"1",120:"√3/2",135:"√2/2",150:"1/2",180:"0",210:"−1/2",225:"−√2/2",240:"−√3/2",270:"−1",300:"−√3/2",315:"−√2/2",330:"−1/2"};
+function tv(s){var ng=s.charAt(0)==="−";if(ng)s=s.slice(1);var p=s.split("/");return(ng?"−":"")+(p.length>1?F(p[0],p[1]):p[0]);}
+function cv(d){return tv(CO[((d%360)+360)%360]);}
+function sv(d){return tv(SI[((d%360)+360)%360]);}
+function setPf(a){return "{ "+a.map(pf).join(" ; ")+" }";}
+function tb(rows){var h="<table class='tb'>";rows.forEach(function(r,i){h+="<tr>";r.forEach(function(c,j){h+=(i===0||j===0)?"<th>"+c+"</th>":"<td>"+c+"</td>";});h+="</tr>";});return h+"</table>";}
+function st(pts,rows){var n=pts.length,h="<table class='tb'><tr><th>x</th><td>−∞</td>",k;for(k=0;k<n;k++)h+="<td></td><td>"+pts[k].l+"</td>";h+="<td></td><td>+∞</td></tr>";
+rows.forEach(function(r){h+="<tr><th>"+r.l+"</th><td></td>";for(var k=0;k<=n;k++){var lo=k?pts[k-1].v:pts[0].v-2,hi=k<n?pts[k].v:pts[n-1].v+2,v=r.f((lo+hi)/2);h+="<td>"+(v>0?"+":"−")+"</td>";if(k<n){var p=pts[k].v,c="|";if(r.fb&&r.fb.indexOf(p)>=0)c="‖";else if(r.z&&r.z.indexOf(p)>=0)c="0";h+="<td>"+c+"</td>";}}h+="<td></td></tr>";});return h+"</table>";}
+function un(pts,f,z,eq){var n=pts.length,parts=[];for(var k=0;k<=n;k++){var lo=k?pts[k-1].v:pts[0].v-2,hi=k<n?pts[k].v:pts[n-1].v+2;if(f((lo+hi)/2)>0){var a=k?(((eq&&z.indexOf(pts[k-1].v)>=0)?"[":"]")+pts[k-1].l):"]−∞",b=k<n?(pts[k].l+((eq&&z.indexOf(pts[k].v)>=0)?"]":"[")):"+∞[";parts.push(a+" ; "+b);}}return parts.length?parts.join(" ∪ "):"∅";}
+function srt(a){return a.sort(function(x,y){return x.v-y.v;});}
+function code(l){return "<pre class='code'>"+l.join("\n")+"</pre>";}
+function plot(fs,x0,x1,y0,y1,vx){var W=360,H=260;function sx(x){return(x-x0)/(x1-x0)*W;}function sy(y){return H-(y-y0)/(y1-y0)*H;}
+var s="<svg viewBox='0 0 "+W+" "+H+"' class='plot'>",x,y;for(x=Math.ceil(x0);x<=x1;x++)s+="<line class='g' x1='"+sx(x)+"' y1='0' x2='"+sx(x)+"' y2='"+H+"'/>";for(y=Math.ceil(y0);y<=y1;y+=2)s+="<line class='g' x1='0' y1='"+sy(y)+"' x2='"+W+"' y2='"+sy(y)+"'/>";
+s+="<line class='ax' x1='0' y1='"+sy(0)+"' x2='"+W+"' y2='"+sy(0)+"'/><line class='ax' x1='"+sx(0)+"' y1='0' x2='"+sx(0)+"' y2='"+H+"'/>";
+for(x=Math.ceil(x0);x<=x1;x++)if(x!==0)s+="<text class='tk' x='"+(sx(x)-3)+"' y='"+(sy(0)+11)+"'>"+x+"</text>";for(y=Math.ceil(y0/2)*2;y<=y1;y+=2)if(y!==0)s+="<text class='tk' x='"+(sx(0)+3)+"' y='"+(sy(y)+3)+"'>"+y+"</text>";
+if(vx!==undefined)s+="<line x1='"+sx(vx)+"' y1='0' x2='"+sx(vx)+"' y2='"+H+"' stroke='#888' stroke-dasharray='4 3'/>";
+fs.forEach(function(G){var d="",pen=false;for(var i=0;i<=600;i++){var xx=x0+(x1-x0)*i/600,yy=G.f(xx);if(!isFinite(yy)||yy<y0-3||yy>y1+3){pen=false;continue;}d+=(pen?"L":"M")+sx(xx).toFixed(1)+" "+sy(yy).toFixed(1)+" ";pen=true;}s+="<path d='"+d+"' fill='none' stroke='"+G.c+"' stroke-width='2.2'/>";var ly=G.f(x1-0.6);if(isFinite(ly)&&ly>y0&&ly<y1)s+="<text x='"+(W-26)+"' y='"+(sy(ly)-6)+"' fill='"+G.c+"' font-weight='700' font-size='13'>"+G.n+"</text>";});return s+"</svg>";}
+function tree(A,B,l){var a=bar(A),b=bar(B),Q=[[10,100],[115,50],[115,150],[235,25],[235,75],[235,125],[235,175]],E=[[0,1,l[0]],[0,2,l[1]],[1,3,l[2]],[1,4,l[3]],[2,5,l[4]],[2,6,l[5]]],T=["",A,a,B,b,B,b],s="<svg viewBox='0 0 280 200' class='tree'>";
+E.forEach(function(e){var p=Q[e[0]],q=Q[e[1]];s+="<line x1='"+(p[0]+14)+"' y1='"+p[1]+"' x2='"+(q[0]-6)+"' y2='"+q[1]+"'/><text class='pl' x='"+((p[0]+q[0])/2+4)+"' y='"+((p[1]+q[1])/2-5)+"'>"+e[2]+"</text>";});for(var i=1;i<7;i++)s+="<text class='nd' x='"+Q[i][0]+"' y='"+(Q[i][1]+5)+"'>"+T[i]+"</text>";return s+"</svg>";}
+var FIG="<svg viewBox='0 0 260 170' class='fig'><rect x='20' y='20' width='220' height='130' fill='none' stroke='#1e1b4b' stroke-width='1.5'/><polygon points='80,150 240,95 180,20 20,75' fill='#c7d2fe' stroke='#1e1b4b'/><text x='6' y='164'>A</text><text x='243' y='164'>B</text><text x='243' y='16'>C</text><text x='6' y='16'>D</text><text x='76' y='166'>M</text><text x='246' y='99'>N</text><text x='176' y='14'>P</text><text x='4' y='79'>Q</text></svg>";
+var LVN=["","Facile","Moyen","Difficile","Très difficile"];
 
-/* Tableaux de signes / variations */
-function mids(pts){var n=pts.length,m=[];if(n===0)return [0];for(var i=0;i<=n;i++){if(i===0)m.push(pts[0].v-1);else if(i===n)m.push(pts[n-1].v+1);else m.push((pts[i-1].v+pts[i].v)/2);}return m;}
-function sgn(v){return v>1e-9?'+':(v<-1e-9?'−':'0');}
-function inA(a,v){if(!a)return false;for(var i=0;i<a.length;i++)if(Math.abs(a[i]-v)<1e-9)return true;return false;}
-function TS(pts,rows,fin){var m=mids(pts),all=rows.concat([fin]),h='<table class="ts"><tr><th>x</th><td>−∞</td>';
- for(var i=0;i<pts.length;i++)h+='<td></td><td>'+pts[i].l+'</td>';
- h+='<td></td><td>+∞</td></tr>';
- for(var r=0;r<all.length;r++){var R=all[r],last=(r===all.length-1);h+='<tr><th>'+R.l+'</th><td></td>';
-  for(var j=0;j<=pts.length;j++){h+='<td>'+sgn(R.f(m[j]))+'</td>';
-   if(j<pts.length){var pv=pts[j].v,c='';if(last&&inA(fin.forb,pv))c='‖';else if(Math.abs(R.f(pv))<1e-7)c='0';h+='<td>'+c+'</td>';}}
-  h+='<td></td></tr>';}
- return h+'</table>';}
-function SOL(pts,f,forb,mode){var n=pts.length,m=mids(pts),el=[],gt=mode.charAt(0)==='>',eq=mode.length===2;
- for(var i=0;i<=n;i++){var v=f(m[i]);el.push({t:'I',i:i,inc:gt?v>1e-9:v<-1e-9});
-  if(i<n){var p=pts[i],inc=false;if(!inA(forb,p.v)){var w=f(p.v);inc=Math.abs(w)<1e-7?eq:(gt?w>0:w<0);}el.push({t:'P',i:i,inc:inc});}}
- var out=[],k=0;
- while(k<el.length){if(!el[k].inc){k++;continue;}var j=k;while(j+1<el.length&&el[j+1].inc)j++;var a=el[k],b=el[j];
-  if(a.t==='P'&&k===j)out.push('{'+pts[a.i].l+'}');
-  else{var Lb=a.t==='I'?(a.i===0?']−∞':']'+pts[a.i-1].l):'['+pts[a.i].l;var Rb=b.t==='I'?(b.i===n?'+∞[':pts[b.i].l+'['):pts[b.i].l+']';out.push(Lb+' ; '+Rb);}
-  k=j+1;}
- var s=out.join(' ∪ ');if(s===']−∞ ; +∞[')s='ℝ';return s===''?'∅':s;}
-function TV(xs,dz,sg,vals,fl,dl){var r1='<tr><th>x</th>',r2='<tr><th>'+(dl||'f′(x)')+'</th>',r3='<tr><th>'+(fl||'f(x)')+'</th>';
- for(var i=0;i<xs.length;i++){r1+='<td>'+xs[i]+'</td>';r2+='<td>'+(dz?(dz[i]||''):'')+'</td>';r3+='<td><b>'+(vals[i]||'')+'</b></td>';
-  if(i<xs.length-1){r1+='<td></td>';r2+='<td>'+sg[i]+'</td>';r3+='<td style="font-size:20px">'+(sg[i]==='+'?'↗':'↘')+'</td>';}}
- return '<table class="ts">'+r1+'</tr>'+(dz===null?'':r2+'</tr>')+r3+'</tr></table>';}
-
-/* Graphique */
-var PID=0;
-function plot(cs,x0,x1,y0,y1){PID++;var W=340,H=260;
- function px(x){return (x-x0)/(x1-x0)*W;} function py(y){return H-(y-y0)/(y1-y0)*H;}
- var s='<svg viewBox="-12 -12 '+(W+24)+' '+(H+24)+'" width="'+(W+24)+'"><defs><clipPath id="cp'+PID+'"><rect x="0" y="0" width="'+W+'" height="'+H+'"/></clipPath></defs>';
- var x,y;
- for(x=Math.ceil(x0);x<=x1;x++)s+='<line x1="'+px(x)+'" y1="0" x2="'+px(x)+'" y2="'+H+'" stroke="#eee"/>';
- for(y=Math.ceil(y0);y<=y1;y++)s+='<line x1="0" y1="'+py(y)+'" x2="'+W+'" y2="'+py(y)+'" stroke="#eee"/>';
- var ya=Math.min(Math.max(py(0),0),H),xa=Math.min(Math.max(px(0),0),W);
- s+='<line x1="0" y1="'+ya+'" x2="'+W+'" y2="'+ya+'" stroke="#333"/><line x1="'+xa+'" y1="0" x2="'+xa+'" y2="'+H+'" stroke="#333"/>';
- var sx=(x1-x0)>14?2:1,sy=(y1-y0)>16?2:1;
- for(x=Math.ceil(x0);x<=x1;x++)if(x!==0&&x%sx===0)s+='<text x="'+px(x)+'" y="'+(ya+13)+'" font-size="10" text-anchor="middle">'+x+'</text>';
- for(y=Math.ceil(y0);y<=y1;y++)if(y!==0&&y%sy===0)s+='<text x="'+(xa-4)+'" y="'+(py(y)+3)+'" font-size="10" text-anchor="end">'+y+'</text>';
- var col=['#4f46e5','#dc2626','#059669'];
- s+='<g clip-path="url(#cp'+PID+')">';
- for(var c=0;c<cs.length;c++){var d='',pen=false,prev=0;
-  for(var i=0;i<=500;i++){x=x0+(x1-x0)*i/500;y=cs[c].f(x);
-   if(!isFinite(y)||y>y1+(y1-y0)||y<y0-(y1-y0)||(pen&&Math.abs(y-prev)>(y1-y0))){pen=false;continue;}
-   d+=(pen?'L':'M')+px(x).toFixed(1)+' '+py(y).toFixed(1)+' ';pen=true;prev=y;}
-  s+='<path d="'+d+'" fill="none" stroke="'+col[c%3]+'" stroke-width="2"/>';}
- s+='</g>';
- for(c=0;c<cs.length;c++){var xl=x1-0.6-c*1.2,yl=cs[c].f(xl);if(isFinite(yl)&&yl>y0&&yl<y1)s+='<text x="'+(px(xl)-4)+'" y="'+(py(yl)-6)+'" font-size="13" fill="'+col[c%3]+'" text-anchor="end">'+cs[c].l+'</text>';}
- return s+'</svg>';}
-
-function TREE(A,nA,B,nB,p){
- var s='<svg viewBox="0 0 340 180" width="340"><g stroke="#4f46e5" stroke-width="1.5">';
- s+='<line x1="20" y1="90" x2="128" y2="45"/><line x1="20" y1="90" x2="128" y2="135"/><line x1="150" y1="45" x2="268" y2="20"/><line x1="150" y1="45" x2="268" y2="68"/><line x1="150" y1="135" x2="268" y2="112"/><line x1="150" y1="135" x2="268" y2="160"/></g><g font-size="13" font-family="Arial">';
- s+='<text x="131" y="50">'+A+'</text><text x="131" y="140">'+nA+'</text><text x="274" y="25">'+B+'</text><text x="274" y="73">'+nB+'</text><text x="274" y="117">'+B+'</text><text x="274" y="165">'+nB+'</text>';
- s+='<text x="45" y="58" fill="#b45309">'+p[0]+'</text><text x="45" y="134" fill="#b45309">'+p[1]+'</text><text x="190" y="26" fill="#b45309">'+p[2]+'</text><text x="190" y="72" fill="#b45309">'+p[3]+'</text><text x="190" y="116" fill="#b45309">'+p[4]+'</text><text x="190" y="162" fill="#b45309">'+p[5]+'</text></g></svg>';
- return s;}
-var SVG_MNPQ='<svg viewBox="0 0 300 210" width="300"><rect x="30" y="20" width="240" height="160" fill="none" stroke="#222" stroke-width="2"/><polygon points="100,180 270,110 200,20 30,90" fill="#cbd5e1" stroke="#222"/><g font-size="14" font-family="Arial"><text x="14" y="198">A</text><text x="274" y="198">B</text><text x="274" y="16">C</text><text x="14" y="16">D</text><text x="95" y="198">M</text><text x="276" y="114">N</text><text x="195" y="14">P</text><text x="12" y="94">Q</text></g></svg>';
-
-/* ================= 1. SECOND DEGRÉ ================= */
-function sd1(r,L){
- var a=pick(r,[1,1,2,-1,-2,3]),x1=ri(r,-6,4),x2=x1+ri(r,1,6);
- var b=-a*(x1+x2),c=a*x1*x2,D=b*b-4*a*c,sD=Math.abs(a)*(x2-x1);
- var fn=function(x){return a*(x-x1)*(x-x2);};
- var pts=[{v:x1,l:N(x1)},{v:x2,l:N(x2)}];
- var mode=pick(r,['>','>=','<','<=']),ms={'>':'&gt; 0','>=':'≥ 0','<':'&lt; 0','<=':'≤ 0'}[mode];
- var al=(x1+x2)/2,be=fn(al);
- var pairs=[
-  ['Calculer le discriminant Δ de f(x).','Δ = b² − 4ac = '+P0(b)+'² − 4 × '+P0(a)+' × '+P0(c)+' = '+N(D)+'.'],
-  ['Résoudre dans ℝ l’équation f(x) = 0.','Δ = '+N(D)+' &gt; 0 et √Δ = '+N(sD)+' : il y a deux racines (−b ± √Δ)/(2a). On trouve S = {'+N(x1)+' ; '+N(x2)+'}.'],
-  ['En déduire une forme factorisée de f(x).','f(x) = a(x − x₁)(x − x₂) = '+cf(a)+LF(x1)+LF(x2)+'.'],
-  ['Dresser le tableau de signes de f(x), puis résoudre f(x) '+ms+'.',TS(pts,[],{l:'f(x)',f:fn})+'f(x) est du signe de a = '+N(a)+' à l’extérieur des racines. S = '+SOL(pts,fn,[],mode)+'.'],
-  ['Donner la forme canonique de f(x) et les coordonnées du sommet de la parabole.','α = −b/(2a) = '+N(al)+' et β = f(α) = '+N(be)+'. Donc f(x) = '+cf(a)+(al===0?'x²':LF(al)+'²')+(be===0?'':' '+SG(be))+' et le sommet est S('+N(al)+' ; '+N(be)+').']
- ];
- return EX('Racines, factorisation et signe','<p>Soit f la fonction définie sur ℝ par f(x) = '+P([a,b,c])+'.</p>',pairs,L+1);
-}
-function sd2(r,L){
- var o=pick(r,[[1,3],[2,3],[4,1],[1,2],[9,1],[1,4],[3,2],[4,9],[1,1]]),p=o[0],q=o[1],m=pick(r,[-3,-2,-1,-4,1,4,9,2,3]);
- if(m*q===p)m=-5;
- var A=q,B=-(q*m+p),C=p*m,D=B*B-4*A*C;
- var eq=P([A,0,B,0,C]),eqy=P([A,B,C],'y');
- var fy='('+(q===1?'':q)+'y − '+p+')'+LF(m,'y');
- var sols=[{v:Math.sqrt(p/q),l:RT(p,q)},{v:-Math.sqrt(p/q),l:'−'+RT(p,q)}];
- if(m>0){sols.push({v:Math.sqrt(m),l:RT(m,1)});sols.push({v:-Math.sqrt(m),l:'−'+RT(m,1)});}
- sols.sort(function(u,v){return u.v-v.v;});
- var setS='{'+sols.map(function(s){return s.l;}).join(' ; ')+'}';
- var expl='x² = '+F(p,q)+' donne x = '+RT(p,q)+' ou x = −'+RT(p,q)+'. '+(m>0?'x² = '+m+' donne x = '+RT(m,1)+' ou x = −'+RT(m,1)+'.':'x² = '+N(m)+' est impossible car un carré est positif ou nul.');
- var poly=function(x){return A*Math.pow(x,4)+B*x*x+C;};
- var f1='('+(q===1?'':q)+'x² − '+p+')',f2='(x² '+(m>0?'− '+m:'+ '+(-m))+')';
- var pairs=[
-  ['On pose y = x². Écrire l’équation vérifiée par y.','Comme x⁴ = (x²)² = y², l’équation devient '+eqy+' = 0.'],
-  ['Résoudre cette équation d’inconnue y.','Δ = '+P0(B)+'² − 4 × '+A+' × '+P0(C)+' = '+N(D)+'. Les solutions sont y₁ = '+F(p,q)+' et y₂ = '+N(m)+'.'],
-  ['Factoriser le polynôme en y obtenu.',eqy+' = a(y − y₁)(y − y₂) = '+fy+'.'],
-  ['En déduire l’ensemble des solutions de l’équation (E).',expl+' Donc S = '+setS+'.'],
-  ['Résoudre dans ℝ l’inéquation '+eq+' ≤ 0.','On a '+eq+' = '+f1+f2+'.'+TS(sols,[{l:f1,f:function(x){return q*x*x-p;}},{l:f2,f:function(x){return x*x-m;}}],{l:'produit',f:poly})+'S = '+SOL(sols,poly,[],'<=')+'.']
- ];
- return EX('Équation bicarrée','<p>On veut résoudre dans ℝ l’équation bicarrée (E) : '+eq+' = 0.</p>',pairs,L+1);
-}
-function sd3(r,L){
- var d,k,e,r1,r2,a,b,ok=false;
- for(var t=0;t<60&&!ok;t++){d=ri(r,-3,2);k=pick(r,[1,2]);e=ri(r,-2,2);r1=ri(r,-3,3);r2=ri(r,-3,4);
-  if(r1===r2||r1===d||r2===d)continue;a=k*(r1+r2)-k*d+e;b=-k*r1*r2-e*d;if(a*d+b===0)continue;ok=true;}
- if(!ok){d=-1;k=1;e=0;r1=0;r2=2;a=3;b=0;}
- var lo=Math.min(r1,r2),hi=Math.max(r1,r2);
- var den=d===0?'x':P([1,-d]),numc=[-k,k*(r1+r2),-k*r1*r2],num=P(numc),D=numc[1]*numc[1]-4*numc[0]*numc[2];
- var fx=function(x){return (a*x+b)/(x-d);},gx=function(x){return k*x+e;};
- var nf=function(x){return -k*(x-r1)*(x-r2);},hf=function(x){return nf(x)/(x-d);};
- var pts=[{v:r1,l:N(r1)},{v:r2,l:N(r2)},{v:d,l:N(d)}].sort(function(u,v){return u.v-v.v;});
- var up=SOL(pts,hf,[d],'>'),dn=SOL(pts,hf,[d],'<'),ge=SOL(pts,hf,[d],'>=');
- var intro='<p>On considère les fonctions f : x ↦ '+FS(P([a,b]),den)+' (définie pour x ≠ '+N(d)+') et g : x ↦ '+P([k,e])+'. On a tracé leurs courbes C<sub>f</sub> et C<sub>g</sub>.</p>'+plot([{f:fx,l:'C_f'},{f:gx,l:'C_g'}],-6,5,-8,10);
- var ex=[k,e-k*d,-e*d];
- var pairs=[
-  ['Conjecturer graphiquement la position relative des courbes C<sub>f</sub> et C<sub>g</sub>.','Graphiquement, C<sub>f</sub> semble au-dessus de C<sub>g</sub> sur '+up+' et en dessous sur '+dn+'. (Ce sera démontré à la question 4.)'],
-  ['Montrer que, pour tout réel x ≠ '+N(d)+', f(x) − g(x) = '+FS(num,den)+'.','f(x) − g(x) = '+FS(P([a,b]),den)+' − ('+P([k,e])+') = '+FS(P([a,b])+' − ('+P([k,e])+')'+LF(d),den)+' = '+FS(P([a,b])+' − ('+P(ex)+')',den)+' = '+FS(num,den)+'.'],
-  ['Résoudre dans ℝ l’inéquation '+FS(num,den)+' ≥ 0 à l’aide d’un tableau de signes.','Numérateur : Δ = '+N(D)+', racines '+N(lo)+' et '+N(hi)+' ; il est du signe de '+N(-k)+' (négatif) à l’extérieur des racines. Le dénominateur s’annule en '+N(d)+' (valeur interdite).'+TS(pts,[{l:num,f:nf},{l:den,f:function(x){return x-d;}}],{l:'quotient',f:hf,forb:[d]})+'S = '+ge+'.'],
-  ['En déduire la position relative des courbes C<sub>f</sub> et C<sub>g</sub>.','f(x) − g(x) &gt; 0⇔ C<sub>f</sub> au-dessus de C<sub>g</sub> : sur '+up+'. C<sub>f</sub> est en dessous de C<sub>g</sub> sur '+dn+'. Les courbes se coupent aux points d’abscisses '+N(lo)+' et '+N(hi)+'.'],
-  ['Donner les coordonnées des points d’intersection de C<sub>f</sub> et C<sub>g</sub>.','Ce sont les points ('+N(lo)+' ; '+N(gx(lo))+') et ('+N(hi)+' ; '+N(gx(hi))+') car g('+N(lo)+') = '+N(gx(lo))+' et g('+N(hi)+') = '+N(gx(hi))+'.']
- ];
- return EX('Position relative de deux courbes',intro,pairs,L+1);
-}
-function sd4(r,L){
- var o=pick(r,[[9,7],[10,6],[11,5],[12,8],[13,7],[8,4],[11,9],[14,6],[15,9]]),G=o[0],l=o[1],sm=G+l,x0=sm/4;
- var S=function(x){return 2*x*x-sm*x+G*l;};
- var r1=ri(r,1,x0-1),r2=sm/2-r1,T=S(r1);
- var s1=r1===1?2:1;if(s1>=x0)s1=r1;var s2=sm/2-s1,T2=S(s1);
- var roots='x = '+r1+(r2<=l?' ou x = '+r2:'')+(r2>l?' (la solution x = '+r2+' n’appartient pas à [0 ; '+l+'])':'');
- var set5='[0 ; '+s1+'['+(s2<l?' ∪ ]'+s2+' ; '+l+']':'');
- var intro='<p>ABCD est un rectangle avec AB = '+G+' cm et AD = '+l+' cm. On place M, N, P, Q sur [AB], [BC], [CD], [DA] tels que AM = BN = CP = DQ = x cm, où x ∈ [0 ; '+l+']. On note S(x) l’aire, en cm², du parallélogramme MNPQ.</p>'+SVG_MNPQ;
- var pairs=[
-  ['Proposer une méthode pour calculer l’aire du parallélogramme MNPQ.','Aire(MNPQ) = aire(ABCD) − (aires des quatre triangles rectangles AMQ, BNM, CPN et DQP).'],
-  ['Démontrer que, pour tout x ∈ [0 ; '+l+'], S(x) = '+P([2,-sm,G*l])+'.','AMQ et CPN ont pour côtés de l’angle droit x et '+l+' − x : aire x('+l+' − x)/2 chacun. BNM et DQP ont pour côtés x et '+G+' − x : aire x('+G+' − x)/2 chacun. Donc S(x) = '+(G*l)+' − x('+l+' − x) − x('+G+' − x) = '+P([2,-sm,G*l])+'.'],
-  ['Déterminer la valeur de x pour laquelle S(x) est minimale, et préciser cette aire minimale.','a = 2 &gt; 0 donc S admet un minimum en α = '+sm+'/4 = '+x0+' (qui appartient à [0 ; '+l+']). S('+x0+') = '+N(S(x0))+'. L’aire minimale est '+N(S(x0))+' cm², obtenue pour x = '+x0+'.'],
-  ['Déterminer les valeurs de x pour lesquelles l’aire S(x) est égale à '+T+' cm².','S(x) = '+T+' ⇔ '+P([2,-sm,G*l-T])+' = 0 ⇔ '+P([1,-sm/2,(G*l-T)/2])+' = 0. Δ = '+N(sm*sm/4-2*(G*l-T))+', solutions '+r1+' et '+r2+'. Donc '+roots+'.'],
-  ['Déterminer les valeurs de x pour lesquelles l’aire S(x) est supérieure à '+T2+' cm².','S(x) &gt; '+T2+' ⇔ '+P([1,-sm/2,(G*l-T2)/2])+' &gt; 0 ⇔ (x − '+s1+')(x − '+s2+') &gt; 0, vrai à l’extérieur des racines '+s1+' et '+s2+'. Avec x ∈ [0 ; '+l+'] : S = '+set5+'.']
- ];
- return EX('Problème d’aire',intro,pairs,L+1);
-}
-function sd5(r,L){
- var a=pick(r,[1,2,-1,-2,3]),al=ri(r,-4,4),be=ri(r,-8,8),b=-2*a*al,c=a*al*al+be,t=ri(r,1,3),k=a*t*t+be;
- var can=cf(a)+(al===0?'x²':LF(al)+'²')+(be===0?'':' '+SG(be));
- var pairs=[
-  ['Montrer que, pour tout réel x, f(x) = '+can+'.','On développe : '+can+' = '+cf(a)+'('+P([1,-2*al,al*al])+')'+(be===0?'':' '+SG(be))+' = '+P([a,b,c])+' = f(x).'],
-  ['Dresser le tableau de variations de f sur ℝ.',TV(['−∞',N(al),'+∞'],null,a>0?['−','+']:['+','−'],['',N(be),''])+'a = '+N(a)+(a>0?' &gt; 0 : f est décroissante puis croissante.':' &lt; 0 : f est croissante puis décroissante.')],
-  ['En déduire l’extremum de f.','f admet un '+(a>0?'minimum':'maximum')+' égal à '+N(be)+', atteint en x = '+N(al)+'.'],
-  ['Résoudre dans ℝ l’équation f(x) = '+N(k)+'.','f(x) = '+N(k)+' ⇔ '+N(a)+'(x − α)² = '+N(k-be)+' ⇔ (x − '+P0(al)+')² = '+(t*t)+' ⇔ x = '+N(al-t)+' ou x = '+N(al+t)+'. S = {'+N(al-t)+' ; '+N(al+t)+'}.'],
-  ['Résoudre dans ℝ l’inéquation f(x) '+(a>0?'&lt;':'&gt;')+' '+N(k)+'.','Cela équivaut à (x − '+P0(al)+')² &lt; '+(t*t)+', soit '+N(al-t)+' &lt; x &lt; '+N(al+t)+'. S = ]'+N(al-t)+' ; '+N(al+t)+'[.']
- ];
- return EX('Forme canonique et variations','<p>Soit f la fonction définie sur ℝ par f(x) = '+P([a,b,c])+'.</p>',pairs,L+1);
-}
-function sd6(r,L){
- var a=pick(r,[1,2,3,-1]),r1=pick(r,[1,-1,2]),r2=nz(r,-6,6);if(r2===r1)r2=r1+3;
- var b=-a*(r1+r2),c=a*r1*r2,u=ri(r,-5,6),v=u+ri(r,1,7),t=ri(r,1,5);
- var pairs=[
-  ['Vérifier que '+N(r1)+' est solution de (E).',N(a)+' × '+P0(r1)+'² '+SG(b)+' × '+P0(r1)+' '+SG(c)+' = '+N(a*r1*r1)+' '+SG(b*r1)+' '+SG(c)+' = 0.'],
-  ['Sans calculer Δ, déterminer l’autre solution de (E).','Le produit des racines vaut c/a = '+F(c,a)+'. Donc '+N(r1)+' × x₂ = '+F(c,a)+', d’où x₂ = '+N(r2)+'.'],
-  ['Déterminer deux réels dont la somme vaut '+N(u+v)+' et le produit '+N(u*v)+'.','Ce sont les solutions de X² − SX + P = 0, soit '+P([1,-(u+v),u*v],'X')+' = 0. Δ = '+N((u-v)*(u-v))+', solutions '+N(u)+' et '+N(v)+'.'],
-  ['Déterminer les valeurs du réel m pour lesquelles l’équation x² + mx + '+(t*t)+' = 0 admet une unique solution.','Δ = m² − '+(4*t*t)+' = 0 ⇔ m² = '+(4*t*t)+' ⇔ m = −'+(2*t)+' ou m = '+(2*t)+'.'],
-  ['Pour quelles valeurs de m cette équation admet-elle deux solutions distinctes ?','Δ = m² − '+(4*t*t)+' &gt; 0, trinôme en m de racines ±'+(2*t)+', positif à l’extérieur : m ∈ ]−∞ ; −'+(2*t)+'[ ∪ ]'+(2*t)+' ; +∞[.']
- ];
- return EX('Somme, produit et paramètre','<p>On considère l’équation (E) : '+P([a,b,c])+' = 0.</p>',pairs,L+1);
-}
-
-/* ================= 2. SUITES NUMÉRIQUES ================= */
-function su1(r,L){
- var a=pick(r,[1,2,3,-1]),b=ri(r,-3,3),c=ri(r,-4,4),un=function(n){return a*n*n+b*n+c;};
- var al=pick(r,[1,2,3]),be=pick(r,[-2,-1,1,2]),v0=pick(r,[0,1,-1]),vs=[v0],lin=false,i;
- for(i=0;i<4;i++)vs.push(al*vs[i]*vs[i]+be);
- if(Math.abs(vs[4])>99999){lin=true;al=pick(r,[2,3]);vs=[v0];for(i=0;i<4;i++)vs.push(al*vs[i]+be);}
- var rec='v<sub>n+1</sub> = '+(al===1?'':al)+(lin?'v<sub>n</sub>':'v<sub>n</sub>²')+' '+SG(be);
- var det=function(j){return sub('v',j+1)+' = '+al+' × '+P0(vs[j])+(lin?'':'²')+' '+SG(be)+' = '+N(vs[j+1]);};
- var n0=0;while(n0<50&&sgn(2*a*n0+a+b)!==sgn(a))n0++;
- var pairs=[
-  ['Calculer les trois premiers termes de chacune des suites.','u₀ = '+N(un(0))+', u₁ = '+N(un(1))+', u₂ = '+N(un(2))+'. v₀ = '+N(v0)+', '+det(0)+', '+det(1)+'.'],
-  ['Calculer le cinquième terme de chacune des suites.','Le 5e terme a pour indice 4. u₄ = '+N(un(4))+'. Pour (v<sub>n</sub>), on calcule de proche en proche : '+det(2)+', puis '+det(3)+'.'],
-  ['Exprimer u<sub>n+1</sub> en fonction de n.','u<sub>n+1</sub> = '+N(a)+'(n + 1)² '+SG(b)+'(n + 1) '+SG(c)+' = '+P([a,2*a+b,a+b+c],'n')+'.'],
-  ['Étudier le signe de u<sub>n+1</sub> − u<sub>n</sub> et en déduire le sens de variation de (u<sub>n</sub>).','u<sub>n+1</sub> − u<sub>n</sub> = '+P([2*a,a+b],'n')+'. '+(n0===0?'Ce nombre est '+(a>0?'strictement positif':'strictement négatif')+' pour tout n ≥ 0, donc (u<sub>n</sub>) est '+(a>0?'croissante':'décroissante')+'.':'Pour n ≥ '+n0+', ce nombre est '+(a>0?'strictement positif':'strictement négatif')+' : (u<sub>n</sub>) est '+(a>0?'croissante':'décroissante')+' à partir du rang '+n0+'.')]
- ];
- return EX('Deux modes de génération','<p>On considère les suites (u<sub>n</sub>) et (v<sub>n</sub>) définies sur ℕ par u<sub>n</sub> = '+P([a,b,c],'n')+' et { v₀ = '+N(v0)+' ; '+rec+' }.</p>',pairs,L+1);
-}
-function su2(r,L){
- var a=pick(r,[1,2,3,-1]),b=ri(r,-3,3),c=ri(r,-3,3),v=function(n){return a*n*n+b*n+c;};
- var inc=P([2*a,a+b],'n'),incs=inc.charAt(0)==='−'?' − '+inc.substring(1):' + '+inc;
- var t=[],dif=[];for(var i=0;i<5;i++)t.push(v(i));for(i=0;i<4;i++)dif.push(N(t[i+1]-t[i]));
- var n1=pick(r,[10,12,15,20]);
- var pairs=[
-  ['Calculer les cinq premiers termes de la suite (v<sub>n</sub>).','v₀ = '+N(t[0])+', v₁ = '+N(t[1])+', v₂ = '+N(t[2])+', v₃ = '+N(t[3])+', v₄ = '+N(t[4])+'.'],
-  ['Conjecturer une formule explicite donnant v<sub>n</sub> en fonction de n.','Les écarts successifs valent '+dif.join(' ; ')+' : ils augmentent de '+N(2*a)+' à chaque rang, ce qui suggère une expression du second degré. En cherchant v<sub>n</sub> = αn² + βn + γ avec v₀, v₁, v₂, on conjecture v<sub>n</sub> = '+P([a,b,c],'n')+'.'],
-  ['Vérifier que la formule conjecturée satisfait la relation de récurrence.','Si w<sub>n</sub> = '+P([a,b,c],'n')+', alors w<sub>n+1</sub> − w<sub>n</sub> = '+N(a)+'(2n + 1) '+SG(b)+' = '+inc+' et w₀ = '+N(c)+' = v₀ : les deux suites ont même premier terme et même relation.'],
-  ['Calculer v<sub>'+n1+'</sub>.','v<sub>'+n1+'</sub> = '+N(a)+' × '+n1+'² '+SG(b)+' × '+n1+' '+SG(c)+' = '+N(v(n1))+'.'],
-  ['Étudier le sens de variation de (v<sub>n</sub>).','v<sub>n+1</sub> − v<sub>n</sub> = '+inc+'. '+((a>0&&a+b>0)?'Positif pour tout n ≥ 0 : (v<sub>n</sub>) est croissante.':(a<0&&a+b<0)?'Négatif pour tout n ≥ 0 : (v<sub>n</sub>) est décroissante.':'Le signe change selon n : on étudie '+inc+' ; la suite est '+(a>0?'croissante':'décroissante')+' à partir du rang où ce nombre devient '+(a>0?'positif':'négatif')+'.')]
- ];
- return EX('Conjecture d’une formule explicite','<p>Soit (v<sub>n</sub>) la suite définie par v₀ = '+N(c)+' et, pour tout entier naturel n, v<sub>n+1</sub> = v<sub>n</sub>'+incs+'.</p>',pairs,L+1);
-}
-function su3(r,L){
- var a=pick(r,[1,2]),b=ri(r,-7,-1),c=ri(r,0,5),u=function(n){return a*n*n+b*n+c;};
- var n0=0;while(n0<50&&2*a*n0+a+b<=0)n0++;
- var q=pick(r,[2,3]),al=ri(r,1,6),be=ri(r,1,6);if(al===be)be=al+2;
- var pairs=[
-  ['Soit u<sub>n</sub> = '+P([a,b,c],'n')+'. Calculer u₀, u₁, u₂, u₃.','u₀ = '+N(u(0))+', u₁ = '+N(u(1))+', u₂ = '+N(u(2))+', u₃ = '+N(u(3))+'.'],
-  ['Étudier le sens de variation de (u<sub>n</sub>).','u<sub>n+1</sub> − u<sub>n</sub> = '+P([2*a,a+b],'n')+', strictement positif dès que n ≥ '+n0+'. (u<sub>n</sub>) est croissante'+(n0>0?' à partir du rang '+n0:'')+'.'],
-  ['Soit w<sub>n</sub> = '+FS(q+'<sup>n</sup>','n + 1')+'. Montrer que w<sub>n</sub> &gt; 0, puis comparer '+FS('w<sub>n+1</sub>','w<sub>n</sub>')+' à 1. Conclure.','w<sub>n</sub> &gt; 0 car quotient de nombres positifs. '+FS('w<sub>n+1</sub>','w<sub>n</sub>')+' = '+FS(q+'(n + 1)','n + 2')+'. Or '+q+'(n + 1) − (n + 2) = '+P([q-1,q-2],'n')+' ≥ 0, donc le quotient est ≥ 1 : (w<sub>n</sub>) est croissante.'],
-  ['Soit t<sub>n</sub> = '+FS(P([al,be],'n'),'n + 1')+'. Montrer que t<sub>n+1</sub> − t<sub>n</sub> = '+FS(N(al-be),'(n + 1)(n + 2)')+'. Conclure.','t<sub>n+1</sub> − t<sub>n</sub> = '+FS(P([al,al+be],'n'),'n + 2')+' − '+FS(P([al,be],'n'),'n + 1')+' = '+FS('('+P([al,al+be],'n')+')(n + 1) − ('+P([al,be],'n')+')(n + 2)','(n + 1)(n + 2)')+' = '+FS(N(al-be),'(n + 1)(n + 2)')+'. Ce nombre est '+(al>be?'positif : (t<sub>n</sub>) est croissante.':'négatif : (t<sub>n</sub>) est décroissante.')]
- ];
- return EX('Sens de variation d’une suite','',pairs,L+1);
-}
-function su4(r,L){
- var p=pick(r,[0.9,0.8,0.5]),c=pick(r,[100,200,300]),Lm=Math.round(c/(1-p)),u0=Math.round(Lm/2),pc=Math.round((1-p)*100);
- var u=[u0];for(var i=0;i<4;i++)u.push(p*u[i]+c);
- var S=Math.round(Lm*0.95),n=0,x=u0;while(x<=S&&n<500){x=p*x+c;n++;}
- var pairs=[
-  ['Justifier que, pour tout n, u<sub>n+1</sub> = '+N(p)+'u<sub>n</sub> + '+c+'.','Perdre '+pc+' % revient à multiplier par 1 − '+N(pc/100)+' = '+N(p)+', puis on ajoute les '+c+' nouveaux abonnés.'],
-  ['Calculer u₁, u₂ et u₃.','u₁ = '+N2(u[1])+', u₂ = '+N2(u[2])+', u₃ = '+N2(u[3])+'.'],
-  ['Conjecturer le sens de variation de (u<sub>n</sub>).','Les termes augmentent : on conjecture que (u<sub>n</sub>) est croissante (et se rapproche de '+Lm+').'],
-  ['À l’aide de la calculatrice, déterminer le premier rang n tel que u<sub>n</sub> &gt; '+S+'.','En calculant les termes successifs, on trouve n = '+n+' (u<sub>'+n+'</sub> ≈ '+N2(x)+').'],
-  ['On pose v<sub>n</sub> = u<sub>n</sub> − '+Lm+'. Montrer que (v<sub>n</sub>) est géométrique, puis exprimer u<sub>n</sub> en fonction de n.','v<sub>n+1</sub> = '+N(p)+'u<sub>n</sub> + '+c+' − '+Lm+' = '+N(p)+'(u<sub>n</sub> − '+Lm+') = '+N(p)+'v<sub>n</sub> : géométrique de raison '+N(p)+', v₀ = '+N(u0-Lm)+'. Donc u<sub>n</sub> = '+N(u0-Lm)+' × '+N(p)+'<sup>n</sup> + '+Lm+'.']
- ];
- return EX('Modélisation par une suite','<p>Un service de vélos compte '+u0+' abonnés en 2026. Chaque année, '+pc+' % des abonnés ne renouvellent pas et '+c+' nouveaux abonnés s’inscrivent. On note u<sub>n</sub> le nombre d’abonnés en 2026 + n (u₀ = '+u0+').</p>',pairs,L+1);
-}
-
-/* ================= 3. SUITES ARITH. ET GÉOM. ================= */
-function ag1(r,L){
- var u0=ri(r,-10,20),rr=nz(r,-5,7),un=function(n){return u0+n*rr;};
- var k=ri(r,10,30),m=ri(r,15,60),T=un(m),Nn=ri(r,10,40),pairs=[],intro;
- if(L>=3){var i1=ri(r,2,6),i2=i1+ri(r,4,9);intro='<p>(u<sub>n</sub>) est une suite arithmétique telle que u<sub>'+i1+'</sub> = '+N(un(i1))+' et u<sub>'+i2+'</sub> = '+N(un(i2))+'.</p>';
-  pairs.push(['Déterminer la raison r et le premier terme u₀.','u<sub>'+i2+'</sub> − u<sub>'+i1+'</sub> = '+(i2-i1)+'r, donc r = '+FS(N(un(i2)-un(i1)),i2-i1)+' = '+N(rr)+'. Puis u₀ = u<sub>'+i1+'</sub> − '+i1+'r = '+N(u0)+'.']);}
- else intro='<p>(u<sub>n</sub>) est la suite arithmétique de premier terme u₀ = '+N(u0)+' et de raison r = '+N(rr)+'.</p>';
- pairs.push(['Exprimer u<sub>n</sub> en fonction de n.','u<sub>n</sub> = u₀ + nr = '+P([rr,u0],'n')+'.']);
- pairs.push(['Calculer u<sub>'+k+'</sub>.','u<sub>'+k+'</sub> = '+N(u0)+' '+SG(rr)+' × '+k+' = '+N(un(k))+'.']);
- pairs.push(['Déterminer le rang n tel que u<sub>n</sub> = '+N(T)+'.',P([rr,u0],'n')+' = '+N(T)+' ⇔ n = '+FS(N(T-u0),N(rr))+' = '+m+'.']);
- pairs.push(['Calculer S = u₀ + u₁ + … + u<sub>'+Nn+'</sub>.','S = (nombre de termes) × (premier + dernier)/2 = '+(Nn+1)+' × ('+N(u0)+' '+SG(un(Nn))+')/2 = '+N((Nn+1)*(u0+un(Nn))/2)+'.']);
- pairs.push(['Donner le sens de variation de (u<sub>n</sub>).','r = '+N(rr)+(rr>0?' &gt; 0 : la suite est croissante.':' &lt; 0 : la suite est décroissante.')]);
- return EX('Suite arithmétique',intro,pairs,L+2);
-}
-function ag2(r,L){
- var q=pick(r,[2,3,-2,0.5]),u0=q===0.5?pick(r,[1024,2048]):pick(r,[1,2,3,5,-2,4]),un=function(n){return u0*Math.pow(q,n);};
- var k=ri(r,5,10),Nn=ri(r,5,9),Ssum=u0*(1-Math.pow(q,Nn+1))/(1-q),pairs=[],intro;
- if(L>=3){intro='<p>(u<sub>n</sub>) est une suite géométrique telle que u₂ = '+N(un(2))+' et u₅ = '+N(un(5))+'.</p>';
-  pairs.push(['Déterminer la raison q et le premier terme u₀.','u₅ = u₂ × q³, donc q³ = '+FS(N(un(5)),N(un(2)))+' = '+N(Math.pow(q,3))+', d’où q = '+N(q)+'. Puis u₀ = u₂ / q² = '+N(u0)+'.']);}
- else intro='<p>(u<sub>n</sub>) est la suite géométrique de premier terme u₀ = '+N(u0)+' et de raison q = '+N(q)+'.</p>';
- var vr=q<0?'q &lt; 0 : les termes changent de signe, la suite n’est ni croissante ni décroissante.':((q>1)===(u0>0)?'La suite est croissante (q '+(q>1?'&gt; 1':'∈ ]0 ; 1[')+' et u₀ '+(u0>0?'&gt; 0':'&lt; 0')+').':'La suite est décroissante (q '+(q>1?'&gt; 1':'∈ ]0 ; 1[')+' et u₀ '+(u0>0?'&gt; 0':'&lt; 0')+').');
- pairs.push(['Exprimer u<sub>n</sub> en fonction de n.','u<sub>n</sub> = u₀ × q<sup>n</sup> = '+N(u0)+' × '+P0(q)+'<sup>n</sup>.']);
- pairs.push(['Calculer u<sub>'+k+'</sub>.','u<sub>'+k+'</sub> = '+N(u0)+' × '+P0(q)+'<sup>'+k+'</sup> = '+N(un(k))+'.']);
- pairs.push(['Calculer S = u₀ + u₁ + … + u<sub>'+Nn+'</sub>.','S = u₀ × '+FS('1 − q<sup>'+(Nn+1)+'</sup>','1 − q')+' = '+N(u0)+' × '+FS('1 − '+P0(q)+'<sup>'+(Nn+1)+'</sup>','1 − '+P0(q))+' = '+N(Ssum)+'.']);
- pairs.push(['Étudier le sens de variation de (u<sub>n</sub>).',vr]);
- return EX('Suite géométrique',intro,pairs,L+2);
-}
-function ag3(r,L){
- var a=pick(r,[2,3,0.5]),l=nz(r,-5,5);if(a===0.5)l=2*l;
- var b=l*(1-a),u0=ri(r,-4,6);if(u0===l)u0=l+1;
- var v0=u0-l,u=[u0];for(var i=0;i<3;i++)u.push(a*u[i]+b);
- var u10=v0*Math.pow(a,10)+l;
- var pairs=[
-  ['Calculer u₁, u₂ et u₃.','u₁ = '+N(u[1])+', u₂ = '+N(u[2])+', u₃ = '+N(u[3])+'.'],
-  ['On pose v<sub>n</sub> = u<sub>n</sub> '+SG(-l)+'. Montrer que (v<sub>n</sub>) est géométrique.','v<sub>n+1</sub> = u<sub>n+1</sub> '+SG(-l)+' = '+N(a)+'u<sub>n</sub> '+SG(b-l)+' = '+N(a)+'(u<sub>n</sub> '+SG(-l)+') = '+N(a)+'v<sub>n</sub>. (v<sub>n</sub>) est géométrique de raison '+N(a)+' et de premier terme v₀ = '+N(v0)+'.'],
-  ['Exprimer v<sub>n</sub>, puis u<sub>n</sub>, en fonction de n.','v<sub>n</sub> = '+N(v0)+' × '+N(a)+'<sup>n</sup>, donc u<sub>n</sub> = v<sub>n</sub> '+SG(l)+' = '+N(v0)+' × '+N(a)+'<sup>n</sup> '+SG(l)+'.'],
-  ['Calculer u₁₀.','u₁₀ = '+N(v0)+' × '+N(a)+'<sup>10</sup> '+SG(l)+(a===0.5?' ≈ ':' = ')+N(u10)+'.'],
-  ['Étudier le sens de variation de (u<sub>n</sub>).','u<sub>n+1</sub> − u<sub>n</sub> = v<sub>n+1</sub> − v<sub>n</sub> = v<sub>n</sub>('+N(a)+' − 1) = '+N(v0*(a-1))+' × '+N(a)+'<sup>n</sup>, de signe '+(v0*(a-1)>0?'positif : (u<sub>n</sub>) est croissante.':'négatif : (u<sub>n</sub>) est décroissante.')]
- ];
- return EX('Suite arithmético-géométrique','<p>Soit (u<sub>n</sub>) définie par u₀ = '+N(u0)+' et u<sub>n+1</sub> = '+N(a)+'u<sub>n</sub> '+SG(b)+'.</p>',pairs,L+1);
-}
-function ag4(r,L){
- var S0=ri(r,18,24)*1000,p=pick(r,[2,3,4,5]),R=Math.round(S0*p/100)+ri(r,1,6)*100,q=1+p/100;
- var a=function(n){return S0+n*R;},b=function(n){return S0*Math.pow(q,n);};
- var n=1;while(n<300&&b(n)<=a(n))n++;
- var TA=5*(2*S0+9*R),TB=S0*(Math.pow(q,10)-1)/(q-1);
- var pairs=[
-  ['Calculer a₁, a₂, b₁ et b₂.','a₁ = '+a(1)+', a₂ = '+a(2)+' ; b₁ = '+N2(b(1))+', b₂ = '+N2(b(2))+'.'],
-  ['Préciser la nature de chaque suite et exprimer a<sub>n</sub> et b<sub>n</sub> en fonction de n.','(a<sub>n</sub>) est arithmétique de raison '+R+' : a<sub>n</sub> = '+S0+' + '+R+'n. Augmenter de '+p+' % revient à multiplier par '+N(q)+' : (b<sub>n</sub>) est géométrique, b<sub>n</sub> = '+S0+' × '+N(q)+'<sup>n</sup>.'],
-  ['Calculer le salaire annuel de la 11e année (n = 10) avec chaque contrat.','a₁₀ = '+a(10)+' € ; b₁₀ ≈ '+N2(b(10))+' €.'],
-  ['Calculer le total perçu sur les 10 premières années avec chaque contrat.','Contrat A : 10 × (a₀ + a₉)/2 = '+TA+' €. Contrat B : '+S0+' × '+FS(N(q)+'<sup>10</sup> − 1',N(q)+' − 1')+' ≈ '+N2(TB)+' €.'],
-  ['À partir de quelle année le contrat B devient-il plus avantageux ?','On compare a<sub>n</sub> et b<sub>n</sub> à la calculatrice : b<sub>n</sub> &gt; a<sub>n</sub> pour la première fois pour n = '+n+', soit la '+(n+1)+'e année.']
- ];
- return EX('Comparer deux évolutions','<p>Un employé a le choix entre deux contrats. Première année (n = 0) : '+S0+' €. Contrat A : le salaire annuel augmente de '+R+' € par an (a<sub>n</sub>). Contrat B : il augmente de '+p+' % par an (b<sub>n</sub>).</p>',pairs,L+1);
-}
-
-/* ================= 4. DÉRIVATION ================= */
-function de1(r,L){
- var a=nz(r,-3,3),b=ri(r,-5,5),c=ri(r,-5,5),x0=ri(r,-3,3),f=function(x){return a*x*x+b*x+c;},m=2*a*x0+b,y0=f(x0);
- var pairs=[
-  ['Calculer f('+N(x0)+').','f('+N(x0)+') = '+N(y0)+'.'],
-  ['Montrer que, pour tout réel h ≠ 0, '+FS('f('+N(x0)+' + h) − f('+N(x0)+')','h')+' = '+P([a,m],'h')+'.','f('+N(x0)+' + h) = '+N(a)+'('+N(x0)+' + h)² '+SG(b)+'('+N(x0)+' + h) '+SG(c)+' = '+P([a,m,y0],'h')+'. Donc f('+N(x0)+' + h) − f('+N(x0)+') = '+P([a,m,0],'h')+' et, en divisant par h, on obtient '+P([a,m],'h')+'.'],
-  ['En déduire que f est dérivable en '+N(x0)+' et donner f′('+N(x0)+').','Quand h tend vers 0, '+P([a,m],'h')+' tend vers '+N(m)+'. Donc f est dérivable en '+N(x0)+' et f′('+N(x0)+') = '+N(m)+'.'],
-  ['Déterminer une équation de la tangente T à C<sub>f</sub> au point d’abscisse '+N(x0)+'.','y = f′('+N(x0)+')(x − '+P0(x0)+') + f('+N(x0)+') = '+N(m)+'(x − '+P0(x0)+') '+SG(y0)+', soit T : y = '+P([m,y0-m*x0])+'.'],
-  ['Étudier la position relative de C<sub>f</sub> et de T.','f(x) − ('+P([m,y0-m*x0])+') = '+P([a,b-m,c-y0+m*x0])+' = '+cf(a)+LF(x0)+'²'+'. '+(a>0?'C’est positif : C<sub>f</sub> est au-dessus de T.':'C’est négatif : C<sub>f</sub> est en dessous de T.')]
- ];
- return EX('Nombre dérivé et tangente','<p>Soit f la fonction définie sur ℝ par f(x) = '+P([a,b,c])+' et C<sub>f</sub> sa courbe.</p>',pairs,L+1);
-}
-function de2(r,L){
- var T1=function(){var a=nz(r,-4,4),b=ri(r,-5,5),c=ri(r,-6,6),d=ri(r,-5,5);return [P([a,b,c,d])+' sur ℝ',P([3*a,2*b,c])];};
- var T2=function(){var a=nz(r,-4,4),b=ri(r,-5,5),k=nz(r,-6,6),K=Math.abs(k);return [P([a,b])+(k>0?' + ':' − ')+FS(K,'x')+' sur ]0 ; +∞[',N(a)+(k>0?' − ':' + ')+FS(K,'x²')+' (car la dérivée de 1/x est −1/x²)'];};
- var T3=function(){var a=ri(r,1,6),b=nz(r,-3,3),B=Math.abs(b);return [(a===1?'':a)+'√x'+(b<0?' − ':' + ')+(B===1?'':B)+'x² sur ]0 ; +∞[',(a%2===0?(a===2?FS('1','√x'):FS(a/2,'√x')):FS(a,'2√x'))+(b<0?' − ':' + ')+(2*B)+'x (car la dérivée de √x est 1/(2√x))'];};
- var T4=function(){var a=nz(r,-3,3),b=nz(r,-4,4);return ['('+P([a,b])+')√x sur ]0 ; +∞[','Avec u = '+P([a,b])+' et v = √x : f′ = u′v + uv′ = '+N(a)+'√x + '+FS(P([a,b]),'2√x')+' = '+FS(P([3*a,b]),'2√x')+'.'];};
- var T5=function(){var a,b,c,d,k=0;do{a=nz(r,-4,4);b=ri(r,-5,5);c=nz(r,1,3);d=nz(r,-4,4);k++;}while(a*d-b*c===0&&k<40);if(a*d-b*c===0){a=1;b=0;c=1;d=1;}return [FS(P([a,b]),P([c,d]))+' sur un intervalle où '+P([c,d])+' ≠ 0','Avec u = '+P([a,b])+', v = '+P([c,d])+' : f′ = (u′v − uv′)/v² = '+FS(N(a)+'('+P([c,d])+') − '+N(c)+'('+P([a,b])+')','('+P([c,d])+')²')+' = '+FS(N(a*d-b*c),'('+P([c,d])+')²')+'.'];};
- var T6=function(){var a=nz(r,-3,3),b=nz(r,-4,4);return ['('+P([a,b])+')³ sur ℝ','La dérivée de x ↦ g(ax + b) est a·g′(ax + b) : f′(x) = '+N(a)+' × 3('+P([a,b])+')² = '+N(3*a)+'('+P([a,b])+')².'];};
- var T8=function(){var a=nz(r,-3,3),b=nz(r,-4,4),c=nz(r,-3,3),d=nz(r,-5,5);return ['('+P([a,b])+')('+P([c,0,d])+') sur ℝ','f′ = u′v + uv′ = '+N(a)+'('+P([c,0,d])+') + ('+P([a,b])+')('+P([2*c,0])+') = '+P([3*a*c,2*b*c,a*d])+'.'];};
- var lst=[[T1,T1,T2],[T1,T2,T3,T6],[T2,T4,T5,T8],[T4,T5,T6,T8,T3]][L-1],pairs=[];
- for(var i=0;i<lst.length;i++){var t=lst[i]();pairs.push(['f<sub>'+(i+1)+'</sub>(x) = '+t[0]+'.','f<sub>'+(i+1)+'</sub>′(x) = '+t[1]]);}
- return EX('Calculs de dérivées','<p>Pour chaque fonction, déterminer l’expression de sa fonction dérivée (on admet que la fonction est dérivable sur l’intervalle indiqué).</p>',pairs,lst.length);
-}
-function de3(r,L){
- var s=ri(r,-3,2),t=s+2*ri(r,1,2),b=-3*(s+t)/2,m=ri(r,-4,4),c=m+3*s*t,d=ri(r,-3,3);
- var f=function(x){return x*x*x+b*x*x+c*x+d;};
- var pairs=[
-  ['Calculer f′(x).','f′(x) = '+P([3,2*b,c])+'.'],
-  ['Résoudre dans ℝ l’équation f′(x) = '+N(m)+'.','f′(x) = '+N(m)+' ⇔ '+P([3,2*b,c-m])+' = 0. Δ = '+N(4*b*b-12*(c-m))+', solutions x = '+N(s)+' et x = '+N(t)+'.'],
-  ['En déduire les points de C<sub>f</sub> où la tangente est parallèle à la droite D : y = '+P([m,1])+'.','Deux droites parallèles ont le même coefficient directeur '+N(m)+'. Ce sont les points A('+N(s)+' ; '+N(f(s))+') et B('+N(t)+' ; '+N(f(t))+').'],
-  ['Déterminer une équation de la tangente en A.','y = '+N(m)+'(x − '+P0(s)+') '+SG(f(s))+', soit y = '+P([m,f(s)-m*s])+'.'],
-  ['Déterminer une équation de la tangente en B.','y = '+N(m)+'(x − '+P0(t)+') '+SG(f(t))+', soit y = '+P([m,f(t)-m*t])+'.']
- ];
- return EX('Tangentes parallèles à une droite','<p>Soit f la fonction définie sur ℝ par f(x) = '+P([1,b,c,d])+' et C<sub>f</sub> sa courbe.</p>',pairs,L+1);
-}
-function de4(r,L){
- var k=pick(r,[1,2,-1]),t=ri(r,1,3),K=k*t*t,a0=nz(r,-3,3),m0=2*k*a0,p0=-k*a0*a0;
- var A=Math.abs(k),ta='y = '+(2*k===-2?'−2':N(2*k))+'a·x '+(-k>0?'+ ':'− ')+(A===1?'':A)+'a²';
- var pairs=[
-  ['Déterminer une équation de la tangente à C<sub>f</sub> au point d’abscisse '+N(a0)+'.','f′(x) = '+N(2*k)+'x, f′('+N(a0)+') = '+N(m0)+', f('+N(a0)+') = '+N(k*a0*a0)+'. Tangente : y = '+P([m0,p0])+'.'],
-  ['Étudier la position de C<sub>f</sub> par rapport à cette tangente.','f(x) − ('+P([m0,p0])+') = '+P([k,-m0,-p0])+' = '+cf(k)+LF(a0)+'². '+(k>0?'Positif : la courbe est au-dessus.':'Négatif : la courbe est en dessous.')],
-  ['Soit a un réel. Montrer que la tangente T<sub>a</sub> au point d’abscisse a a pour équation '+ta+'.','y = f′(a)(x − a) + f(a) = '+N(2*k)+'a(x − a) + '+cf(k)+'a² = '+ta.substring(4)+'.'],
-  ['Montrer que T<sub>a</sub> passe par le point E(0 ; '+N(-K)+') si et seulement si a² = '+(t*t)+'.','E∈ T<sub>a</sub> ⇔ '+N(-K)+' = '+N(-k)+'a² ⇔ a² = '+(t*t)+'.'],
-  ['En déduire les équations des tangentes à C<sub>f</sub> passant par E.','a = '+t+' ou a = −'+t+'. Tangentes : y = '+P([2*k*t,-K])+' et y = '+P([-2*k*t,-K])+'.']
- ];
- return EX('Tangentes à une parabole','<p>Soit f la fonction définie sur ℝ par f(x) = '+P([k,0,0])+' et C<sub>f</sub> sa courbe.</p>',pairs,L+1);
-}
-
-/* ================= 5. VARIATIONS ET EXTREMUMS ================= */
-function va1(r,L){
- var k=pick(r,[1,-1]),s=ri(r,-3,1),t=s+2*ri(r,1,2),d=ri(r,-4,4),B=-3*k*(s+t)/2,C=3*k*s*t;
- var f=function(x){return k*x*x*x+B*x*x+C*x+d;},xa=s-1,xb=t+1;
- var vals=[f(xa),f(s),f(t),f(xb)],mx=Math.max.apply(null,vals),mn=Math.min.apply(null,vals);
- var pairs=[
-  ['Calculer f′(x).','f′(x) = '+P([3*k,2*B,C])+'.'],
-  ['Vérifier que f′(x) = '+N(3*k)+LF(s)+LF(t)+'.',N(3*k)+LF(s)+LF(t)+' = '+N(3*k)+'('+P([1,-(s+t),s*t])+') = '+P([3*k,2*B,C])+' = f′(x).'],
-  ['Étudier le signe de f′(x) et dresser le tableau de variations de f sur ['+N(xa)+' ; '+N(xb)+'].','f′ est un trinôme de racines '+N(s)+' et '+N(t)+', du signe de '+N(3*k)+' à l’extérieur.'+TV([N(xa),N(s),N(t),N(xb)],['','0','0',''],k>0?['+','−','+']:['−','+','−'],vals.map(N))],
-  ['Déterminer le maximum et le minimum de f sur ['+N(xa)+' ; '+N(xb)+'].','D’après le tableau, le maximum vaut '+N(mx)+' et le minimum vaut '+N(mn)+'.'],
-  ['En déduire un encadrement de f(x) pour x ∈ ['+N(xa)+' ; '+N(xb)+'].','Pour tout x de l’intervalle, '+N(mn)+' ≤ f(x) ≤ '+N(mx)+'.']
- ];
- return EX('Étude d’une fonction polynôme','<p>Soit f définie sur ['+N(xa)+' ; '+N(xb)+'] par f(x) = '+P([k,B,C,d])+'.</p>',pairs,L+1);
-}
-function va2(r,L){
- var a=ri(r,1,3),t=ri(r,1,4),b=ri(r,-5,5),c=a*t*t,mn=2*a*t+b;
- var pairs=[
-  ['Montrer que, pour tout x &gt; 0, f′(x) = '+FS(P([a,0,-c]),'x²')+'.','f′(x) = '+N(a)+' − '+FS(c,'x²')+' = '+FS(P([a,0,-c]),'x²')+'.'],
-  ['Étudier le signe de f′(x) sur ]0 ; +∞[.',P([a,0,-c])+' = '+cf(a)+'(x − '+t+')(x + '+t+'). Sur ]0 ; +∞[, x + '+t+' &gt; 0 et x² &gt; 0 : f′(x) est du signe de x − '+t+'.'],
-  ['Dresser le tableau de variations de f sur ]0 ; +∞[.',TV(['0',String(t),'+∞'],['‖','0',''],['−','+'],['',N(mn),''])],
-  ['En déduire le minimum de f sur ]0 ; +∞[.','f admet un minimum égal à f('+t+') = '+N(mn)+'.'],
-  ['En déduire que, pour tout x &gt; 0, '+P([a,0])+' + '+FS(c,'x')+' ≥ '+(2*a*t)+'.','f(x) ≥ '+N(mn)+' donc '+P([a,0])+' + '+FS(c,'x')+' ≥ '+N(mn)+' '+SG(-b)+' = '+(2*a*t)+'.']
- ];
- return EX('Minimum d’une fonction','<p>Soit f définie sur ]0 ; +∞[ par f(x) = '+P([a,b])+' + '+FS(c,'x')+'.</p>',pairs,L+1);
-}
-function va3(r,L){
- var G=pick(r,[12,18,24,30]),x0=G/6,V=2*G*G*G/27;
- var pairs=[
-  ['Justifier que V(x) = x('+G+' − 2x)² et préciser les valeurs possibles de x.','La base est un carré de côté '+G+' − 2x et la hauteur vaut x. Il faut x &gt; 0 et '+G+' − 2x &gt; 0 : x ∈ ]0 ; '+(G/2)+'[.'],
-  ['Développer V(x).','V(x) = x('+P([4,-4*G,G*G])+') = '+P([4,-4*G,G*G,0])+'.'],
-  ['Calculer V′(x) et vérifier que V′(x) = ('+G+' − 2x)('+G+' − 6x).','V′(x) = '+P([12,-8*G,G*G])+'. Et ('+G+' − 2x)('+G+' − 6x) = '+P([12,-8*G,G*G])+'.'],
-  ['Dresser le tableau de variations de V sur ]0 ; '+(G/2)+'[.','Sur ]0 ; '+(G/2)+'[, '+G+' − 2x &gt; 0 donc V′ est du signe de '+G+' − 6x.'+TV(['0',String(x0),String(G/2)],['','0',''],['+','−'],['',N(V),''],'V(x)','V′(x)')],
-  ['Quelles dimensions donnent une boîte de volume maximal ?','x = '+x0+' cm : boîte de base '+(G-2*x0)+' cm × '+(G-2*x0)+' cm et de hauteur '+x0+' cm, de volume '+N(V)+' cm³.']
- ];
- return EX('Optimisation : volume d’une boîte','<p>Dans une feuille carrée de côté '+G+' cm, on découpe aux quatre coins un carré de côté x cm, puis on plie pour former une boîte sans couvercle. On note V(x) son volume en cm³.</p>',pairs,L+1);
-}
-function va4(r,L){
- var a=pick(r,[1,2,3]),h=[1,0,-3*a*a,2*a*a*a];
- var pairs=[
-  ['Calculer h′(x) et le factoriser.','h′(x) = '+P([3,0,-3*a*a])+' = 3(x − '+a+')(x + '+a+').'],
-  ['Dresser le tableau de variations de h sur [0 ; +∞[.','Sur [0 ; +∞[, x + '+a+' &gt; 0 : h′ est du signe de x − '+a+'.'+TV(['0',String(a),'+∞'],['','0',''],['−','+'],[N(2*a*a*a),'0',''],'h(x)','h′(x)')],
-  ['En déduire le minimum de h sur [0 ; +∞[.','Le minimum vaut h('+a+') = '+(a*a*a)+' − '+(3*a*a*a)+' + '+(2*a*a*a)+' = 0.'],
-  ['En déduire que, pour tout x ≥ 0, x³ + '+(2*a*a*a)+' ≥ '+(3*a*a)+'x.','h(x) ≥ 0 pour tout x ≥ 0, donc x³ − '+(3*a*a)+'x + '+(2*a*a*a)+' ≥ 0, d’où l’inégalité.'],
-  ['Vérifier que h(x) = (x − '+a+')²(x + '+(2*a)+').','(x − '+a+')² = '+P([1,-2*a,a*a])+' ; ('+P([1,-2*a,a*a])+')(x + '+(2*a)+') = '+P(h)+' = h(x).']
- ];
- return EX('Démontrer une inégalité','<p>Soit h la fonction définie sur [0 ; +∞[ par h(x) = '+P(h)+'.</p>',pairs,L+1);
-}
-
-/* ================= 6. EXPONENTIELLE ================= */
-function EP(x){return x===0?'1':(x===1?'e':'e<sup>'+N(x)+'</sup>');}
-function ex1(r,L){
- var p=nz(r,-3,3),q=nz(r,-3,3),s=ri(r,-4,4),k=ri(r,2,4),m=ri(r,1,5),n=ri(r,1,4);
- var a=nz(r,-4,4),b=ri(r,-5,5),c=nz(r,-4,4),d=ri(r,-5,5);if(a===c)c=a+1;
- var a2=nz(r,-3,3),b2=ri(r,-6,6),M=ri(r,2,5);
- var pairs=[
-  ['Écrire A = e<sup>'+P([p,0])+'</sup> × e<sup>'+P([q,s])+'</sup> sous la forme e<sup>…</sup>.','A = e<sup>'+P([p,0])+' + '+(q<0||s<0?'(':'')+P([q,s])+(q<0||s<0?')':'')+'</sup> = e<sup>'+P([p+q,s])+'</sup>.'],
-  ['Écrire B = '+FS('(e<sup>x</sup>)<sup>'+k+'</sup>','e<sup>'+P([m,-n])+'</sup>')+' sous la forme e<sup>…</sup>.','B = '+FS('e<sup>'+k+'x</sup>','e<sup>'+P([m,-n])+'</sup>')+' = e<sup>'+P([k-m,n])+'</sup>.'],
-  ['Résoudre dans ℝ l’équation e<sup>'+P([a,b])+'</sup> = e<sup>'+P([c,d])+'</sup>.','La fonction exponentielle est strictement croissante : e<sup>u</sup> = e<sup>v</sup> ⇔ u = v. Donc '+P([a,b])+' = '+P([c,d])+' ⇔ x = '+F(d-b,a-c)+'.'],
-  ['Résoudre dans ℝ l’inéquation e<sup>'+P([a2,b2])+'</sup> ≥ 1.','1 = e⁰, donc '+P([a2,b2])+' ≥ 0 ⇔ x '+(a2>0?'≥':'≤')+' '+F(-b2,a2)+'. S = '+(a2>0?'['+F(-b2,a2)+' ; +∞[':']−∞ ; '+F(-b2,a2)+']')+'.'],
-  ['Résoudre dans ℝ l’équation e<sup>2x</sup> '+(M-1===1?'+ ':'+ '+(M-1))+'e<sup>x</sup> − '+M+' = 0 (on pourra poser X = e<sup>x</sup>).','Avec X = e<sup>x</sup> &gt; 0 : X² + '+(M-1)+'X − '+M+' = 0 ⇔ (X − 1)(X + '+M+') = 0. X = −'+M+' est impossible (e<sup>x</sup> &gt; 0), et e<sup>x</sup> = 1 ⇔ x = 0. S = {0}.']
- ];
- return EX('Calculs avec l’exponentielle','',pairs,L+1);
-}
-function ex2(r,L){
- var a=pick(r,[1,2,-1,3]),rr=ri(r,-3,2),b=-a*(rr+1),fr=(-a===1?'':(-a===-1?'−':N(-a)))+EP(rr);if(rr===0)fr=N(-a);
- var pairs=[
-  ['Montrer que, pour tout réel x, f′(x) = '+cf(a)+LF(rr)+'e<sup>x</sup>.','Avec u = '+P([a,b])+' et v = e<sup>x</sup> : f′(x) = '+N(a)+'e<sup>x</sup> + ('+P([a,b])+')e<sup>x</sup> = ('+P([a,a+b])+')e<sup>x</sup> = '+cf(a)+LF(rr)+'e<sup>x</sup>.'],
-  ['Étudier le signe de f′(x).','e<sup>x</sup> &gt; 0, donc f′(x) est du signe de '+cf(a)+LF(rr)+' : '+(a>0?'négatif':'positif')+' pour x &lt; '+N(rr)+', '+(a>0?'positif':'négatif')+' pour x &gt; '+N(rr)+'.'],
-  ['Dresser le tableau de variations de f sur ℝ.',TV(['−∞',N(rr),'+∞'],['','0',''],a>0?['−','+']:['+','−'],['',fr,''])],
-  ['Préciser l’extremum de f.','f admet un '+(a>0?'minimum':'maximum')+' en x = '+N(rr)+', égal à f('+N(rr)+') = '+fr+' ≈ '+N2(-a*Math.exp(rr))+'.'],
-  ['Déterminer une équation de la tangente à C<sub>f</sub> au point d’abscisse 0.','f(0) = '+N(b)+', f′(0) = '+N(-a*rr)+'. Tangente : y = '+P([-a*rr,b])+'.']
- ];
- return EX('Étude d’une fonction avec exponentielle','<p>Soit f définie sur ℝ par f(x) = ('+P([a,b])+')e<sup>x</sup>.</p>',pairs,L+1);
-}
-function ex3(r,L){
- var a=nz(r,-2,2),b=ri(r,-3,3),Nn=ri(r,4,8),S=0;for(var i=0;i<=Nn;i++)S+=Math.exp(a*i+b);
- var pairs=[
-  ['Calculer u₀ et u₁ (valeurs exactes).','u₀ = '+EP(b)+', u₁ = '+EP(a+b)+'.'],
-  ['Montrer que (u<sub>n</sub>) est géométrique et préciser sa raison.',FS('u<sub>n+1</sub>','u<sub>n</sub>')+' = e<sup>'+N(a)+'(n+1) '+SG(b)+' − ('+P([a,b],'n')+')</sup> = '+EP(a)+'. Suite géométrique de raison '+EP(a)+' et de premier terme '+EP(b)+'.'],
-  ['En déduire le sens de variation de (u<sub>n</sub>).','u<sub>n</sub> &gt; 0 et la raison '+EP(a)+(a>0?' &gt; 1 : la suite est croissante.':' &lt; 1 : la suite est décroissante.')],
-  ['Exprimer S = u₀ + … + u<sub>'+Nn+'</sub>, puis en donner une valeur approchée à 0,01 près.','S = '+(b===0?'':EP(b)+' × ')+FS('1 − '+EP(a*(Nn+1)),'1 − '+EP(a))+' ≈ '+N2(S)+'.']
- ];
- return EX('Exponentielle et suites','<p>Soit (u<sub>n</sub>) définie pour tout n ∈ ℕ par u<sub>n</sub> = e<sup>'+P([a,b],'n')+'</sup>.</p>',pairs,L+1);
-}
-function ex4(r,L){
- var A=pick(r,[18,20,22]),B=pick(r,[60,70,75,80]),k=pick(r,[0.1,0.05,0.2]);
- var T=function(t){return A+B*Math.exp(-k*t);},t=0;while(t<1000&&T(t)>=A+10)t++;
- var pairs=[
-  ['Calculer T(0) et interpréter.','T(0) = '+A+' + '+B+' = '+(A+B)+' : la température initiale est '+(A+B)+' °C.'],
-  ['Calculer T′(t) et en déduire le sens de variation de T.','T′(t) = '+N(-k*B)+'e<sup>−'+N(k)+'t</sup> &lt; 0 car e<sup>…</sup> &gt; 0 : T est décroissante.'],
-  ['Calculer T(10) arrondi au centième.','T(10) = '+A+' + '+B+'e<sup>'+N(-10*k)+'</sup> ≈ '+N2(T(10))+' °C.'],
-  ['À l’aide de la calculatrice, déterminer au bout de combien de minutes entières la température devient inférieure à '+(A+10)+' °C.','Par tableau de valeurs : T('+(t-1)+') ≈ '+N2(T(t-1))+' et T('+t+') ≈ '+N2(T(t))+'. Réponse : '+t+' minutes.'],
-  ['Donner l’équation de la tangente à la courbe de T en 0. À quel instant cette tangente atteint-elle '+A+' ?','y = '+N(-k*B)+'t + '+(A+B)+'. y = '+A+' ⇔ t = '+FS(B,N(k*B))+' = '+N(1/k)+' min.']
- ];
- return EX('Modélisation : refroidissement','<p>La température (en °C) d’une boisson t minutes après sa préparation est T(t) = '+A+' + '+B+'e<sup>−'+N(k)+'t</sup>, pour t ≥ 0.</p>',pairs,L+1);
-}
-
-/* ================= 7. TRIGONOMÉTRIE ================= */
-var BV={0:'1',30:FS('√3','2'),45:FS('√2','2'),60:FS('1','2'),90:'0'};
-function trig(D){D=((D%360)+360)%360;var ref=D<=90?D:(D<=180?180-D:(D<=270?D-180:360-D));var c=BV[ref],s=BV[90-ref];var cn=(D>90&&D<270),sn=(D>180&&D<360);return {c:c==='0'?'0':(cn?'−':'')+c,s:s==='0'?'0':(sn?'−':'')+s};}
-function red(K){var x=((K%24)+24)%24;if(x>12)x-=24;return x;}
-function tr1(r,L){
- function ang(){var q=pick(r,[6,4,3]),p,k=0;do{p=ri(r,7,40);k++;}while(gcd(p,q)!==1&&k<40);if(r()<0.4)p=-p;return {p:p,q:q,K:p*12/q};}
- var t1=ang(),t2=ang(),m1=red(t1.K),m2=red(t2.K),v1=trig(15*m1),v2=trig(15*m2);
- var tri=pick(r,[[3,4,5],[5,12,13],[8,15,17]]),neg=r()<0.5;
- var pairs=[
-  ['Déterminer la mesure principale de θ = '+piS(t1.p,t1.q)+'.','θ = '+piS(m1,12)+' '+((t1.K-m1)/24>=0?'+ ':'− ')+Math.abs((t1.K-m1)/24)+' × 2π. La mesure principale (dans ]−π ; π]) est '+piS(m1,12)+'.'],
-  ['En déduire cos θ et sin θ.','cos θ = cos('+piS(m1,12)+') = '+v1.c+' et sin θ = '+v1.s+'.'],
-  ['Mêmes questions avec α = '+piS(t2.p,t2.q)+'.','Mesure principale : '+piS(m2,12)+'. cos α = '+v2.c+', sin α = '+v2.s+'.'],
-  ['Simplifier A(x) = cos(π + x) + sin('+FS('π','2')+' − x) + cos(−x) − sin(π + x).','cos(π + x) = −cos x ; sin(π/2 − x) = cos x ; cos(−x) = cos x ; sin(π + x) = −sin x. Donc A(x) = cos x + sin x.'],
-  ['Sachant que cos x = '+FS(tri[0],tri[2])+' et x ∈ '+(neg?'[−π ; 0]':'[0 ; π]')+', calculer sin x.','sin²x = 1 − cos²x = 1 − '+FS(tri[0]*tri[0],tri[2]*tri[2])+' = '+FS(tri[1]*tri[1],tri[2]*tri[2])+'. Sur '+(neg?'[−π ; 0], sin x ≤ 0':'[0 ; π], sin x ≥ 0')+', donc sin x = '+(neg?'−':'')+FS(tri[1],tri[2])+'.']
- ];
- return EX('Cercle trigonométrique','',pairs,L+1);
-}
-function tr2(r,L){
- var al=pick(r,[2,3,4,8,9,10]),be=pick(r,[-4,-3,-2,2,3,4]),vc=trig(15*al).c,vs=trig(15*be).s;
- var sb=[be,red(12-be)].sort(function(x,y){return x-y;});
- var rr=pick(r,[1,-1]),ss=pick(r,[1,-1]),A1=ss===1?4:8,set=[A1,-A1,rr===1?0:12].sort(function(x,y){return x-y;});
- var g=pick(r,[2,3,4]);
- var pairs=[
-  ['Résoudre dans ℝ l’équation cos x = '+vc+'.','cos x = cos('+piS(al,12)+') ⇔ x = '+piS(al,12)+' + 2kπ ou x = −'+piS(al,12)+' + 2kπ, k ∈ ℤ.'],
-  ['Résoudre cette équation dans ]−π ; π].','S = {−'+piS(al,12)+' ; '+piS(al,12)+'}.'],
-  ['Résoudre dans ]−π ; π] l’équation sin x = '+vs+'.','sin x = sin('+piS(be,12)+') ⇔ x = '+piS(be,12)+' + 2kπ ou x = π − ('+piS(be,12)+') + 2kπ. Dans ]−π ; π] : S = {'+piS(sb[0],12)+' ; '+piS(sb[1],12)+'}.'],
-  ['Résoudre dans ]−π ; π] l’inéquation cos x ≥ '+trig(15*g).c+'.','Sur le cercle, cos x ≥ cos('+piS(g,12)+') pour les points d’abscisse ≥ '+trig(15*g).c+' : S = [−'+piS(g,12)+' ; '+piS(g,12)+'].'],
-  ['Résoudre dans ]−π ; π] l’équation 2cos²x '+SG(-(2*rr+ss))+'cos x '+SG(ss*rr)+' = 0 (poser X = cos x).','2X² '+SG(-(2*rr+ss))+'X '+SG(ss*rr)+' = (2X '+SG(-ss)+')(X '+SG(-rr)+') = 0 ⇔ X = '+F(ss,2)+' ou X = '+N(rr)+'. cos x = '+F(ss,2)+' ⇔ x = ±'+piS(A1,12)+' ; cos x = '+N(rr)+' ⇔ x = '+(rr===1?'0':'π')+'. S = {'+set.map(function(k){return piS(k,12);}).join(' ; ')+'}.']
- ];
- return EX('Équations trigonométriques','',pairs,L+1);
-}
-function tr3(r,L){
- var a=nz(r,-3,3),b=pick(r,[2,3,4]),fs=cf(a)+'cos('+b+'x)';
- var pairs=[
-  ['Montrer que f est paire.','f(−x) = '+cf(a)+'cos(−'+b+'x) = '+fs+' = f(x) car cos est paire. f est paire : sa courbe est symétrique par rapport à l’axe des ordonnées.'],
-  ['Montrer que f est périodique de période '+piS(2,b)+'.','f(x + '+piS(2,b)+') = '+cf(a)+'cos('+b+'x + 2π) = '+fs+' = f(x).'],
-  ['Calculer f('+piS(1,3*b)+') et f('+piS(1,b)+').','f('+piS(1,3*b)+') = '+cf(a)+'cos('+FS('π','3')+') = '+F(a,2)+' ; f('+piS(1,b)+') = '+cf(a)+'cos(π) = '+N(-a)+'.'],
-  ['Étudier la parité de g(x) = x sin x.','g(−x) = (−x)sin(−x) = (−x)(−sin x) = x sin x = g(x) : g est paire.'],
-  ['Étudier la parité de h(x) = '+cf(a)+'sin('+b+'x) + x.','h(−x) = '+cf(a)+'sin(−'+b+'x) − x = −('+cf(a)+'sin('+b+'x) + x) = −h(x) : h est impaire.']
- ];
- return EX('Fonctions cosinus et sinus','<p>Soit f définie sur ℝ par f(x) = '+fs+'.</p>',pairs,L+1);
-}
-function tr4(r,L){
- var D=pick(r,[30,45,60,120,135,150,210,225,240,270,300,315,330]),k=pick(r,[1,5,7,11,3,9]),R=ri(r,2,12),kk=pick(r,[2,3,4,6,8]),big=pick(r,[25,29,31,35,37,41]);
- var pairs=[
-  ['Convertir '+D+'° en radians.',D+'° = '+D+' × '+FS('π','180')+' = '+piS(D/15,12)+' rad.'],
-  ['Convertir '+piS(k,12)+' rad en degrés.',piS(k,12)+' rad = '+FS(k+' × 180','12')+' = '+(15*k)+'°.'],
-  ['Calculer la longueur d’un arc de rayon '+R+' cm et d’angle '+piS(kk,12)+' rad.','ℓ = R × θ = '+R+' × '+piS(kk,12)+' = '+piS(R*kk,12)+' ≈ '+N2(R*kk*Math.PI/12)+' cm.'],
-  ['Déterminer la mesure principale de '+piS(big,6)+'.',piS(big,6)+' = '+piS(red(2*big),12)+' + '+((2*big-red(2*big))/24)+' × 2π : mesure principale '+piS(red(2*big),12)+'.']
- ];
- return EX('Radians et mesures d’angles','',pairs,L+1);
-}
-
-/* ================= 8. PRODUIT SCALAIRE ================= */
-function ps1(r,L){
- var a=nz(r,-5,5),b=ri(r,-5,5),c=ri(r,-5,5),d=nz(r,-5,5),dot=a*c+b*d,n1=a*a+b*b,n2=c*c+d*d;
- var ang=Math.acos(dot/Math.sqrt(n1*n2))*180/Math.PI;
- var A=[ri(r,-3,3),ri(r,-3,3)],p=nz(r,-3,3),q=nz(r,-3,3),k=nz(r,-2,2),B=[A[0]+p,A[1]+q],C=[A[0]-k*q,A[1]+k*p];
- var pairs=[
-  ['Calculer u⃗ · v⃗.','u⃗ · v⃗ = xx′ + yy′ = '+N(a)+' × '+P0(c)+' + '+P0(b)+' × '+P0(d)+' = '+N(dot)+'.'],
-  ['Calculer ‖u⃗‖ et ‖v⃗‖.','‖u⃗‖ = √('+n1+') = '+SQ(n1)+' ; ‖v⃗‖ = √('+n2+') = '+SQ(n2)+'.'],
-  ['En déduire une valeur approchée de l’angle (u⃗ , v⃗) en degrés.','cos(u⃗ , v⃗) = '+FS(N(dot),'‖u⃗‖ × ‖v⃗‖')+' ≈ '+N(Math.round(dot/Math.sqrt(n1*n2)*1000)/1000)+', d’où un angle ≈ '+N(Math.round(ang*10)/10)+'°.'],
-  ['Déterminer le réel m tel que w⃗(m ; 3) soit orthogonal à u⃗.','u⃗ · w⃗ = '+N(a)+'m '+SG(3*b)+' = 0 ⇔ m = '+F(-3*b,a)+'.'],
-  ['Soit A('+A[0]+' ; '+A[1]+'), B('+B[0]+' ; '+B[1]+') et C('+C[0]+' ; '+C[1]+'). Montrer que le triangle ABC est rectangle en A.','AB⃗('+p+' ; '+q+'), AC⃗('+(-k*q)+' ; '+(k*p)+'). AB⃗ · AC⃗ = '+(-k*p*q)+' + '+P0(k*p*q)+' = 0 : les vecteurs sont orthogonaux, ABC est rectangle en A.']
- ];
- return EX('Produit scalaire et coordonnées','<p>Dans un repère orthonormé, on considère u⃗('+a+' ; '+b+') et v⃗('+c+' ; '+d+').</p>',pairs,L+1);
-}
-function ps2(r,L){
- var a=ri(r,2,6),b=ri(r,2,6),th=pick(r,[[4,1,2],[8,-1,2],[6,0,1]]),uv=Q(a*b*th[1],th[2]);
- var s2=qv(qa(Q(a*a+b*b),qm(Q(2),uv))),d2=qv(qsb(Q(a*a+b*b),qm(Q(2),uv))),e=qa(Q(2*a*a-3*b*b),qm(Q(5),uv));
- var pairs=[
-  ['Calculer u⃗ · v⃗.','u⃗ · v⃗ = ‖u⃗‖ × ‖v⃗‖ × cos('+piS(th[0],12)+') = '+a+' × '+b+' × '+F(th[1],th[2])+' = '+qf(uv)+'.'],
-  ['Calculer ‖u⃗ + v⃗‖.','‖u⃗ + v⃗‖² = ‖u⃗‖² + 2u⃗ · v⃗ + ‖v⃗‖² = '+(a*a)+' + 2 × '+qf(uv)+' + '+(b*b)+' = '+N(s2)+', donc ‖u⃗ + v⃗‖ = '+SQ(s2)+'.'],
-  ['Calculer ‖u⃗ − v⃗‖.','‖u⃗ − v⃗‖² = '+(a*a)+' − 2 × '+qf(uv)+' + '+(b*b)+' = '+N(d2)+', donc ‖u⃗ − v⃗‖ = '+SQ(d2)+'.'],
-  ['Calculer (2u⃗ − v⃗) · (u⃗ + 3v⃗).','= 2‖u⃗‖² + 6u⃗ · v⃗ − u⃗ · v⃗ − 3‖v⃗‖² = '+(2*a*a)+' + 5 × '+qf(uv)+' − '+(3*b*b)+' = '+qf(e)+'.'],
-  ['Déterminer le réel k tel que u⃗ + kv⃗ soit orthogonal à v⃗.','(u⃗ + kv⃗) · v⃗ = u⃗ · v⃗ + k‖v⃗‖² = 0 ⇔ k = −'+FS(qf(uv),b*b)+' = '+qf(qd(Q(-uv.n,uv.d),Q(b*b)))+'.']
- ];
- return EX('Produit scalaire, normes et angles','<p>On donne ‖u⃗‖ = '+a+', ‖v⃗‖ = '+b+' et (u⃗ , v⃗) = '+piS(th[0],12)+'.</p>',pairs,L+1);
-}
-function ps3(r,L){
- var b=ri(r,2,9),c=ri(r,2,9),A=pick(r,[60,120,90]),cn=A===60?1:(A===120?-1:0),a2=b*b+c*c-b*c*cn;
- var cosB=(a2+c*c-b*b)/(2*c*Math.sqrt(a2)),angB=Math.acos(cosB)*180/Math.PI;
- var g=gcd(b*c,4),ar=A===90?F(b*c,2):(function(){var nn=b*c/g,dd=4/g,s=(nn===1?'':nn)+'√3';return dd===1?s:FS(s,dd);})();
- var pairs=[
-  ['Calculer AB⃗ · AC⃗.','AB⃗ · AC⃗ = AB × AC × cos('+A+'°) = '+c+' × '+b+' × '+F(cn,2)+' = '+F(b*c*cn,2)+'.'],
-  ['Calculer BC (valeur exacte).','Al-Kashi : BC² = AB² + AC² − 2 AB × AC × cos Â = '+(c*c)+' + '+(b*b)+' − 2 × '+F(b*c*cn,2)+' = '+a2+'. Donc BC = '+SQ(a2)+'≈ '+N2(Math.sqrt(a2))+'.'],
-  ['Calculer l’aire du triangle ABC.','Aire = ½ × AB × AC × sin Â = ½ × '+c+' × '+b+' × '+(A===90?'1':FS('√3','2'))+' = '+ar+'.'],
-  ['Déterminer une valeur approchée de l’angle B̂ au dixième de degré.','cos B̂ = '+FS('BA² + BC² − AC²','2 × BA × BC')+' = '+FS(c*c+a2-b*b,'2 × '+c+' × '+SQ(a2))+' ≈ '+N(Math.round(cosB*1000)/1000)+', donc B̂ ≈ '+N(Math.round(angB*10)/10)+'°.']
- ];
- return EX('Théorème d’Al-Kashi','<p>ABC est un triangle avec AB = '+c+', AC = '+b+' et BÂC = '+A+'°.</p>',pairs,L+1);
-}
-function ps4(r,L){
- var k=ri(r,1,5),a=2*k;
- var pairs=[
-  ['Donner les coordonnées de A, B, C, D, I et J dans le repère (A ; i⃗, j⃗) orthonormé, unité 1 cm.','A(0 ; 0), B('+a+' ; 0), C('+a+' ; '+a+'), D(0 ; '+a+'), I('+k+' ; 0), J('+a+' ; '+k+').'],
-  ['Calculer AB⃗ · AC⃗ et AC⃗ · BD⃗.','AB⃗('+a+' ; 0), AC⃗('+a+' ; '+a+'), BD⃗(−'+a+' ; '+a+'). AB⃗ · AC⃗ = '+(a*a)+' ; AC⃗ · BD⃗ = −'+(a*a)+' + '+(a*a)+' = 0 (diagonales perpendiculaires).'],
-  ['Montrer que les droites (DI) et (AJ) sont perpendiculaires.','DI⃗('+k+' ; −'+a+'), AJ⃗('+a+' ; '+k+'). DI⃗ · AJ⃗ = '+(k*a)+' − '+(a*k)+' = 0 : (DI) ⊥ (AJ).'],
-  ['Calculer DI⃗ · DJ⃗.','DJ⃗('+a+' ; −'+k+'). DI⃗ · DJ⃗ = '+(k*a)+' + '+(a*k)+' = '+(2*a*k)+'.'],
-  ['En déduire une valeur approchée de l’angle IDJ au dixième de degré.','DI = DJ = '+SQ(5*k*k)+'. cos(IDJ) = '+FS(2*a*k,5*k*k)+' = '+FS(4,5)+', d’où IDJ ≈ 36,9°.']
- ];
- return EX('Produit scalaire dans un carré','<p>ABCD est un carré de côté '+a+' cm. I est le milieu de [AB] et J celui de [BC].</p>',pairs,L+1);
-}
-
-/* ================= 9. GÉOMÉTRIE REPÉRÉE ================= */
-function gr1(r,L){
- var a,b,t=0;do{a=nz(r,-3,3);b=nz(r,-3,3);t++;}while(gcd(a,b)!==1&&t<30);if(gcd(a,b)!==1){a=1;b=2;}
- var A=[ri(r,-3,3),ri(r,-3,3)],c=-(a*A[0]+b*A[1]),m=nz(r,-2,2),H=[A[0]-m*b,A[1]+m*a],kk=nz(r,-2,2),B=[H[0]+kk*a,H[1]+kk*b];
- var c2=b*B[0]-a*B[1];
- var pairs=[
-  ['Déterminer une équation cartésienne de la droite d passant par A et de vecteur normal n⃗('+a+' ; '+b+').','M(x ; y) ∈ d ⇔ AM⃗ · n⃗ = 0 ⇔ '+N(a)+'(x − '+P0(A[0])+') '+SG(b)+'(y − '+P0(A[1])+') = 0, soit d : '+LIN([[a,'x'],[b,'y'],[c,'']])+' = 0.'],
-  ['Donner un vecteur directeur de d.','u⃗('+N(-b)+' ; '+N(a)+') (car n⃗ · u⃗ = 0).'],
-  ['Déterminer une équation de la droite d′ passant par B et perpendiculaire à d.','d′ a pour vecteur normal u⃗('+N(-b)+' ; '+N(a)+') : '+LIN([[-b,'x'],[a,'y'],[c2,'']])+' = 0.'],
-  ['Déterminer les coordonnées du point H, intersection de d et d′.','On résout le système formé par les deux équations : H('+N(H[0])+' ; '+N(H[1])+'). Vérification : '+N(a*H[0]+b*H[1]+c)+' = 0 et '+N(-b*H[0]+a*H[1]+c2)+' = 0.'],
-  ['En déduire la distance du point B à la droite d.','BH = √('+N(B[0]-H[0])+'² + '+N(B[1]-H[1])+'²) = '+SQ(kk*kk*(a*a+b*b))+'.']
- ];
- return EX('Droites et vecteur normal','<p>Dans un repère orthonormé, on donne A('+A[0]+' ; '+A[1]+') et B('+B[0]+' ; '+B[1]+').</p>',pairs,L+1);
-}
-function gr2(r,L){
- var al=ri(r,-4,4),be=ri(r,-4,4),tp=pick(r,[[3,4],[4,3],[0,5],[5,0],[6,8],[5,12],[0,3],[3,0]]),sx=pick(r,[1,-1]),sy=pick(r,[1,-1]);
- var p=tp[0]*sx,q=tp[1]*sy,R2=p*p+q*q,K=al*al+be*be-R2,T=[al+p,be+q],e=-(p*T[0]+q*T[1]),OC=al*al+be*be;
- var eq='x² + y²'+TERM(-2*al,'x')+TERM(-2*be,'y')+TERM(K,'')+' = 0';
- var pairs=[
-  ['Montrer que C est un cercle dont on précisera le centre Ω et le rayon.','On complète les carrés : '+(al===0?'x²':LF(al)+'²')+' + '+(be===0?'y²':LF(be,'y')+'²')+' = '+R2+'. C est le cercle de centre Ω('+al+' ; '+be+') et de rayon '+SQ(R2)+'.'],
-  ['Le point T('+T[0]+' ; '+T[1]+') appartient-il à C ?','ΩT⃗('+p+' ; '+q+') et ΩT² = '+R2+' = R² : oui, T ∈ C.'],
-  ['Déterminer une équation de la tangente à C en T.','La tangente est perpendiculaire à (ΩT) : ΩT⃗ est normal. '+LIN([[p,'x'],[q,'y'],[e,'']])+' = 0.'],
-  ['Le point O(0 ; 0) est-il à l’intérieur du cercle ?','OΩ² = '+OC+(OC<R2?' &lt; ':(OC>R2?' &gt; ':' = '))+R2+' : O est '+(OC<R2?'à l’intérieur du':(OC>R2?'à l’extérieur du':'sur le'))+' cercle.']
- ];
- return EX('Équation de cercle','<p>Dans un repère orthonormé, C est l’ensemble des points M(x ; y) tels que '+eq+'.</p>',pairs,L+1);
-}
-function gr3(r,L){
- var K=[ri(r,-3,3),ri(r,-3,3)],tp=pick(r,[[3,4],[4,3],[1,2],[2,1],[1,3],[2,3]]),p=tp[0]*pick(r,[1,-1]),q=tp[1];
- var A=[K[0]+p,K[1]+q],B=[K[0]-p,K[1]-q],E=[K[0]+q,K[1]-p],R2=p*p+q*q;
- var pairs=[
-  ['Justifier que M ∈ C ⇔ MA⃗ · MB⃗ = 0.','Un point M distinct de A et B est sur le cercle de diamètre [AB] si et seulement si AMB est rectangle en M, c’est-à-dire MA⃗ · MB⃗ = 0 (vrai aussi pour M = A ou M = B).'],
-  ['En déduire une équation de C.','(x − '+P0(A[0])+')(x − '+P0(B[0])+') + (y − '+P0(A[1])+')(y − '+P0(B[1])+') = 0, soit x² + y²'+TERM(-(A[0]+B[0]),'x')+TERM(-(A[1]+B[1]),'y')+TERM(A[0]*B[0]+A[1]*B[1],'')+' = 0.'],
-  ['Préciser le centre et le rayon de C.','Centre : milieu de [AB], Ω('+K[0]+' ; '+K[1]+'). Rayon : AB/2 = '+SQ(R2)+'.'],
-  ['Le point E('+E[0]+' ; '+E[1]+') appartient-il à C ? Que peut-on en déduire pour le triangle ABE ?','EA⃗('+(A[0]-E[0])+' ; '+(A[1]-E[1])+'), EB⃗('+(B[0]-E[0])+' ; '+(B[1]-E[1])+'), EA⃗ · EB⃗ = '+((A[0]-E[0])*(B[0]-E[0])+(A[1]-E[1])*(B[1]-E[1]))+' : E ∈ C et ABE est rectangle en E.'],
-  ['Déterminer une équation de la tangente à C en A.','ΩA⃗('+p+' ; '+q+') est normal : '+LIN([[p,'x'],[q,'y'],[-(p*A[0]+q*A[1]),'']])+' = 0.']
- ];
- return EX('Cercle de diamètre [AB]','<p>Dans un repère orthonormé, A('+A[0]+' ; '+A[1]+'), B('+B[0]+' ; '+B[1]+') et C est le cercle de diamètre [AB].</p>',pairs,L+1);
-}
-function gr4(r,L){
- var pts=[[3,4],[5,0],[4,-3],[-3,4],[0,5],[-5,0],[0,-5],[-4,3],[4,3],[3,-4],[-4,-3],[-3,-4]];
- var Pp=pick(r,pts),Qq,t=0;do{Qq=pick(r,pts);t++;}while((Qq[0]===Pp[0])&&t<50);if(Qq[0]===Pp[0])Qq=[Pp[0]===5?-5:5,0];
- if(Pp[0]>Qq[0]){var tmp=Pp;Pp=Qq;Qq=tmp;}
- var a=Qq[1]-Pp[1],b=-(Qq[0]-Pp[0]),c=-(a*Pp[0]+b*Pp[1]),g=gcd(gcd(a,b),c);a/=g;b/=g;c/=g;if(b<0){a=-a;b=-b;c=-c;}
- var A2=a*a+b*b,B2=2*a*c,C2=c*c-25*b*b,g2=gcd(gcd(A2,B2),C2);
- var ys=b===1?P([-a,-c]):FS(P([-a,-c]),b);
- var pairs=[
-  ['Exprimer y en fonction de x pour un point M(x ; y) de D.','y = '+ys+'.'],
-  ['Montrer que les abscisses des points communs à D et C vérifient '+P([A2/g2,B2/g2,C2/g2])+' = 0.','On remplace y dans x² + y² = 25 et on multiplie par '+(b*b)+' : '+P([A2,B2,C2])+' = 0'+(g2>1?', puis on divise par '+g2:'')+'.'],
-  ['En déduire les coordonnées des points d’intersection de D et C.','Δ &gt; 0 ; les solutions sont x = '+Pp[0]+' et x = '+Qq[0]+'. Points :('+Pp[0]+' ; '+Pp[1]+') et ('+Qq[0]+' ; '+Qq[1]+').'],
-  ['Calculer la longueur de la corde ainsi obtenue.','√(('+Qq[0]+' − '+P0(Pp[0])+')² + ('+Qq[1]+' − '+P0(Pp[1])+')²) = '+SQ((Qq[0]-Pp[0])*(Qq[0]-Pp[0])+(Qq[1]-Pp[1])*(Qq[1]-Pp[1]))+'.']
- ];
- return EX('Intersection d’une droite et d’un cercle','<p>Dans un repère orthonormé, C est le cercle d’équation x² + y² = 25 et D la droite d’équation '+LIN([[a,'x'],[b,'y'],[c,'']])+' = 0.</p>',pairs,L+1);
-}
-
-/* ================= 10. PROBABILITÉS CONDITIONNELLES ================= */
-function pc1(r,L){
- var ctx=pick(r,[['la pièce vient de la machine A','la pièce est défectueuse','une usine produit des pièces sur deux machines'],['la personne est malade','le test est positif','on teste une population pour une maladie'],['l’élève a choisi l’option sport','l’élève est externe','on interroge un élève d’un lycée']]);
- var a=ri(r,2,8)/10,b=ri(r,1,19)*0.05,c=ri(r,1,19)*0.05;if(Math.abs(b-c)<0.01)c=b>0.5?b-0.1:b+0.1;
- var ab=a*b,pB=a*b+(1-a)*c,pBA=ab/pB;
- var pairs=[
-  ['Représenter la situation par un arbre pondéré.',TREE('A','Ā','B','B\u0304',[N(a),N(1-a),N(b),N(1-b),N(c),N(1-c)])],
-  ['Calculer P(A ∩ B).','P(A ∩ B) = P(A) × P<sub>A</sub>(B) = '+N(a)+' × '+N(b)+' = '+N(ab)+'.'],
-  ['Montrer que P(B) = '+N(pB)+'.','Formule des probabilités totales : P(B) = P(A ∩ B) + P(Ā ∩ B) = '+N(ab)+' + '+N(1-a)+' × '+N(c)+' = '+N(pB)+'.'],
-  ['Calculer P<sub>B</sub>(A), arrondie au millième.','P<sub>B</sub>(A) = '+FS('P(A ∩ B)','P(B)')+' = '+FS(N(ab),N(pB))+' ≈ '+N(Math.round(pBA*1000)/1000)+'.'],
-  ['Les événements A et B sont-ils indépendants ?','P(A) × P(B) = '+N(a*pB)+' ≠ P(A ∩ B) = '+N(ab)+' : A et B ne sont pas indépendants.']
- ];
- return EX('Arbre pondéré','<p>'+ctx[2].charAt(0).toUpperCase()+ctx[2].substring(1)+'. On note A : « '+ctx[0]+' » et B : « '+ctx[1]+' ». On sait que P(A) = '+N(a)+', P<sub>A</sub>(B) = '+N(b)+' et P<sub>Ā</sub>(B) = '+N(c)+'.</p>',pairs,L+1);
-}
-function pc2(r,L){
- var tot=pick(r,[200,250,300,400]),f=ri(r,Math.round(tot*0.4),Math.round(tot*0.6)),g=tot-f,fm=ri(r,20,f-20),gm=ri(r,20,g-20),M=fm+gm;
- var tab='<table class="ts"><tr><th></th><th>Spé maths</th><th>Pas spé maths</th><th>Total</th></tr><tr><th>Filles</th><td>'+fm+'</td><td>'+(f-fm)+'</td><td>'+f+'</td></tr><tr><th>Garçons</th><td>'+gm+'</td><td>'+(g-gm)+'</td><td>'+g+'</td></tr><tr><th>Total</th><td>'+M+'</td><td>'+(tot-M)+'</td><td>'+tot+'</td></tr></table>';
- var ind=fm*tot===f*M;
- var pairs=[
-  ['Calculer P(F) et P(M).','P(F) = '+F(f,tot)+' ; P(M) = '+F(M,tot)+'.'],
-  ['Calculer P(F ∩ M).','P(F ∩ M) = '+F(fm,tot)+'.'],
-  ['Calculer P<sub>F</sub>(M) et interpréter.','P<sub>F</sub>(M) = '+F(fm,f)+' : c’est la proportion de spé maths parmi les filles.'],
-  ['Calculer P<sub>M</sub>(F).','P<sub>M</sub>(F) = '+FS(fm,M)+' = '+F(fm,M)+'.'],
-  ['Les événements F et M sont-ils indépendants ?','P(F) × P(M) = '+F(f*M,tot*tot)+(ind?' = ':' ≠ ')+'P(F ∩ M) = '+F(fm,tot)+' : '+(ind?'indépendants.':'non indépendants.')]
- ];
- return EX('Tableau croisé','<p>Dans un lycée, on a relevé la répartition de '+tot+' élèves de Première. On choisit un élève au hasard ; F : « c’est une fille », M : « il suit la spécialité maths ».</p>'+tab,pairs,L+1);
-}
-function pc3(r,L){
- var a=ri(r,2,8),b=ri(r,2,8),pi=a*b,ind=r()<0.5;if(!ind){pi=a*b+pick(r,[-4,-2,2,3]);if(pi<1||pi>10*Math.min(a,b)-1||pi<10*a+10*b-100){pi=a*b;ind=true;}}
- var pairs=[
-  ['Calculer P(A ∪ B).','P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = '+N(a/10)+' + '+N(b/10)+' − '+N(pi/100)+' = '+N((10*a+10*b-pi)/100)+'.'],
-  ['Les événements A et B sont-ils indépendants ?','P(A) × P(B) = '+N(a*b/100)+(ind?' = P(A ∩ B) : indépendants.':' ≠ P(A ∩ B) = '+N(pi/100)+' : non indépendants.')],
-  ['Calculer P<sub>A</sub>(B).','P<sub>A</sub>(B) = '+FS(N(pi/100),N(a/10))+' = '+F(pi,10*a)+'.'],
-  ['Calculer P(Ā ∩ B).','P(Ā ∩ B) = P(B) − P(A ∩ B) = '+N((10*b-pi)/100)+'.'],
-  [ind?'Montrer que Ā et B sont aussi indépendants.':'Calculer P<sub>B</sub>(Ā).',ind?'P(Ā) × P(B) = '+N((10-a)/10)+' × '+N(b/10)+' = '+N((10-a)*b/100)+' = P(Ā ∩ B) : indépendants.':'P<sub>B</sub>(Ā) = '+FS(N((10*b-pi)/100),N(b/10))+' = '+F(10*b-pi,10*b)+'.']
- ];
- return EX('Indépendance','<p>A et B sont deux événements tels que P(A) = '+N(a/10)+', P(B) = '+N(b/10)+' et P(A ∩ B) = '+N(pi/100)+'.</p>',pairs,L+1);
-}
-function pc4(r,L){
- var n=ri(r,2,6),m=ri(r,2,6),T=n+m,den=T*(T-1),RR=Q(n*(n-1),den),BB=Q(m*(m-1),den),same=qa(RR,BB),R2=Q(n*(n-1)+m*n,den);
- var pairs=[
-  ['Représenter la situation par un arbre pondéré.',TREE('R₁','B₁','R₂','B₂',[fp(Q(n,T)),fp(Q(m,T)),fp(Q(n-1,T-1)),fp(Q(m,T-1)),fp(Q(n,T-1)),fp(Q(m-1,T-1))])],
-  ['Calculer la probabilité d’obtenir deux boules rouges.','P(R₁ ∩ R₂) = '+F(n,T)+' × '+F(n-1,T-1)+' = '+qf(RR)+'.'],
-  ['Calculer la probabilité d’obtenir deux boules de même couleur.','P = '+qf(RR)+' + '+F(m,T)+' × '+F(m-1,T-1)+' = '+qf(same)+'.'],
-  ['Calculer P(R₂).','P(R₂) = P(R₁ ∩ R₂) + P(B₁ ∩ R₂) = '+qf(RR)+' + '+qf(Q(m*n,den))+' = '+qf(R2)+'.'],
-  ['La deuxième boule est rouge. Quelle est la probabilité que la première soit rouge ?','P<sub>R₂</sub>(R₁) = '+FS('P(R₁ ∩ R₂)','P(R₂)')+' = '+qf(qd(RR,R2))+'.']
- ];
- return EX('Tirages sans remise','<p>Une urne contient '+n+' boules rouges et '+m+' boules bleues. On tire successivement et sans remise deux boules. R<sub>i</sub> : « la i-ème boule est rouge », B<sub>i</sub> : « elle est bleue ».</p>',pairs,L+1);
-}
-
-/* ================= 11. VARIABLES ALÉATOIRES ================= */
-function vx1(r,L){
- var xs=[],t=0;while(xs.length<4&&t<200){var v=ri(r,-10,20);if(xs.indexOf(v)<0)xs.push(v);t++;}xs.sort(function(a,b){return a-b;});
- var p=[ri(r,1,6),ri(r,1,6),ri(r,1,6)];p.push(20-p[0]-p[1]-p[2]);var mi=ri(r,0,3);
- var E=0,E2=0,pp=0;for(var i=0;i<4;i++){E+=xs[i]*p[i];E2+=xs[i]*xs[i]*p[i];if(xs[i]>0)pp+=p[i];}
- var V=E2/20-(E/20)*(E/20);
- var tab='<table class="ts"><tr><th>x<sub>i</sub></th>'+xs.map(function(x){return '<td>'+N(x)+'</td>';}).join('')+'</tr><tr><th>P(X = x<sub>i</sub>)</th>'+p.map(function(q,i){return '<td>'+(i===mi?'p':N(q/20))+'</td>';}).join('')+'</tr></table>';
- var pairs=[
-  ['Déterminer p.','La somme des probabilités vaut 1 : p = 1 − ('+p.filter(function(q,i){return i!==mi;}).map(function(q){return N(q/20);}).join(' + ')+') = '+N(p[mi]/20)+'.'],
-  ['Calculer P(X &gt; 0).','P(X &gt; 0) = '+N(pp/20)+'.'],
-  ['Calculer l’espérance E(X).','E(X) = Σ x<sub>i</sub> P(X = x<sub>i</sub>) = '+N(E/20)+'.'],
-  ['Calculer la variance V(X) et l’écart type σ(X).','V(X) = Σ x<sub>i</sub>² P(X = x<sub>i</sub>) − E(X)² = '+N(E2/20)+' − '+P0(E/20)+'² = '+N(V)+' ; σ(X) = √V(X) ≈ '+N2(Math.sqrt(V))+'.'],
-  ['X représente le gain (en €) d’un jeu. Le jeu est-il favorable au joueur ?','E(X) = '+N(E/20)+(E>0?' &gt; 0 : favorable.':(E<0?' &lt; 0 : défavorable.':' = 0 : équitable.'))]
- ];
- return EX('Loi d’une variable aléatoire','<p>Une variable aléatoire X a la loi suivante :</p>'+tab,pairs,L+1);
-}
-function vx2(r,L){
- var g1=ri(r,6,20),g2=ri(r,1,5),m=ri(r,1,5),E=Q(g1+2*g2-6*m,6),E2=Q(g1*g1-2*g1*m+2*(g2-m)*(g2-m)+3*m*m+m*m*0,6);
- var e2=((g1-m)*(g1-m)+2*(g2-m)*(g2-m)+3*m*m)/6,V=e2-qv(E)*qv(E);
- var tab='<table class="ts"><tr><th>x<sub>i</sub></th><td>'+N(-m)+'</td><td>'+N(g2-m)+'</td><td>'+N(g1-m)+'</td></tr><tr><th>P(X = x<sub>i</sub>)</th><td>'+F(3,6)+'</td><td>'+F(2,6)+'</td><td>'+F(1,6)+'</td></tr></table>';
- var pairs=[
-  ['Déterminer la loi de probabilité de X.','Valeurs : '+N(g1-m)+' (6), '+N(g2-m)+' (2 ou 4), '+N(-m)+' (1, 3, 5).'+tab],
-  ['Calculer E(X).','E(X) = '+N(-m)+' × '+F(1,2)+' + '+P0(g2-m)+' × '+F(1,3)+' + '+P0(g1-m)+' × '+F(1,6)+' = '+qf(E)+'.'],
-  ['Le jeu est-il favorable au joueur ?',qv(E)>0?'E(X) &gt; 0 : favorable.':(qv(E)<0?'E(X) &lt; 0 : défavorable.':'E(X) = 0 : équitable.')],
-  ['Quelle mise rendrait le jeu équitable ?','Avec une mise m′ : E = '+FS(g1+2*g2,6)+' − m′ = 0 ⇔ m′ = '+F(g1+2*g2,6)+' €.'],
-  ['Calculer V(X) (arrondi au centième).','V(X) = E(X²) − E(X)² ≈ '+N2(V)+'.']
- ];
- return EX('Jeu de dé et espérance','<p>Un joueur mise '+m+' € puis lance un dé équilibré. S’il obtient 6, il reçoit '+g1+' € ; s’il obtient 2 ou 4, il reçoit '+g2+' € ; sinon il ne reçoit rien. X est le gain algébrique (gain reçu − mise).</p>',pairs,L+1);
-}
-function vx3(r,L){
- var p=[ri(r,2,8),ri(r,2,7),ri(r,1,4)];p.push(20-p[0]-p[1]-p[2]);if(p[3]<1){p=[8,6,4,2];}
- var s1=0,s2=0;for(var i=0;i<4;i++){s1+=i*p[i];s2+=i*i*p[i];}
- var E=Q(s1,20),V=qsb(Q(s2,20),qm(E,E)),a=pick(r,[20,30,50]),b=pick(r,[10,15,25]);
- var tab='<table class="ts"><tr><th>x<sub>i</sub></th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>P(X = x<sub>i</sub>)</th>'+p.map(function(q){return '<td>'+N(q/20)+'</td>';}).join('')+'</tr></table>';
- var pairs=[
-  ['Calculer E(X).','E(X) = 0 × '+N(p[0]/20)+' + 1 × '+N(p[1]/20)+' + 2 × '+N(p[2]/20)+' + 3 × '+N(p[3]/20)+' = '+N(qv(E))+'.'],
-  ['Calculer V(X).','V(X) = E(X²) − E(X)² = '+N(s2/20)+' − '+N(qv(E))+'² = '+N(qv(V))+'.'],
-  ['Le coût hebdomadaire de réparation est Y = '+a+'X + '+b+' (en €). Calculer E(Y).','E(Y) = '+a+'E(X) + '+b+' = '+N(a*qv(E)+b)+' €.'],
-  ['Calculer V(Y) et σ(Y).','V(Y) = '+a+'² × V(X) = '+N(a*a*qv(V))+' ; σ(Y) = '+a+' × σ(X) ≈ '+N2(a*Math.sqrt(qv(V)))+' €.']
- ];
- return EX('Linéarité de l’espérance','<p>X est le nombre de pannes d’une machine par semaine, de loi :</p>'+tab,pairs,L+1);
-}
-function vx4(r,L){
- var p=pick(r,[0.2,0.3,0.4,0.6,0.7]),q=1-p,g=pick(r,[2,3,5]),c=pick(r,[1,2,3]),EY=(g+c)*2*p-2*c;
- var pairs=[
-  ['Déterminer la loi de X.','P(X = 0) = '+N(q)+'² = '+N(q*q)+' ; P(X = 1) = 2 × '+N(p)+' × '+N(q)+' = '+N(2*p*q)+' ; P(X = 2) = '+N(p)+'² = '+N(p*p)+'.'],
-  ['Calculer E(X).','E(X) = 0 × '+N(q*q)+' + 1 × '+N(2*p*q)+' + 2 × '+N(p*p)+' = '+N(2*p)+'.'],
-  ['Calculer V(X).','E(X²) = '+N(2*p*q+4*p*p)+', V(X) = '+N(2*p*q+4*p*p)+' − '+N(2*p)+'² = '+N(2*p*q)+'.'],
-  ['On gagne '+g+' € par pile et on perd '+c+' € par face. Exprimer le gain Y en fonction de X.','Y = '+g+'X − '+c+'(2 − X) = '+P([g+c,-2*c],'X')+'.'],
-  ['Calculer E(Y). Le jeu est-il favorable ?','E(Y) = '+(g+c)+'E(X) − '+(2*c)+' = '+N(EY)+' : '+(EY>0?'favorable.':(EY<0?'défavorable.':'équitable.'))]
- ];
- return EX('Deux lancers d’une pièce truquée','<p>Une pièce donne Pile avec la probabilité '+N(p)+'. On la lance deux fois (lancers indépendants). X compte le nombre de Pile.</p>',pairs,L+1);
-}
-
-/* ================= 12. ALGORITHMIQUE ================= */
-function py1(r,L){
- var ty=pick(r,[[2,1],[3,0],[2,-1],[1,7],[3,1]]),A=ty[0],B=ty[1],u0=ri(r,2,5),S=ri(r,50,500),u=u0,n=0,hist=['n = 0 : u = '+u0];
- while(u<=S&&n<1000){u=A*u+B;n++;if(hist.length<12)hist.push('n = '+n+' : u = '+u);}
- var ex=(A===1?'u':A+'*u')+(B===0?'':(B>0?' + '+B:' - '+(-B)));
- var prog=['u = '+u0,'n = 0','while u <= '+S+':','    u = '+ex,'    n = n + 1','print(n)'];
- var pairs=[
-  ['Donner les valeurs successives prises par u et n.',hist.join(' ; ')+(n>11?' ; …':'')],
-  ['Qu’affiche ce programme ?','La boucle s’arrête dès que u &gt; '+S+' : le programme affiche '+n+' (u vaut alors '+u+').'],
-  ['Que représente le nombre affiché pour la suite u₀ = '+u0+', u<sub>n+1</sub> = '+(A===1?'':A)+'u<sub>n</sub> '+(B===0?'':SG(B))+' ?','C’est le plus petit entier n tel que u<sub>n</sub> &gt; '+S+'.'],
-  ['Écrire une fonction seuil(S) qui renvoie ce rang pour n’importe quel seuil S.',code(['def seuil(S):','    u = '+u0,'    n = 0','    while u <= S:','        u = '+ex,'        n = n + 1','    return n'])]
- ];
- return EX('Algorithme de seuil','<p>On considère le programme Python suivant :</p>'+code(prog),pairs,L+1);
-}
-function py2(r,L){
- var u0=ri(r,-3,5),K=ri(r,-2,4),t=function(n){return u0+n*(n-1)+K*n;},nn=ri(r,4,7);
- var prog=['def terme(n):','    u = '+u0,'    for i in range(n):','        u = u + 2*i + '+K,'    return u'];
- if(K<0)prog[3]='        u = u + 2*i - '+(-K);
- var pairs=[
-  ['Que renvoient terme(0), terme(1) et terme(3) ?','terme(0) = '+t(0)+', terme(1) = '+t(1)+', terme(3) = '+t(3)+'.'],
-  ['Justifier que la suite u<sub>n</sub> = terme(n) vérifie u<sub>n+1</sub> = u<sub>n</sub> + 2n '+SG(K)+'.','Passer de n à n + 1 ajoute un tour de boucle avec i = n, qui ajoute 2n '+SG(K)+'.'],
-  ['Calculer terme('+nn+').','terme('+nn+') = '+t(nn)+'.'],
-  ['Conjecturer une formule explicite de u<sub>n</sub>.','u<sub>n</sub> = '+P([1,K-1,u0],'n')+' (on vérifie : u₀ = '+u0+' et u<sub>n+1</sub> − u<sub>n</sub> = 2n '+SG(K)+').'],
-  ['Écrire une fonction somme(n) qui renvoie u₀ + u₁ + … + u<sub>n</sub>.',code(['def somme(n):','    s = 0','    for k in range(n + 1):','        s = s + terme(k)','    return s'])]
- ];
- return EX('Fonction Python et suite','<p>On considère la fonction Python :</p>'+code(prog),pairs,L+1);
-}
-function py3(r,L){
- var A=nz(r,-3,4),B=ri(r,-5,5),Nn=ri(r,4,7),Ls=[],s=0;for(var k=0;k<Nn;k++){var x=A*k+B;Ls.push(x);if(x%2===0)s+=x;}
- var ex=(A===1?'k':A+'*k')+(B===0?'':(B>0?' + '+B:' - '+(-B)));
- var prog=['L = []','for k in range('+Nn+'):','    L.append('+ex+')','s = 0','for x in L:','    if x % 2 == 0:','        s = s + x','print(L)','print(s)'];
- var pairs=[
-  ['Qu’affiche la première instruction print ?','['+Ls.join(', ')+']'],
-  ['Que calcule la variable s ? Quelle valeur est affichée ?','s est la somme des éléments pairs de L : '+s+'.'],
-  ['Quelle suite les éléments de L représentent-ils ?','Les termes u₀ à u<sub>'+(Nn-1)+'</sub> de la suite arithmétique u<sub>k</sub> = '+P([A,B],'k')+', de raison '+A+'.'],
-  ['Réécrire la construction de L en une seule ligne (liste en compréhension).',code(['L = ['+ex+' for k in range('+Nn+')]'])]
- ];
- return EX('Listes en Python','<p>On considère le programme :</p>'+code(prog),pairs,L+1);
-}
-function py4(r,L){
- var a1=nz(r,-2,3),x1=ri(r,-3,2),x2=x1+ri(r,1,4),t1=[a1,-a1*(x1+x2),a1*x1*x2];
- var a2=pick(r,[1,2]),rr=ri(r,-3,3),t2=[a2,-2*a2*rr,a2*rr*rr],t3=[1,nz(r,-2,2),ri(r,3,6)];
- var all=[[t1,2],[t2,1],[t3,0]];if(r()<0.5)all.reverse();
- var prog=['def nb_solutions(a, b, c):','    d = b**2 - 4*a*c','    if d > 0:','        return 2','    elif d == 0:','        return 1','    else:','        return 0'];
- var pairs=all.map(function(t){var c=t[0];return ['Que renvoie nb_solutions('+c[0]+', '+c[1]+', '+c[2]+') ?','d = '+P0(c[1])+'² − 4 × '+P0(c[0])+' × '+P0(c[2])+' = '+(c[1]*c[1]-4*c[0]*c[2])+' : la fonction renvoie '+t[1]+'.'];});
- pairs.push(['Que représente la valeur renvoyée ?','Le nombre de solutions réelles de l’équation ax² + bx + c = 0 (avec a ≠ 0).']);
- pairs.push(['Écrire une fonction solutions(a, b, c) qui renvoie la liste des solutions.',code(['from math import sqrt','','def solutions(a, b, c):','    d = b**2 - 4*a*c','    if d > 0:','        return [(-b - sqrt(d))/(2*a), (-b + sqrt(d))/(2*a)]','    elif d == 0:','        return [-b/(2*a)]','    else:','        return []'])]);
- return EX('Python et second degré','<p>On considère la fonction :</p>'+code(prog),pairs,L+2);
-}
-
-/* ================= CHAPITRES ================= */
+/* ---------- Chapitres ---------- */
 var CH=[
- {n:'Second degré',ic:'📐',g:[sd2,sd3,sd4,sd1,sd5,sd6]},
- {n:'Suites numériques',ic:'🔢',g:[su1,su2,su3,su4]},
- {n:'Suites arithmétiques et géométriques',ic:'📈',g:[ag1,ag2,ag3,ag4]},
- {n:'Dérivation',ic:'✏️',g:[de1,de2,de3,de4]},
- {n:'Variations et extremums',ic:'⛰️',g:[va1,va2,va3,va4]},
- {n:'Fonction exponentielle',ic:'🚀',g:[ex1,ex2,ex3,ex4]},
- {n:'Trigonométrie',ic:'🌀',g:[tr1,tr2,tr3,tr4]},
- {n:'Produit scalaire',ic:'➗',g:[ps1,ps2,ps3,ps4]},
- {n:'Géométrie repérée',ic:'📍',g:[gr1,gr2,gr3,gr4]},
- {n:'Probabilités conditionnelles',ic:'🎲',g:[pc1,pc2,pc3,pc4]},
- {n:'Variables aléatoires',ic:'🎯',g:[vx1,vx2,vx3,vx4]},
- {n:'Algorithmique (Python)',ic:'🐍',g:[py1,py2,py3,py4]}
+{n:"Second degré",ic:"📈",ct:[3,4,5,1,2],T:[
+{n:"Équation et signe d'un trinôme",lv:[1,2],f:function(R,L){var a=L<2?R.p([1,-1,2]):R.n(-3,3),r1=R.i(-5,3),r2=R.i(r1+1,6),b=-a*(r1+r2),c=a*r1*r2,d=b*b-4*a*c,s=Math.abs(a*(r2-r1)),x1=(-b-s)/(2*a),x2=(-b+s)/(2*a),f=function(x){return a*(x-r1)*(x-r2);},pts=[pt(r1),pt(r2)];
+var ineq=a>0?"&lt; 0":"≥ 0",solI=a>0?"]"+N(r1)+" ; "+N(r2)+"[":"["+N(r1)+" ; "+N(r2)+"]";
+return{i:"Soit f la fonction définie sur ℝ par f(x) = "+P([a,b,c])+".",q:["Calculer le discriminant Δ.","Résoudre dans ℝ l'équation f(x) = 0.","En déduire la forme factorisée de f(x).","Dresser le tableau de signes de f(x), puis résoudre f(x) "+ineq+"."],
+c:["Δ = b² − 4ac = "+par(b)+"² − 4 × "+par(a)+" × "+par(c)+" = "+N(d)+".","Δ > 0, donc deux racines : x₁ = "+F("−b − √Δ","2a")+" = "+F(N(-b)+" − "+s,N(2*a))+" = "+N(x1)+" et x₂ = "+F("−b + √Δ","2a")+" = "+F(N(-b)+" + "+s,N(2*a))+" = "+N(x2)+". S = { "+N(r1)+" ; "+N(r2)+" }.","f(x) = a(x − x₁)(x − x₂) = "+kf(a)+X(r1)+X(r2)+".",
+"f(x) est du signe de a = "+N(a)+" à l'extérieur des racines :"+st(pts,[{l:"f(x)",f:f,z:[r1,r2]}])+"Donc S = "+solI+"."]};}},
+{n:"Forme canonique et variations",lv:[1,2,3],f:function(R,L){var a=R.n(-3,3),al=R.i(-4,4),be=R.i(-6,6),b=-2*a*al,c=a*al*al+be,q=["Déterminer α et β tels que f(x) = a(x − α)² + β.","Dresser le tableau de variations de f.","Préciser l'extremum de f et pour quelle valeur il est atteint."],cc=[];
+cc.push("α = "+F("−b","2a")+" = "+F(N(-b),N(2*a))+" = "+N(al)+" et β = f(α) = "+N(be)+". Donc f(x) = "+kf(a)+X(al)+"²"+S(be)+".");
+cc.push(tb([["x","−∞","",N(al),"","+∞"],["f(x)","",a>0?"↘":"↗",N(be),a>0?"↗":"↘",""]])+"(a = "+N(a)+(a>0?" > 0 : parabole tournée vers le haut).":" &lt; 0 : parabole tournée vers le bas)."));
+cc.push("f admet un "+(a>0?"minimum":"maximum")+" égal à "+N(be)+", atteint en x = "+N(al)+".");
+if(L>=3){q.push("Résoudre l'équation f(x) = "+N(c)+".");cc.push("f(x) = "+N(c)+" ⇔ "+P([a,b,0])+" = 0 ⇔ x("+P([a,b])+") = 0 ⇔ x = 0 ou x = "+fr(-b,a)+"."+(al===0?" (une seule solution : 0)":""));}
+return{i:"Soit f définie sur ℝ par f(x) = "+P([a,b,c])+".",q:q,c:cc};}},
+{n:"Somme et produit des racines",lv:[2,3],f:function(R,L){var a=R.p([1,2,3,-1,-2]),r1=R.n(-5,5),r2=R.n(-6,6),g=0;while(r2===r1&&g<20){r2=R.n(-6,6);g++;}if(r2===r1)r2=r1+1;var b=-a*(r1+r2),c=a*r1*r2,q=["Vérifier que "+N(r1)+" est une racine de f.","Sachant que le produit des racines vaut "+F("c","a")+", en déduire l'autre racine sans calculer Δ.","Vérifier le résultat avec la somme des racines "+F("−b","a")+".","En déduire la forme factorisée de f(x)."];
+return{i:"Soit f(x) = "+P([a,b,c])+".",q:q,c:["f("+N(r1)+") = "+N(a*r1*r1)+S(b*r1)+S(c)+" = 0, donc "+N(r1)+" est racine.","x₁ × x₂ = "+F("c","a")+" = "+fr(c,a)+", donc x₂ = "+fr(c,a)+" ÷ "+par(r1)+" = "+N(r2)+".","x₁ + x₂ = "+N(r1+r2)+" et "+F("−b","a")+" = "+fr(-b,a)+". ✓","f(x) = "+kf(a)+X(r1)+X(r2)+"."]};}},
+{n:"Équation bicarrée",lv:[3,4],f:function(R,L){var a=R.p([1,2,3]),y1=R.p([1,4,9,2,3]),y2=R.p([-1,-2,-3,-5,1,4,9]),g=0;while(y2===y1&&g<20){y2=R.p([-1,-2,-4,1,4,9]);g++;}if(y2===y1)y2=-1;
+var A=a,B=-a*(y1+y2),C=a*y1*y2,sd=a*Math.abs(y1-y2),ps=[],vs=[];[y1,y2].forEach(function(y){if(y>0){var v=Math.sqrt(y),l=(Math.abs(v-Math.round(v))<1e-9)?N(v):"√"+y;ps.push({v:-v,l:"−"+l});ps.push({v:v,l:l});}});srt(ps);ps.forEach(function(p){vs.push(p.v);});
+var com=[y1,y2].map(function(y){return y>0?"x² = "+N(y)+" ⇔ x = "+(Math.abs(Math.sqrt(y)-Math.round(Math.sqrt(y)))<1e-9?"± "+N(Math.sqrt(y)):"± √"+y):"x² = "+N(y)+" : impossible (un carré est positif)";}).join(" ; ");
+var q=["On pose y = x². Écrire l'équation vérifiée par y, puis factoriser le polynôme en y obtenu.","En déduire l'ensemble des solutions de (E)."],c=["Comme x⁴ = (x²)² = y², on obtient "+P([A,B,C],"y")+" = 0. Δ = "+par(B)+"² − 4 × "+N(A)+" × "+par(C)+" = "+N(B*B-4*A*C)+", √Δ = "+N(sd)+". Racines : y = "+N(Math.min(y1,y2))+" et y = "+N(Math.max(y1,y2))+". Donc "+P([A,B,C],"y")+" = "+kf(a)+X(y1,"y")+X(y2,"y")+".",com+". S = { "+ps.map(function(p){return p.l;}).join(" ; ")+" }."];
+if(L>=4){var f=function(x){return a*(x*x-y1)*(x*x-y2);};q.push("Résoudre l'inéquation "+P([A,0,B,0,C])+" ≥ 0 à l'aide d'un tableau de signes.");c.push(st(ps,[{l:"f(x)",f:f,z:vs}])+"S = "+un(ps,f,vs,true)+".");}
+return{i:"On veut résoudre dans ℝ l'équation bicarrée (E) : "+P([A,0,B,0,C])+" = 0.",q:q,c:c};}},
+{n:"Position relative de deux courbes",lv:[3,4],f:function(R,L){var m,d,r1,r2,a,b,g=0;do{m=R.p([1,2]);r1=R.i(-3,1);r2=R.i(r1+1,3);d=R.i(-3,2);a=m*(r1+r2-d);b=-m*r1*r2;g++;}while((d===r1||d===r2||a===0||Math.abs(a)>8)&&g<200);if(g>=200){m=2;r1=-1;r2=1;d=-2;a=4;b=2;}
+var f=function(x){return(a*x+b)/(x-d);},gg=function(x){return m*x;},num=function(x){return -m*(x-r1)*(x-r2);},qq=function(x){return num(x)/(x-d);},pts=srt([pt(r1),pt(r2),pt(d)]),sol=un(pts,qq,[r1,r2],true),gx=(m===1?"":m)+"x",nu=P([-m,m*(r1+r2),-m*r1*r2]),de=P([1,-d]);
+return{i:"On a tracé ci-dessous les courbes des fonctions f : x ↦ "+F(P([a,b]),de)+" (définie pour x ≠ "+N(d)+") et g : x ↦ "+gx+"."+plot([{f:f,c:"#6d28d9",n:"Cf"},{f:gg,c:"#0284c7",n:"Cg"}],-6,5,-10,10,d),
+q:["Conjecturer graphiquement la position relative des courbes C<sub>f</sub> et C<sub>g</sub>.","Montrer que, pour tout réel x ≠ "+N(d)+", f(x) − g(x) = "+F(nu,de)+".","Résoudre dans ℝ l'inéquation "+F(nu,de)+" ≥ 0 à l'aide d'un tableau de signes.","En déduire la position relative des courbes C<sub>f</sub> et C<sub>g</sub>."],
+c:["Graphiquement, les courbes semblent se couper en x = "+N(r1)+" et x = "+N(r2)+" ; C<sub>f</sub> semble au-dessus de C<sub>g</sub> sur "+sol+".","f(x) − g(x) = "+F(P([a,b]),de)+" − "+F(gx+"("+de+")",de)+" = "+F(P([a,b])+" − ("+P([m,-m*d,0])+")",de)+" = "+F(nu,de)+".",
+"Le numérateur "+nu+" = "+N(-m)+X(r1)+X(r2)+" a pour racines "+N(r1)+" et "+N(r2)+" (Δ = "+N(m*m*(r2-r1)*(r2-r1))+"). Il est du signe de "+N(-m)+" à l'extérieur des racines."+st(pts,[{l:nu,f:num,z:[r1,r2]},{l:de,f:function(x){return x-d;},z:[d]},{l:"quotient",f:qq,z:[r1,r2],fb:[d]}])+"S = "+sol+".",
+"f(x) − g(x) ≥ 0 ⇔ C<sub>f</sub> au-dessus de C<sub>g</sub>. Donc C<sub>f</sub> est au-dessus de C<sub>g</sub> sur "+sol+" et en dessous ailleurs (x ≠ "+N(d)+"). Points d'intersection : ("+N(r1)+" ; "+N(m*r1)+") et ("+N(r2)+" ; "+N(m*r2)+")."]};}},
+{n:"Problème d'aire (parallélogramme MNPQ)",lv:[3,4],f:function(R,L){var l=R.i(5,8),k=R.i(1,3),Lg=l+2*k,s=Lg+l,Sx=function(x){return 2*x*x-s*x+Lg*l;},x0=R.i(1,l-1);if(4*x0===s)x0=x0>1?x0-1:x0+1;var k0=Sx(x0),x1=s/2-x0,x2=R.i(1,Math.ceil(s/4)-1),K=Sx(x2),x3=s/2-x2;
+var s4=(x1>=0&&x1<=l&&x1!==x0)?"x = "+N(Math.min(x0,x1))+" ou x = "+N(Math.max(x0,x1))+" (les deux sont dans [0 ; "+l+"]).":"x = "+N(x0)+" (l'autre racine "+N(x1)+" n'est pas dans [0 ; "+l+"]).";
+var s5="[0 ; "+N(x2)+"["+(x3<l?" ∪ ]"+N(x3)+" ; "+l+"]":"");
+return{i:"ABCD est un rectangle avec AB = "+Lg+" cm et AD = "+l+" cm. On place M, N, P, Q sur [AB], [BC], [CD], [DA] tels que AM = BN = CP = DQ = x cm, avec x ∈ [0 ; "+l+"]. On note S(x) l'aire, en cm², du parallélogramme MNPQ."+FIG,
+q:["Proposer une méthode pour calculer l'aire de MNPQ.","Démontrer que, pour tout x ∈ [0 ; "+l+"], S(x) = "+P([2,-s,Lg*l])+".","Déterminer la valeur de x pour laquelle l'aire est minimale, et préciser cette aire.","Déterminer les valeurs de x pour lesquelles S(x) = "+N(k0)+" cm².","Déterminer les valeurs de x pour lesquelles S(x) > "+N(K)+" cm²."],
+c:["On calcule l'aire du rectangle ABCD, puis on enlève les aires des 4 triangles rectangles AMQ, BNM, CPN et DQP.","AMQ : AM = x, AQ = "+l+" − x, aire "+F("x("+l+" − x)",2)+" ; BNM : BN = x, BM = "+Lg+" − x, aire "+F("x("+Lg+" − x)",2)+". CPN a la même aire que AMQ et DQP la même que BNM. Donc S(x) = "+(Lg*l)+" − x("+l+" − x) − x("+Lg+" − x) = "+(Lg*l)+" − "+s+"x + 2x² = "+P([2,-s,Lg*l])+".",
+"S est un trinôme avec a = 2 > 0 : minimum en α = "+F("−b","2a")+" = "+F(s,4)+" = "+fr(s,4)+" ∈ [0 ; "+l+"]. Aire minimale : S("+fr(s,4)+") = "+fr(8*Lg*l-s*s,8)+" cm².",
+"S(x) = "+N(k0)+" ⇔ "+P([2,-s,Lg*l-k0])+" = 0. Δ = "+N(s*s-8*(Lg*l-k0))+", √Δ = "+N(Math.abs(s-4*x0))+". Solutions : "+s4,
+"S(x) > "+N(K)+" ⇔ "+P([2,-s,Lg*l-K])+" > 0 ⇔ 2"+X(x2)+X(x3)+" > 0 (racines "+N(x2)+" et "+N(x3)+"). Le trinôme est positif à l'extérieur des racines. Avec x ∈ [0 ; "+l+"] : S = "+s5+"."]};}}
+]},
+{n:"Suites : généralités",ic:"🔢",ct:[0,2,3,1,4],T:[
+{n:"Deux modes de génération",lv:[1,2,3],f:function(R,L){var p,q,u,v0,rec,ue;if(L<2){p=R.n(-4,4);q=R.i(-5,5);u=function(n){return p*n+q;};ue=P([p,q],"n");var a=R.p([2,3,-2]),b=R.n(-4,4);v0=R.i(-3,3);rec=function(v){return a*v+b;};var rs=lc([[a,U("v","n")],[b,""]]);}
+else{p=R.p([1,2,3]);q=R.p([-1,1,-2,2]);u=function(n){return p*n*n+q;};ue=P([p,0,q],"n");v0=R.p([0,1,-1]);rec=function(v){return p*v*v+q;};var rs=lc([[p,U("v","n")+"<sup>2</sup>"],[q,""]]);}
+var v=[v0];for(var i=0;i<4;i++)v.push(rec(v[i]));var q2=["Calculer les trois premiers termes de chacune des suites.","Calculer le cinquième terme de chacune des suites."],c2=[U("u",0)+" = "+N(u(0))+", "+U("u",1)+" = "+N(u(1))+", "+U("u",2)+" = "+N(u(2))+" ; "+U("v",0)+" = "+N(v[0])+", "+U("v",1)+" = "+N(v[1])+", "+U("v",2)+" = "+N(v[2])+".","La suite commence à l'indice 0, donc le 5ᵉ terme est d'indice 4 : "+U("u",4)+" = "+N(u(4))+" ; "+U("v",3)+" = "+N(v[3])+", "+U("v",4)+" = "+N(v[4])+"."];
+if(L>=3){q2.push("Pour calculer "+U("u",10)+" et "+U("v",10)+", quelle suite est la plus rapide ? Justifier.");c2.push(U("u",10)+" = "+N(u(10))+" se calcule directement (formule explicite). Pour "+U("v",10)+", il faut calculer tous les termes précédents (relation de récurrence).");}
+return{i:"On considère les suites (u<sub>n</sub>) et (v<sub>n</sub>) définies sur ℕ par "+U("u","n")+" = "+ue+" et "+U("v",0)+" = "+N(v0)+", "+U("v","n+1")+" = "+rs+".",q:q2,c:c2};}},
+{n:"Conjecture d'une formule explicite",lv:[2,3,4],f:function(R,L){var a=R.p([1,2,3]),b=R.i(-3,3),c=R.i(-3,3),w=function(n){return a*n*n+b*n+c;},v=[c];for(var i=0;i<5;i++)v.push(v[i]+2*a*i+a+b);
+var q=["Calculer les cinq premiers termes de la suite (v<sub>n</sub>).","Conjecturer une formule explicite donnant "+U("v","n")+" en fonction de n."],cc=[v.slice(0,5).map(function(x,i){return U("v",i)+" = "+N(x);}).join(" ; ")+".","Les différences successives augmentent de "+(2*a)+" à chaque fois : on conjecture une formule du second degré. On trouve "+U("v","n")+" = "+P([a,b,c],"n")+" (vérification : "+[0,1,2,3,4].map(function(n){return N(w(n));}).join(", ")+")."];
+if(L>=3){q.push("Démontrer que la suite (w<sub>n</sub>) définie par "+U("w","n")+" = "+P([a,b,c],"n")+" vérifie "+U("w",0)+" = "+N(c)+" et "+U("w","n+1")+" = "+U("w","n")+" + "+P([2*a,a+b],"n")+".");cc.push(U("w",0)+" = "+N(c)+" et "+U("w","n+1")+" − "+U("w","n")+" = "+N(a)+"(n+1)²"+S(b)+"(n+1) − "+N(a)+"n²"+S(-b)+"n = "+P([2*a,a+b],"n")+". Les deux suites ont même premier terme et même relation : elles sont égales.");}
+if(L>=4){var s=a+b,n0=Math.ceil(-s/(2*a));q.push("Étudier le sens de variation de (v<sub>n</sub>).");cc.push(U("v","n+1")+" − "+U("v","n")+" = "+P([2*a,s],"n")+". "+(s>0?"Pour tout n, c'est > 0 : la suite est strictement croissante.":(s===0?"C'est ≥ 0 pour tout n : la suite est croissante.":"C'est ≥ 0 ⇔ n ≥ "+fr(-s,2*a)+" : la suite est décroissante jusqu'au rang "+n0+", puis croissante.")));}
+return{i:"Soit (v<sub>n</sub>) définie par "+U("v",0)+" = "+N(c)+" et "+U("v","n+1")+" = "+U("v","n")+" + "+P([2*a,a+b],"n")+".",q:q,c:cc};}},
+{n:"Sens de variation d'une suite",lv:[1,2,3,4],f:function(R,L){if(L<=2){var a=R.p([1,2,3]),b=R.i(0,4),c=R.i(-5,5),u=function(n){return a*n*n+b*n+c;};return{i:"Soit (u<sub>n</sub>) définie sur ℕ par "+U("u","n")+" = "+P([a,b,c],"n")+".",q:["Calculer "+U("u",0)+", "+U("u",1)+" et "+U("u",2)+".","Exprimer "+U("u","n+1")+" − "+U("u","n")+" en fonction de n.","En déduire le sens de variation de (u<sub>n</sub>)."],c:[U("u",0)+" = "+N(u(0))+", "+U("u",1)+" = "+N(u(1))+", "+U("u",2)+" = "+N(u(2))+".",U("u","n+1")+" − "+U("u","n")+" = "+N(a)+"(n+1)²"+S(b)+"(n+1)"+S(c)+" − ("+P([a,b,c],"n")+") = "+P([2*a,a+b],"n")+".","Pour tout n ∈ ℕ, "+P([2*a,a+b],"n")+" > 0, donc la suite est strictement croissante."]};}
+var p=R.i(-5,5),q=R.i(-5,5);if(p===q)q=p+R.p([-3,2]);var w=function(n){return(p*n+q)/(n+1);},dd=p-q;
+return{i:"Soit (u<sub>n</sub>) définie sur ℕ par "+U("u","n")+" = "+F(P([p,q],"n"),"n + 1")+".",q:["Calculer "+U("u",0)+", "+U("u",1)+" et "+U("u",2)+".","Montrer que "+U("u","n+1")+" − "+U("u","n")+" = "+F(N(dd),"(n + 1)(n + 2)")+".","En déduire le sens de variation de (u<sub>n</sub>).","Montrer que "+U("u","n")+" = "+N(p)+" + "+F(N(q-p),"n + 1")+"."],
+c:[U("u",0)+" = "+N(w(0))+", "+U("u",1)+" = "+fr(p+q,2)+", "+U("u",2)+" = "+fr(2*p+q,3)+".",U("u","n+1")+" − "+U("u","n")+" = "+F(P([p,p+q],"n"),"n + 2")+" − "+F(P([p,q],"n"),"n + 1")+" = "+F("("+P([p,p+q],"n")+")(n + 1) − ("+P([p,q],"n")+")(n + 2)","(n + 1)(n + 2)")+" = "+F(N(dd),"(n + 1)(n + 2)")+" (les termes en n² et en n s'annulent).","Le dénominateur est positif, donc la différence est du signe de "+N(dd)+" : la suite est strictement "+(dd>0?"croissante.":"décroissante."),N(p)+" + "+F(N(q-p),"n + 1")+" = "+F(N(p)+"(n + 1)"+S(q-p),"n + 1")+" = "+F(P([p,q],"n"),"n + 1")+" = "+U("u","n")+"."]};}},
+{n:"Suite et minimum",lv:[3,4],f:function(R,L){var k=R.i(2,6),c=R.i(-5,10),u=function(n){return n*n-2*k*n+c;};
+return{i:"Soit (u<sub>n</sub>) définie sur ℕ par "+U("u","n")+" = "+P([1,-2*k,c],"n")+".",q:["Calculer "+U("u",0)+", "+U("u",1)+", "+U("u",2)+".","Montrer que "+U("u","n+1")+" − "+U("u","n")+" = "+P([2,1-2*k],"n")+".","Étudier le signe de "+U("u","n+1")+" − "+U("u","n")+" selon les valeurs de n.","En déduire le sens de variation de la suite et son plus petit terme."],
+c:[U("u",0)+" = "+N(u(0))+", "+U("u",1)+" = "+N(u(1))+", "+U("u",2)+" = "+N(u(2))+".","(n+1)² − "+(2*k)+"(n+1)"+S(c)+" − (n²"+S(-2*k)+"n"+S(c)+") = n² + 2n + 1 − "+(2*k)+"n − "+(2*k)+" − n² + "+(2*k)+"n = "+P([2,1-2*k],"n")+".",P([2,1-2*k],"n")+" ≥ 0 ⇔ n ≥ "+fr(2*k-1,2)+" ⇔ n ≥ "+k+" (n entier). La différence est négative pour n ≤ "+(k-1)+".","La suite est décroissante de "+U("u",0)+" à "+U("u",k)+", puis croissante à partir du rang "+k+". Plus petit terme : "+U("u",k)+" = "+N(u(k))+"."]};}},
+{n:"Modélisation par une suite",lv:[1,2,3],f:function(R,L){var t=R.p([10,20]),r=R.p([100,150,200,300]),l=100*r/t,U0=Math.max(100,l+R.p([-500,-400,-300,300,400,500])),q=1-t/100,u=[U0];for(var i=0;i<3;i++)u.push(Math.round((q*u[i]+r)*100)/100);
+var qs=["Justifier que "+U("u","n+1")+" = "+N(q)+U("u","n")+" + "+r+".","Calculer "+U("u",1)+", "+U("u",2)+" et "+U("u",3)+".","Conjecturer le sens de variation de la suite."],cs=["Perdre "+t+" % revient à multiplier par 1 − "+N(t/100)+" = "+N(q)+", puis on ajoute les "+r+" nouveaux adhérents.",U("u",1)+" = "+N(u[1])+", "+U("u",2)+" = "+N(u[2])+", "+U("u",3)+" = "+N(u[3])+".","Les termes semblent "+(U0<l?"augmenter":"diminuer")+" : la suite semble "+(U0<l?"croissante":"décroissante")+"."];
+if(L>=2){qs.push("Montrer que "+U("u","n+1")+" − "+U("u","n")+" = "+N(-t/100)+U("u","n")+" + "+r+", puis déterminer pour quelles valeurs de "+U("u","n")+" cette différence est positive.");cs.push(U("u","n+1")+" − "+U("u","n")+" = "+N(q)+U("u","n")+" + "+r+" − "+U("u","n")+" = "+N(-t/100)+U("u","n")+" + "+r+". C'est positif ⇔ "+U("u","n")+" &lt; "+F(r,N(t/100))+" = "+N(l)+".");}
+return{i:"Un club compte "+U0+" adhérents en 2026. Chaque année, "+t+" % des adhérents partent et "+r+" nouveaux arrivent. On note "+U("u","n")+" le nombre d'adhérents en 2026 + n (u₀ = "+U0+").",q:qs,c:cs};}}
+]},
+{n:"Suites arithmétiques et géométriques",ic:"➗",ct:[0,1,3,2,4],T:[
+{n:"Suite arithmétique",lv:[1,2,3],f:function(R,L){var r=R.n(-6,6),u0=R.i(-10,10),p=R.i(2,5),q=p+R.i(3,8),N2=R.i(10,20),u=function(n){return u0+n*r;},qs=["Déterminer la raison r.","Calculer "+U("u",0)+".","Exprimer "+U("u","n")+" en fonction de n."],cs=["r = "+F(U("u",q)+" − "+U("u",p),q+" − "+p)+" = "+F(N(u(q)-u(p)),q-p)+" = "+N(r)+".",U("u",0)+" = "+U("u",p)+" − "+p+"r = "+N(u(p))+" − "+p+" × "+par(r)+" = "+N(u0)+".",U("u","n")+" = "+U("u",0)+" + nr = "+P([r,u0],"n")+"."];
+if(L>=2){qs.push("Calculer S = "+U("u",0)+" + "+U("u",1)+" + … + "+U("u",N2)+".");cs.push("S = (nombre de termes) × "+F("premier + dernier",2)+" = "+(N2+1)+" × "+F(N(u0)+" + "+par(u(N2)),2)+" = "+N((N2+1)*(u0+u(N2))/2)+".");}
+return{i:"(u<sub>n</sub>) est une suite arithmétique telle que "+U("u",p)+" = "+N(u(p))+" et "+U("u",q)+" = "+N(u(q))+".",q:qs,c:cs};}},
+{n:"Suite géométrique",lv:[1,2,3],f:function(R,L){var u0=R.p([1,2,3,5]),q=R.p([2,3,-2]),N2=R.i(5,8),u=function(n){return u0*Math.pow(q,n);},sum=u0*(1-Math.pow(q,N2+1))/(1-q),intro,qs=[],cs=[];
+if(L<2){intro="(u<sub>n</sub>) est géométrique de premier terme "+U("u",0)+" = "+u0+" et de raison q = "+N(q)+".";}else{intro="(u<sub>n</sub>) est une suite géométrique telle que "+U("u",1)+" = "+N(u(1))+" et "+U("u",4)+" = "+N(u(4))+".";qs.push("Déterminer la raison q et "+U("u",0)+".");cs.push(U("u",4)+" = "+U("u",1)+" × q³, donc q³ = "+F(N(u(4)),N(u(1)))+" = "+N(Math.pow(q,3))+", d'où q = "+N(q)+". Puis "+U("u",0)+" = "+F(U("u",1),"q")+" = "+N(u0)+".");}
+qs.push("Exprimer "+U("u","n")+" en fonction de n, puis calculer "+U("u",8)+".");cs.push(U("u","n")+" = "+U("u",0)+" × qⁿ = "+(u0===1?"":u0+" × ")+par(q)+"<sup>n</sup>. "+U("u",8)+" = "+N(u(8))+".");
+qs.push("Calculer S = "+U("u",0)+" + "+U("u",1)+" + … + "+U("u",N2)+".");cs.push("S = "+U("u",0)+" × "+F("1 − q<sup>"+(N2+1)+"</sup>","1 − q")+" = "+u0+" × "+F("1 − "+par(q)+"<sup>"+(N2+1)+"</sup>","1 − "+par(q))+" = "+N(sum)+".");
+return{i:intro,q:qs,c:cs};}},
+{n:"Nature d'une suite",lv:[2,3],f:function(R,L){var k=R.i(1,5),m=R.n(-4,4),b=R.p([2,3,5]),c=R.i(1,4);
+return{i:"On considère les suites définies sur ℕ par : "+U("u","n")+" = (n + "+k+")² − n², "+U("v","n")+" = "+m+" × "+b+"<sup>n+2</sup> et "+U("w","n")+" = n² + "+c+".",q:["Montrer que (u<sub>n</sub>) est arithmétique ; préciser sa raison et son premier terme.","Montrer que (v<sub>n</sub>) est géométrique ; préciser sa raison et son premier terme.","La suite (w<sub>n</sub>) est-elle arithmétique ? géométrique ?"],
+c:[U("u","n")+" = n² + "+(2*k)+"n + "+(k*k)+" − n² = "+P([2*k,k*k],"n")+". Donc "+U("u","n+1")+" − "+U("u","n")+" = "+(2*k)+" : arithmétique de raison "+(2*k)+", "+U("u",0)+" = "+(k*k)+".",F(U("v","n+1"),U("v","n"))+" = "+F(b+"<sup>n+3</sup>",b+"<sup>n+2</sup>")+" = "+b+" : géométrique de raison "+b+", "+U("v",0)+" = "+m+" × "+(b*b)+" = "+N(m*b*b)+".",U("w",0)+" = "+c+", "+U("w",1)+" = "+(c+1)+", "+U("w",2)+" = "+(c+4)+". Différences : 1 puis 3 ⇒ pas arithmétique. Quotients : "+fr(c+1,c)+" puis "+fr(c+4,c+1)+" ⇒ pas géométrique."]};}},
+{n:"Comparaison de deux offres",lv:[3,4],f:function(R,L){var S0=R.p([1800,1900,2000]),k=R.p([40,50,60]),S1=R.p([1700,1800,1900]),t=R.p([2,3,4]),q=1+t/100,u9=S0+9*k,v9=S1*Math.pow(q,9),sA=10*S0+45*k,sB=S1*(1-Math.pow(q,10))/(1-q);
+return{i:"Une entreprise propose deux contrats. Contrat A : salaire mensuel de "+S0+" € la 1ʳᵉ année, augmenté de "+k+" € chaque année. Contrat B : "+S1+" € la 1ʳᵉ année, augmenté de "+t+" % chaque année. On note "+U("u","n")+" et "+U("v","n")+" les salaires mensuels de l'année n + 1 ("+U("u",0)+" = "+S0+", "+U("v",0)+" = "+S1+").",
+q:["Préciser la nature de chaque suite.","Exprimer "+U("u","n")+" et "+U("v","n")+" en fonction de n.","Calculer les salaires de la 10ᵉ année (arrondis au centime).","Calculer, pour chaque contrat, la somme des salaires mensuels des 10 premières années (u₀ + … + u₉).","Quel contrat est le plus avantageux sur 10 ans ?"],
+c:["(u<sub>n</sub>) arithmétique de raison "+k+" ; (v<sub>n</sub>) géométrique de raison "+N(q)+" (augmenter de "+t+" % = multiplier par "+N(q)+").",U("u","n")+" = "+S0+" + "+k+"n ; "+U("v","n")+" = "+S1+" × "+N(q)+"<sup>n</sup>.",U("u",9)+" = "+N(u9)+" € ; "+U("v",9)+" ≈ "+D(v9,2)+" €.","A : 10 × "+F(S0+" + "+u9,2)+" = "+N(sA)+" €. B : "+S1+" × "+F("1 − "+N(q)+"<sup>10</sup>","1 − "+N(q))+" ≈ "+D(sB,2)+" €.","Le contrat "+(sA>=sB?"A":"B")+" rapporte le plus sur 10 ans."]};}},
+{n:"Suite arithmético-géométrique",lv:[3,4],f:function(R,L){var a=R.p([2,3,0.5]),l=a===0.5?2*R.i(-4,4):R.i(-5,5),b=l*(1-a),u0=l+R.n(-4,4),v0=u0-l,u1=a*u0+b,u2=a*u1+b,inc=(a>1)===(v0>0);
+return{i:"Soit (u<sub>n</sub>) définie par "+U("u",0)+" = "+N(u0)+" et "+U("u","n+1")+" = "+lc([[a,U("u","n")],[b,""]])+". On pose "+U("v","n")+" = "+U("u","n")+S(-l)+".",
+q:["Calculer "+U("u",1)+" et "+U("u",2)+".","Montrer que (v<sub>n</sub>) est géométrique ; préciser sa raison et son premier terme.","Exprimer "+U("v","n")+" puis "+U("u","n")+" en fonction de n.","Déterminer le sens de variation de (u<sub>n</sub>)."],
+c:[U("u",1)+" = "+N(u1)+" ; "+U("u",2)+" = "+N(u2)+".",U("v","n+1")+" = "+U("u","n+1")+S(-l)+" = "+lc([[a,U("u","n")],[b-l,""]])+" = "+N(a)+"("+U("u","n")+S(-l)+") = "+N(a)+U("v","n")+". Raison "+N(a)+", "+U("v",0)+" = "+N(u0)+S(-l)+" = "+N(v0)+".",U("v","n")+" = "+N(v0)+" × "+N(a)+"<sup>n</sup> et "+U("u","n")+" = "+U("v","n")+S(l)+" = "+N(v0)+" × "+N(a)+"<sup>n</sup>"+S(l)+".",N(a)+"<sup>n</sup> est "+(a>1?"croissante":"décroissante")+" (raison "+(a>1?"> 1":"entre 0 et 1")+") ; on la multiplie par "+N(v0)+" "+(v0>0?"(positif)":"(négatif, ce qui inverse le sens)")+". Donc (u<sub>n</sub>) est "+(inc?"croissante.":"décroissante.")]};}}
+]},
+{n:"Dérivation",ic:"📐",ct:[0,1,3,2,4],T:[
+{n:"Nombre dérivé (taux d'accroissement)",lv:[1,2],f:function(R,L){var a=R.n(-3,3),b=R.i(-5,5),c=R.i(-5,5),x0=R.i(-3,3),m=2*a*x0+b,y0=a*x0*x0+b*x0+c,qs=["Calculer f("+N(x0)+").","Montrer que, pour h ≠ 0, "+F("f("+N(x0)+" + h) − f("+N(x0)+")","h")+" = "+P([a,m],"h")+".","En déduire que f est dérivable en "+N(x0)+" et donner f′("+N(x0)+")."],cs=["f("+N(x0)+") = "+N(y0)+".","f("+N(x0)+" + h) = "+N(a)+"("+N(x0)+" + h)²"+S(b)+"("+N(x0)+" + h)"+S(c)+" = "+P([a,m,y0],"h")+". Donc la différence vaut "+P([a,m,0],"h")+" et, en divisant par h : "+P([a,m],"h")+".","Quand h tend vers 0, "+P([a,m],"h")+" tend vers "+N(m)+". Donc f′("+N(x0)+") = "+N(m)+"."];
+if(L>=2){qs.push("Donner une équation de la tangente à C<sub>f</sub> au point d'abscisse "+N(x0)+".");cs.push("y = f′("+N(x0)+")(x − "+par(x0)+") + f("+N(x0)+") ⇔ y = "+P([m,y0-m*x0])+".");}
+return{i:"Soit f définie sur ℝ par f(x) = "+P([a,b,c])+".",q:qs,c:cs};}},
+{n:"Calculs de dérivées",lv:[1,2,3],f:function(R,L){var a=R.n(-4,4),b=R.i(-6,6),c=R.i(-6,6),d=R.i(-6,6),fs=[];fs.push(["f(x) = "+P([a,b,c,d]),"f′(x) = "+P([3*a,2*b,c])+"."]);
+var m=R.n(-5,5),k=R.n(-6,6);if(L<3)fs.push(["g(x) = "+P([m,0])+(k>0?" + ":" − ")+F(Math.abs(k),"x")+" sur ]0 ; +∞[","g′(x) = "+N(m)+(k>0?" − ":" + ")+F(Math.abs(k),"x²")+"."]);
+if(L>=2){var p=R.n(-4,4),q=R.i(-5,5),r=R.n(-3,3),s=R.i(-5,5);if(p*s-q*r===0)s=s+1;var dn=P([r,s]);fs.push(["h(x) = "+F(P([p,q]),dn)+" pour x ≠ "+fr(-s,r),"Forme u/v avec u = "+P([p,q])+", v = "+dn+" : h′(x) = "+F("u′v − uv′","v²")+" = "+F(N(p)+"("+dn+") − "+par(r)+"("+P([p,q])+")","("+dn+")²")+" = "+F(N(p*s-q*r),"("+dn+")²")+"."]);}
+if(L>=3){var e=R.n(-4,4),f2=R.n(-5,5),g=R.i(1,4),h=R.i(-5,5);fs.push(["k(x) = ("+P([e,f2])+")√x sur ]0 ; +∞[","Forme uv : k′(x) = "+N(e)+"√x + ("+P([e,f2])+") × "+F(1,"2√x")+" = "+F(N(2*e)+"x + "+(P([e,f2])),"2√x")+" = "+F(P([3*e,f2]),"2√x")+"."]);fs.push(["l(x) = √("+P([g,h])+")","l′(x) = "+F(N(g),"2√("+P([g,h])+")")+" (forme √(ax + b), de dérivée "+F("a","2√(ax + b)")+")."]);}
+return{i:"Calculer la dérivée de chacune des fonctions suivantes.",q:fs.map(function(x){return x[0];}),c:fs.map(function(x){return x[1];})};}},
+{n:"Équation de tangente",lv:[1,2,3],f:function(R,L){var a=R.n(-3,3),b=R.i(-6,6),c=R.i(-5,5),x0=R.i(-3,3),f=function(x){return a*x*x+b*x+c;},m=2*a*x0+b,qs=["Calculer f′(x).","Calculer f("+N(x0)+") et f′("+N(x0)+").","Déterminer une équation de la tangente T au point d'abscisse "+N(x0)+"."],cs=["f′(x) = "+P([2*a,b])+".","f("+N(x0)+") = "+N(f(x0))+" ; f′("+N(x0)+") = "+N(m)+".","y = f′("+N(x0)+")(x − "+par(x0)+") + f("+N(x0)+") ⇔ y = "+P([m,f(x0)-m*x0])+"."];
+if(L>=3){qs.push("En quel point la tangente à C<sub>f</sub> est-elle horizontale ?");cs.push("f′(x) = 0 ⇔ x = "+fr(-b,2*a)+". Point ("+fr(-b,2*a)+" ; "+fr(4*a*c-b*b,4*a)+").");}
+return{i:"Soit f définie sur ℝ par f(x) = "+P([a,b,c])+" et C<sub>f</sub> sa courbe.",q:qs,c:cs};}},
+{n:"Tangentes de pente donnée",lv:[3,4],f:function(R,L){var s=R.p([1,2]),t=s===1?R.p([2,3]):R.p([1,3]),q=R.i(-4,4),f=function(x){return x*x*x-3*s*s*x+q;},k=3*t*t-3*s*s,p=f(t)-k*t;
+return{i:"Soit f définie sur ℝ par f(x) = "+P([1,0,-3*s*s,q])+".",q:["Calculer f′(x).","Déterminer les points de C<sub>f</sub> où la tangente est horizontale.","Déterminer les abscisses des points où la tangente est parallèle à la droite d'équation y = "+P([k,0])+".","Donner une équation de la tangente au point d'abscisse "+t+"."],
+c:["f′(x) = "+P([3,0,-3*s*s])+" = 3(x − "+s+")(x + "+s+").","f′(x) = 0 ⇔ x = "+s+" ou x = −"+s+". Points ("+s+" ; "+N(f(s))+") et (−"+s+" ; "+N(f(-s))+").","Tangentes parallèles ⇔ même coefficient directeur : f′(x) = "+N(k)+" ⇔ 3x² = "+N(3*t*t)+" ⇔ x² = "+(t*t)+" ⇔ x = "+t+" ou x = −"+t+".","f("+t+") = "+N(f(t))+", f′("+t+") = "+N(k)+". T : y = "+N(k)+"(x − "+t+")"+S(f(t))+" ⇔ y = "+P([k,p])+"."]};}},
+{n:"Tangentes passant par un point",lv:[4],f:function(R,L){var a1=R.i(-4,2),a2=a1+2*R.i(1,3),p=(a1+a2)/2,q=a1*a2;
+return{i:"Soit f(x) = x² et P sa courbe. On considère le point A("+N(p)+" ; "+N(q)+").",q:["Montrer que la tangente à P au point d'abscisse a a pour équation y = 2ax − a².","Montrer que cette tangente passe par A si et seulement si a² − "+N(2*p)+"a"+S(q)+" = 0.","En déduire les équations des tangentes à P passant par A."],
+c:["f′(a) = 2a et f(a) = a² : y = 2a(x − a) + a² = 2ax − a².","A ∈ T ⇔ "+N(q)+" = 2a × "+par(p)+" − a² ⇔ a² − "+N(2*p)+"a"+S(q)+" = 0.","Δ = "+N(4*p*p-4*q)+", d'où a = "+N(a1)+" ou a = "+N(a2)+". Tangentes : y = "+P([2*a1,-a1*a1])+" et y = "+P([2*a2,-a2*a2])+"."]};}}
+]},
+{n:"Variations et extremums",ic:"📊",ct:[2,0,1,3,4],T:[
+{n:"Étude d'une fonction de degré 3",lv:[2,3,4],f:function(R,L){var r1=R.i(-3,1),r2=R.i(r1+1,3),b=-3*(r1+r2),c=6*r1*r2,d=R.i(-5,5),f=function(x){return 2*x*x*x+b*x*x+c*x+d;};
+return{i:"Soit f définie sur ℝ par f(x) = "+P([2,b,c,d])+".",q:["Calculer f′(x).","Vérifier que f′(x) = 6"+X(r1)+X(r2)+".","Étudier le signe de f′(x) et dresser le tableau de variations de f.","Préciser les extremums locaux de f."],
+c:["f′(x) = "+P([6,2*b,c])+".","6"+X(r1)+X(r2)+" = 6(x² "+(r1+r2>=0?"− ":"+ ")+Math.abs(r1+r2)+"x"+S(r1*r2)+") = "+P([6,2*b,c])+". ✓","f′ est un trinôme (a = 6 > 0) de racines "+N(r1)+" et "+N(r2)+" : positif à l'extérieur."+tb([["x","−∞","",N(r1),"",N(r2),"","+∞"],["f′(x)","","+","0","−","0","+",""],["f(x)","","↗",N(f(r1)),"↘",N(f(r2)),"↗",""]]),"Maximum local "+N(f(r1))+" en x = "+N(r1)+" ; minimum local "+N(f(r2))+" en x = "+N(r2)+"."]};}},
+{n:"Optimisation : la boîte",lv:[3,4],f:function(R,L){var c=R.p([12,18,24,30]),h=c/2,m=c/6;
+return{i:"Dans une plaque carrée de "+c+" cm de côté, on découpe aux quatre coins des carrés de côté x cm, puis on plie pour former une boîte sans couvercle. On note V(x) son volume, pour x ∈ ]0 ; "+h+"[.",q:["Montrer que V(x) = x("+c+" − 2x)² = "+P([4,-4*c,c*c,0])+".","Calculer V′(x) et vérifier que V′(x) = (2x − "+c+")(6x − "+c+").","Dresser le tableau de variations de V sur ]0 ; "+h+"[.","Pour quelle valeur de x le volume est-il maximal ? Donner ce volume."],
+c:["La base est un carré de côté "+c+" − 2x et la hauteur vaut x : V(x) = x("+c+" − 2x)² = x("+(c*c)+" − "+(4*c)+"x + 4x²) = "+P([4,-4*c,c*c,0])+".","V′(x) = "+P([12,-8*c,c*c])+" et (2x − "+c+")(6x − "+c+") = 12x² − "+(2*c)+"x − "+(6*c)+"x + "+(c*c)+" = "+P([12,-8*c,c*c])+". ✓","Racines "+m+" et "+h+". Sur ]0 ; "+h+"[, 2x − "+c+" &lt; 0, donc V′ est du signe contraire de 6x − "+c+"."+tb([["x","0","",N(m),"",N(h)],["V′(x)","","+","0","−",""],["V(x)","","↗",N(2*c*c*c/27),"↘",""]]),"Volume maximal pour x = "+m+" cm : V("+m+") = "+N(2*c*c*c/27)+" cm³."]};}},
+{n:"Coût moyen minimal",lv:[2,3],f:function(R,L){var a=R.i(1,5),t=R.i(2,5),b=a*t*t,k=R.i(5,20);
+return{i:"Le coût moyen de fabrication (en €) de x centaines d'objets est C(x) = "+P([a,k])+" + "+F(b,"x")+", pour x ∈ ]0 ; +∞[.",q:["Calculer C′(x).","Montrer que C′(x) = "+F(N(a)+"(x − "+t+")(x + "+t+")","x²")+".","Dresser le tableau de variations de C sur ]0 ; +∞[.","Combien d'objets faut-il fabriquer pour que le coût moyen soit minimal ? Quel est ce coût ?"],
+c:["C′(x) = "+N(a)+" − "+F(b,"x²")+".","C′(x) = "+F(N(a)+"x² − "+b,"x²")+" = "+F(N(a)+"(x² − "+(t*t)+")","x²")+" = "+F(N(a)+"(x − "+t+")(x + "+t+")","x²")+".","Pour x > 0 : x + "+t+" > 0 et x² > 0, donc C′(x) a le signe de x − "+t+"."+tb([["x","0","",N(t),"","+∞"],["C′(x)","","−","0","+",""],["C(x)","","↘",N(2*a*t+k),"↗",""]]),"Coût moyen minimal pour x = "+t+", soit "+(100*t)+" objets : C("+t+") = "+N(2*a*t+k)+" €."]};}},
+{n:"Bénéfice maximal",lv:[2,3,4],f:function(R,L){var r=R.p([3,4,5,6]),K=R.i(Math.ceil(r*r*r/4),Math.floor(r*r*r/2)),M=r+R.i(2,4),B=function(x){return -2*x*x*x+3*r*x*x-K;};
+return{i:"Une entreprise fabrique x centaines d'objets, x ∈ [0 ; "+M+"]. Son bénéfice, en milliers d'euros, est B(x) = "+P([-2,3*r,0,-K])+".",q:["Calculer B′(x) et montrer que B′(x) = 6x("+r+" − x).","Étudier le signe de B′(x) sur [0 ; "+M+"].","Dresser le tableau de variations de B.","Quelle quantité faut-il produire pour un bénéfice maximal ? Quel est ce bénéfice ?"],
+c:["B′(x) = "+P([-6,6*r,0])+" = 6x("+r+" − x).","Sur [0 ; "+M+"], 6x ≥ 0 ; "+r+" − x ≥ 0 ⇔ x ≤ "+r+". Donc B′(x) ≥ 0 sur [0 ; "+r+"] et ≤ 0 sur["+r+" ; "+M+"].",tb([["x","0","",N(r),"",N(M)],["B′(x)","0","+","0","−",""],["B(x)",N(B(0)),"↗",N(B(r)),"↘",N(B(M))]]),"Bénéfice maximal pour "+(100*r)+" objets : B("+r+") = "+N(B(r))+" milliers d'euros."]};}},
+{n:"Démontrer une inégalité",lv:[4],f:function(R,L){var t=R.i(1,3),g=function(x){return x*x*x-3*t*t*x+2*t*t*t;};
+return{i:"Soit g définie sur [0 ; +∞[ par g(x) = "+P([1,0,-3*t*t,2*t*t*t])+".",q:["Calculer g′(x) et étudier son signe sur [0 ; +∞[.","Dresser le tableau de variations de g.","En déduire que, pour tout x ≥ 0, x³ + "+(2*t*t*t)+" ≥ "+(3*t*t)+"x."],
+c:["g′(x) = 3x² − "+(3*t*t)+" = 3(x − "+t+")(x + "+t+"). Pour x ≥ 0, x + "+t+" > 0, donc g′(x) a le signe de x − "+t+".",tb([["x","0","",N(t),"","+∞"],["g′(x)","","−","0","+",""],["g(x)",N(g(0)),"↘","0","↗",""]]),"Le minimum de g sur [0 ; +∞[ est g("+t+") = 0, donc g(x) ≥ 0, c'est-à-dire x³ − "+(3*t*t)+"x + "+(2*t*t*t)+" ≥ 0, d'où x³ + "+(2*t*t*t)+" ≥ "+(3*t*t)+"x."]};}}
+]},
+{n:"Fonction exponentielle",ic:"🚀",ct:[0,1,2,3,4],T:[
+{n:"Propriétés algébriques",lv:[1,2],f:function(R,L){var a=R.n(-4,4),b=R.n(-5,5),c=R.n(-4,4),d=R.n(-5,5);if(a+c===0)c=c+1;var e1=R.n(-4,4),e2=R.n(-4,4);if(e1===e2)e2=e1+1;var f1=R.n(-5,5),k=R.i(2,4),m=R.n(-3,3);if(k===m)m=m+1;
+function E(cs){return "e<sup>"+P(cs)+"</sup>";}var qs=[E([a,b])+" × "+E([c,d]),F(E([e1,0]),E([e2,f1])),"(e<sup>x</sup>)<sup>"+k+"</sup> × "+E([-m,0])],cs=[E([a+c,b+d]),E([e1-e2,-f1]),E([k-m,0])];
+if(L>=2){var p=R.n(-3,3),r=R.n(-3,3),s=R.n(-4,4);qs.push(F(E([p,0])+" × e<sup>"+N(s)+"</sup>",E([r,1])));cs.push(E([p-r,s-1]));}
+return{i:"Écrire chaque expression sous la forme e<sup>…</sup> (x réel).",q:qs,c:cs.map(function(x,i){return qs[i]+" = "+x+" (on utilise e<sup>a</sup>e<sup>b</sup> = e<sup>a+b</sup>, "+F("e<sup>a</sup>","e<sup>b</sup>")+" = e<sup>a−b</sup>, (e<sup>a</sup>)<sup>n</sup> = e<sup>na</sup>).";})};}},
+{n:"Équations et inéquations",lv:[2,3,4],f:function(R,L){var a=R.n(-4,4),b=R.i(-5,5),c=R.n(-4,4),d=R.i(-5,5);if(a===c)c=a+1;var r1=R.i(-4,2),r2=R.i(r1+1,4);if(r1+r2===0)r2=r2+1;
+var qs=["Résoudre e<sup>"+P([a,b])+"</sup> = e<sup>"+P([c,d])+"</sup>.","Résoudre e<sup>"+P([1,0,r1*r2])+"</sup> ≥ e<sup>"+P([r1+r2,0])+"</sup>."],cs=["La fonction exp est strictement croissante : e<sup>A</sup> = e<sup>B</sup> ⇔ A = B. "+P([a,b])+" = "+P([c,d])+" ⇔ "+P([a-c,0])+" = "+N(d-b)+" ⇔ x = "+fr(d-b,a-c)+".","e<sup>A</sup> ≥ e<sup>B</sup> ⇔ A ≥ B : "+P([1,-(r1+r2),r1*r2])+" ≥ 0 ⇔ "+X(r1)+X(r2)+" ≥ 0 (racines "+N(r1)+" et "+N(r2)+", a = 1 > 0). S = ]−∞ ; "+N(r1)+"] ∪ ["+N(r2)+" ; +∞[."];
+if(L>=4){var k=R.i(1,4);qs.push("Résoudre e<sup>2x</sup> + "+k+"e<sup>x</sup> − "+(k+1)+" = 0 (poser X = e<sup>x</sup>).");cs.push("X² + "+k+"X − "+(k+1)+" = 0 ⇔ (X − 1)(X + "+(k+1)+") = 0 ⇔ X = 1 ou X = −"+(k+1)+". Or X = e<sup>x</sup> > 0, donc e<sup>x</sup> = 1 ⇔ x = 0. S = { 0 }.");}
+return{i:"Résoudre dans ℝ :",q:qs,c:cs};}},
+{n:"Étude de (ax + b)eˣ",lv:[2,3,4],f:function(R,L){var a=R.p([1,-1]),b=R.i(-4,4),x0=-(a+b)/a,ex=(a===1?"−":"")+eE(x0);
+return{i:"Soit f définie sur ℝ par f(x) = ("+P([a,b])+")e<sup>x</sup>.",q:["Montrer que f′(x) = ("+P([a,a+b])+")e<sup>x</sup>.","Étudier le signe de f′(x) et dresser le tableau de variations de f.","Préciser l'extremum de f.","Déterminer une équation de la tangente au point d'abscisse 0."],
+c:["Forme uv : u = "+P([a,b])+", u′ = "+N(a)+", v = v′ = e<sup>x</sup>. f′(x) = "+N(a)+"e<sup>x</sup> + ("+P([a,b])+")e<sup>x</sup> = ("+P([a,a+b])+")e<sup>x</sup>.","e<sup>x</sup> > 0, donc f′(x) a le signe de "+P([a,a+b])+", qui s'annule en "+N(x0)+"."+tb([["x","−∞","",N(x0),"","+∞"],["f′(x)","",a>0?"−":"+","0",a>0?"+":"−",""],["f(x)","",a>0?"↘":"↗",ex,a>0?"↗":"↘",""]]),"f admet un "+(a>0?"minimum":"maximum")+" en x = "+N(x0)+" : f("+N(x0)+") = ("+N(a*x0+b)+")"+eE(x0)+" = "+ex+".","f(0) = "+N(b)+", f′(0) = "+N(a+b)+". y = "+P([a+b,b])+"."]};}},
+{n:"Décroissance exponentielle",lv:[1,2,3],f:function(R,L){var k=R.p([0.1,0.2,0.5]),A=R.p([100,200,500,80]),f=function(t){return A*Math.exp(-k*t);},qs=["Calculer f(0) et interpréter.","Calculer f′(t) et en déduire le sens de variation de f.","Calculer f(5) et f(10), arrondis à 0,1."],cs=["f(0) = "+A+" × e⁰ = "+A+" : température initiale de "+A+" °C au-dessus de la pièce.","f′(t) = "+A+" × ("+N(-k)+")e<sup>"+N(-k)+"t</sup> = "+N(-A*k)+"e<sup>"+N(-k)+"t</sup> &lt; 0 : f est strictement décroissante.","f(5) ≈ "+D(f(5),1)+" ; f(10) ≈ "+D(f(10),1)+"."];
+if(L>=2){qs.push("On pose "+U("u","n")+" = f(n). Montrer que (u<sub>n</sub>) est géométrique.");cs.push(F(U("u","n+1"),U("u","n"))+" = "+F("e<sup>"+N(-k)+"(n+1)</sup>","e<sup>"+N(-k)+"n</sup>")+" = e<sup>"+N(-k)+"</sup> : géométrique de raison e<sup>"+N(-k)+"</sup> ≈ "+D(Math.exp(-k),4)+" et de premier terme "+A+".");}
+return{i:"L'écart de température (en °C) entre un plat et la pièce est modélisé par f(t) = "+A+"e<sup>"+N(-k)+"t</sup>, où t est en minutes (t ≥ 0).",q:qs,c:cs};}},
+{n:"Étude de (x + b)e⁻ˣ",lv:[3,4],f:function(R,L){var b=R.i(-3,3),x0=1-b,fx=b===0?"xe<sup>−x</sup>":"("+P([1,b])+")e<sup>−x</sup>";
+return{i:"Soit f définie sur ℝ par f(x) = "+fx+".",q:["Montrer que f′(x) = ("+P([-1,1-b])+")e<sup>−x</sup>.","Dresser le tableau de variations de f.","Étudier le signe de f(x).","Déterminer une équation de la tangente en 0."],
+c:["(e<sup>−x</sup>)′ = −e<sup>−x</sup>. f′(x) = 1 × e<sup>−x</sup> + ("+P([1,b])+")(−e<sup>−x</sup>) = ("+P([-1,1-b])+")e<sup>−x</sup>.","e<sup>−x</sup> > 0 ; "+P([-1,1-b])+" ≥ 0 ⇔ x ≤ "+N(x0)+"."+tb([["x","−∞","",N(x0),"","+∞"],["f′(x)","","+","0","−",""],["f(x)","","↗",eE(-x0),"↘",""]])+"Maximum f("+N(x0)+") = 1 × "+eE(-x0)+" = "+eE(-x0)+".","f(x) a le signe de "+P([1,b])+" : f(x) &lt; 0 sur ]−∞ ; "+N(-b)+"[, f("+N(-b)+") = 0, f(x) > 0 sur ]"+N(-b)+" ; +∞[.","f(0) = "+N(b)+", f′(0) = "+N(1-b)+" : y = "+P([1-b,b])+"."]};}}
+]},
+{n:"Trigonométrie",ic:"🔄",ct:[0,1,2,3,4],T:[
+{n:"Radians et degrés",lv:[1,2,3],f:function(R,L){var D1=[30,45,60,90,120,135,150,210,225,240,270,300,315,330,-45,-120,15,75],a=[],g=0;while(a.length<5&&g<100){var x=R.p(D1);if(a.indexOf(x)<0)a.push(x);g++;}var Rr=R.i(2,9),dg=R.p([60,120,45,150]);
+var qs=["Convertir en radians : "+a.slice(0,3).map(function(d){return d+"°";}).join(" ; ")+".","Convertir en degrés : "+a.slice(3).map(pf).join(" ; ")+"."],cs=["On multiplie par "+F("π",180)+" : "+a.slice(0,3).map(function(d){return d+"° = "+pf(d);}).join(" ; ")+".","On multiplie par "+F(180,"π")+" : "+a.slice(3).map(function(d){return pf(d)+" = "+d+"°";}).join(" ; ")+"."];
+if(L>=2){qs.push("Sur un cercle de rayon "+Rr+" cm, calculer la longueur de l'arc intercepté par un angle de "+pf(dg)+" rad.");cs.push("ℓ = R × θ = "+Rr+" × "+pf(dg)+" = "+pfn(Rr*dg,180)+" ≈ "+D(Rr*dg*Math.PI/180,2)+" cm.");}
+return{i:"Conversions entre degrés et radians.",q:qs,c:cs};}},
+{n:"Mesure principale et valeurs remarquables",lv:[1,2,3],f:function(R,L){var out=[],qs=[],cs=[];for(var j=0;j<2;j++){var d=R.p([3,4,6]),k=R.p([1,-1])*R.i(2*d+1,7*d),deg=180*k/d,p=nm(deg),w=(deg-p)/360;
+qs.push("Déterminer la mesure principale de "+pf(deg)+", puis calculer son cosinus et son sinus.");cs.push(pf(deg)+" = "+pf(p)+(w>0?" + ":" − ")+Math.abs(2*w)+"π. Mesure principale : "+pf(p)+". cos = "+cv(p)+" ; sin = "+sv(p)+".");}
+return{i:"La mesure principale d'un angle est l'unique mesure dans ]−π ; π].",q:qs,c:cs};}},
+{n:"Équations trigonométriques",lv:[2,3,4],f:function(R,L){var a=R.p([30,45,60,120,135,150]),b=R.p([30,45,60,-30,-45,-60]),s2=[b,nm(180-b)].sort(function(x,y){return x-y;});
+var qs=["Résoudre dans ]−π ; π] l'équation cos x = "+cv(a)+".","Résoudre dans ]−π ; π] l'équation sin x = "+sv(b)+"."],cs=["cos x = cos("+pf(a)+") ⇔ x = "+pf(a)+" ou x = "+pf(-a)+" (à 2π près). S = "+setPf([-a,a])+".","sin x = sin("+pf(b)+") ⇔ x = "+pf(b)+" ou x = π − "+(b<0?"("+pf(b)+")":pf(b))+" (à 2π près). Dans ]−π ; π] : S = "+setPf(s2)+"."];
+if(L>=3){var c=R.p([60,90,120]),sol=[];for(var k=-3;k<=3;k++){[c,-c].forEach(function(z){var x=(z+360*k)/2;if(x>-180&&x<=180&&sol.indexOf(x)<0)sol.push(x);});}sol.sort(function(x,y){return x-y;});qs.push("Résoudre dans ]−π ; π] l'équation cos(2x) = "+cv(c)+".");cs.push("2x = "+pf(c)+" + 2kπ ou 2x = "+pf(-c)+" + 2kπ, donc x = "+pf(c/2)+" + kπ ou x = "+pf(-c/2)+" + kπ. Dans ]−π ; π] : S = "+setPf(sol)+".");}
+if(L>=4){var e=R.p([30,45,60]);qs.push("Résoudre dans ]−π ; π] l'inéquation cos x ≥ "+cv(e)+".");cs.push("Sur le cercle, cos x ≥ "+cv(e)+" pour les points à droite de l'abscisse "+cv(e)+" : S = ["+pf(-e)+" ; "+pf(e)+"].");}
+return{i:"Résoudre les équations suivantes (on pourra s'aider du cercle trigonométrique).",q:qs,c:cs};}},
+{n:"Angles associés",lv:[1,2,3],f:function(R,L){var h=F("π",2),I=[["cos(−x)","c",1,"cos x"],["sin(−x)","s",-1,"−sin x"],["cos(π − x)","c",-1,"−cos x"],["sin(π − x)","s",1,"sin x"],["cos(π + x)","c",-1,"−cos x"],["sin(π + x)","s",-1,"−sin x"],["cos("+h+" − x)","s",1,"sin x"],["sin("+h+" − x)","c",1,"cos x"],["cos(x + 2π)","c",1,"cos x"],["sin(x − 2π)","s",1,"sin x"],["cos(3π + x)","c",-1,"−cos x"]],ch=[],g=0;while(ch.length<4&&g<100){var t=R.p(I);if(ch.indexOf(t)<0)ch.push(t);g++;}
+var cc=0,sc=0,ex="",det=[];ch.forEach(function(t,i){var k=R.p([1,-1,2,-2,3]);if(t[1]==="c")cc+=k*t[2];else sc+=k*t[2];var a=Math.abs(k),pre=(i?(k<0?" − ":" + "):(k<0?"−":""))+(a===1?"":a);ex+=pre+t[0];det.push(t[0]+" = "+t[3]);});
+return{i:"Pour tout réel x, on pose A(x) = "+ex+".",q:["Simplifier chacun des termes de A(x).","En déduire une expression simplifiée de A(x)."],c:[det.join(" ; ")+".","A(x) = "+lc([[cc,"cos x"],[sc,"sin x"]])+"."]};}},
+{n:"Utiliser cos² x + sin² x = 1",lv:[3,4],f:function(R,L){var T=R.p([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]),sw=R.f()<0.5,p=sw?T[1]:T[0],q=sw?T[0]:T[1],hh=T[2],h=F("π",2),Q=R.i(0,3),I=[["[0 ; "+h+"]",1,1],["["+h+" ; π]",1,-1],["[−π ; −"+h+"]",-1,-1],["[−"+h+" ; 0]",-1,1]][Q],ss=I[1],cs=I[2];
+var qs=["Calculer cos x.","En déduire cos(π − x) et sin(−x)."],cc=["cos² x = 1 − sin² x = 1 − "+F(p*p,hh*hh)+" = "+F(q*q,hh*hh)+", donc cos x = "+F(q,hh)+" ou cos x = −"+F(q,hh)+". Comme x ∈ "+I[0]+", cos x "+(cs>0?"≥":"≤")+" 0 : cos x = "+fr(cs*q,hh)+".","cos(π − x) = −cos x = "+fr(-cs*q,hh)+" ; sin(−x) = −sin x = "+fr(-ss*p,hh)+"."];
+if(L>=4){qs.push("Calculer B = cos(x + π) + sin(π − x).");cc.push("B = −cos x + sin x = "+fr(-cs*q,hh)+" + "+(ss<0?"("+fr(ss*p,hh)+")":fr(ss*p,hh))+" = "+fr(-cs*q+ss*p,hh)+".");}
+return{i:"Soit x un réel de l'intervalle "+I[0]+" tel que sin x = "+fr(ss*p,hh)+".",q:qs,c:cc};}}
+]},
+{n:"Produit scalaire",ic:"✖️",ct:[0,1,2,3,4],T:[
+{n:"Produit scalaire et coordonnées",lv:[1,2,3],f:function(R,L){var a=R.n(-5,5),b=R.i(-5,5),c,d;if(R.f()<0.35){var t=R.p([1,2,-1]);c=-b*t;d=a*t;}else{c=R.i(-5,5);d=R.n(-5,5);}var dt=a*c+b*d,t2=R.i(1,3);
+var qs=["Calculer u⃗ · v⃗.","Calculer ‖u⃗‖ et ‖v⃗‖.","Les vecteurs u⃗ et v⃗ sont-ils orthogonaux ?"],cs=["u⃗ · v⃗ = xx′ + yy′ = "+N(a)+" × "+par(c)+" + "+par(b)+" × "+par(d)+" = "+N(dt)+".","‖u⃗‖ = √("+(a*a)+" + "+(b*b)+") = "+rt(a*a+b*b)+" ; ‖v⃗‖ = √("+(c*c)+" + "+(d*d)+") = "+rt(c*c+d*d)+".",dt===0?"u⃗ · v⃗ = 0 : ils sont orthogonaux.":"u⃗ · v⃗≠ 0 : ils ne sont pas orthogonaux."];
+if(L>=2){qs.push("Déterminer m pour que w⃗(m ; "+N(t2*a)+") soit orthogonal à u⃗.");cs.push("u⃗ · w⃗ = "+N(a)+"m"+S(b*t2*a)+" = 0 ⇔ m = "+N(-b*t2)+".");}
+if(L>=3&&dt!==0&&c*c+d*d>0){qs.push("Déterminer une mesure de l'angle (u⃗, v⃗) en degrés, arrondie à 0,1.");cs.push("cos θ = "+F("u⃗ · v⃗","‖u⃗‖ × ‖v⃗‖")+" = "+F(N(dt),"√"+(a*a+b*b)+" × √"+(c*c+d*d))+", d'où θ ≈ "+D(Math.acos(dt/Math.sqrt((a*a+b*b)*(c*c+d*d)))*180/Math.PI,1)+"°.");}
+return{i:"Dans un repère orthonormé, u⃗("+N(a)+" ; "+N(b)+") et v⃗("+N(c)+" ; "+N(d)+").",q:qs,c:cs};}},
+{n:"Normes et angle",lv:[1,2,3],f:function(R,L){var a=R.i(2,8),b=R.i(2,8),th=R.p([60,120,90]),dot2=th===60?a*b:(th===120?-a*b:0),s1=a*a+b*b+dot2,s2=a*a+b*b-dot2;
+var qs=["Calculer u⃗ · v⃗.","Calculer ‖u⃗ + v⃗‖.","Calculer ‖u⃗ − v⃗‖."],cs=["u⃗ · v⃗ = ‖u⃗‖ × ‖v⃗‖ × cos("+pf(th)+") = "+a+" × "+b+" × "+cv(th)+" = "+fr(dot2,2)+".","‖u⃗ + v⃗‖² = ‖u⃗‖² + 2u⃗ · v⃗ + ‖v⃗‖² = "+(a*a)+" + "+N(dot2)+" + "+(b*b)+" = "+N(s1)+", donc ‖u⃗ + v⃗‖ = "+rt(s1)+".","‖u⃗ − v⃗‖² = ‖u⃗‖² − 2u⃗ · v⃗ + ‖v⃗‖² = "+N(s2)+", donc ‖u⃗ − v⃗‖ = "+rt(s2)+"."];
+if(L>=3){var c=R.i(2,6),kk=R.p([60,120]);qs.push("Un vecteur w⃗ vérifie ‖w⃗‖ = "+c+" et u⃗ · w⃗ = "+fr(kk===60?a*c:-a*c,2)+". Déterminer l'angle (u⃗, w⃗).");cs.push("cos θ = "+F("u⃗ · w⃗","‖u⃗‖ × ‖w⃗‖")+" = "+fr(kk===60?1:-1,2)+", donc θ = "+pf(kk)+" (soit "+kk+"°).");}
+return{i:"u⃗ et v⃗ sont deux vecteurs tels que ‖u⃗‖ = "+a+", ‖v⃗‖ = "+b+" et (u⃗, v⃗) = "+pf(th)+".",q:qs,c:cs};}},
+{n:"Formule d'Al-Kashi",lv:[2,3,4],f:function(R,L){var b=R.i(2,9),c=R.i(2,9),A=R.p([60,120]),a2=b*b+c*c+(A===60?-b*c:b*c),b2=R.i(2,8),c2=R.i(2,8),A2=R.p([60,120]),d2=b2*b2+c2*c2+(A2===60?-b2*c2:b2*c2),g=gcd(b*c,4);
+var qs=["Dans le triangle ABC : AB = "+c+", AC = "+b+" et l'angle BAC mesure "+A+"°. Calculer BC.","Dans le triangle EFG : EF = "+c2+", EG = "+b2+" et FG = "+rt(d2)+". Déterminer l'angle FEG."],cs=["BC² = AB² + AC² − 2 × AB × AC × cos A = "+(c*c)+" + "+(b*b)+" − 2 × "+c+" × "+b+" × "+cv(A)+" = "+N(a2)+", donc BC = "+rt(a2)+".","cos E = "+F("EF² + EG² − FG²","2 × EF × EG")+" = "+F((c2*c2)+" + "+(b2*b2)+" − "+d2,2*c2*b2)+" = "+fr(c2*c2+b2*b2-d2,2*b2*c2)+", donc FEG = "+A2+"°."];
+if(L>=3){var nu=b*c/g,de=4/g;qs.push("Calculer l'aire du triangle ABC.");cs.push("Aire = "+F(1,2)+" × AB × AC × sin A = "+F(1,2)+" × "+c+" × "+b+" × "+F("√3",2)+" = "+(de===1?(nu===1?"":nu)+"√3":F((nu===1?"":nu)+"√3",de))+".");}
+return{i:"Formule d'Al-Kashi : BC² = AB² + AC² − 2 × AB × AC × cos(BAC).",q:qs,c:cs};}},
+{n:"Produit scalaire dans un carré",lv:[2,3],f:function(R,L){var a=R.p([4,6,8,10]),h=a/2;
+return{i:"ABCD est un carré de côté "+a+". I est le milieu de [CD] et J le milieu de [BC]. On utilise le repère A(0 ; 0), B("+a+" ; 0), D(0 ; "+a+").",q:["Calculer AB⃗ · AC⃗.","Calculer AB⃗ · AI⃗.","Donner les coordonnées de AI⃗ et DJ⃗.","Montrer que les droites (AI) et (DJ) sont perpendiculaires."],
+c:["Le projeté de C sur (AB) est B : AB⃗ · AC⃗ = AB² = "+(a*a)+".","Le projeté de I sur (AB) est le milieu de [AB] : AB⃗ · AI⃗ = "+a+" × "+h+" = "+(a*h)+".","I("+h+" ; "+a+") et J("+a+" ; "+h+") : AI⃗("+h+" ; "+a+") et DJ⃗("+a+" ; "+(h-a)+").","AI⃗ · DJ⃗ = "+h+" × "+a+" + "+a+" × ("+(h-a)+") = "+(h*a)+" − "+(h*a)+" = 0, donc (AI) ⊥ (DJ)."]};}},
+{n:"Ensemble de points",lv:[3,4],f:function(R,L){var s=R.i(2,4),r=R.i(s+1,s+4),k=r*r-s*s,qs=["Montrer que, pour tout point M, MA⃗ · MB⃗ = MI² − "+(s*s)+".","Déterminer l'ensemble des points M tels que MA⃗ · MB⃗ = "+k+"."],cs=["MA⃗ · MB⃗ = (MI⃗ + IA⃗) · (MI⃗ + IB⃗) = MI² + MI⃗ · (IA⃗ + IB⃗) + IA⃗ · IB⃗. Or IA⃗ + IB⃗ = 0⃗ et IA⃗ · IB⃗ = −IA² = −"+(s*s)+". Donc MA⃗ · MB⃗ = MI² − "+(s*s)+".","MI² − "+(s*s)+" = "+k+" ⇔ MI² = "+(r*r)+" ⇔ MI = "+r+" : c'est le cercle de centre I et de rayon "+r+"."];
+if(L>=4){var k2=-s*s-R.i(1,5);qs.push("Même question avec MA⃗ · MB⃗ = "+k2+", puis avec MA⃗ · MB⃗ = −"+(s*s)+".");cs.push("MI² = "+(k2+s*s)+" &lt; 0 : impossible, l'ensemble est vide. Avec −"+(s*s)+" : MI² = 0, l'ensemble est réduit au point I.");}
+return{i:"A et B sont deux points tels que AB = "+(2*s)+". I est le milieu de [AB].",q:qs,c:cs};}}
+]},
+{n:"Géométrie repérée",ic:"📍",ct:[0,1,2,3,4],T:[
+{n:"Droite et vecteur normal",lv:[1,2,3],f:function(R,L){var x0=R.i(-5,5),y0=R.i(-5,5),a=R.n(-4,4),b=R.i(-4,4),c=-(a*x0+b*y0),t=R.p([1,2,-1]),on=R.f()<0.5,xb=x0-b*t+(on?0:1),yb=y0+a*t,xc=R.i(-4,4),yc=R.i(-4,4),c2=b*xc-a*yc,eq=lc([[a,"x"],[b,"y"],[c,""]])+" = 0",vb=a*xb+b*yb+c;
+var qs=["Déterminer une équation cartésienne de la droite d passant par A("+N(x0)+" ; "+N(y0)+") et de vecteur normal n⃗("+N(a)+" ; "+N(b)+").","Le point B("+N(xb)+" ; "+N(yb)+") appartient-il à d ?"],cs=["d : "+N(a)+"x + "+par(b)+"y + c = 0. A ∈ d : "+N(a)+" × "+par(x0)+" + "+par(b)+" × "+par(y0)+" + c = 0, d'où c = "+N(c)+". d : "+eq+".","On remplace : "+N(a*xb)+S(b*yb)+S(c)+" = "+N(vb)+(vb===0?" : B ∈ d.":" ≠ 0 : B ∉ d.")];
+if(L>=2){qs.push("Déterminer une équation de la droite d′ perpendiculaire à d passant par C("+N(xc)+" ; "+N(yc)+").");cs.push("Un vecteur directeur de d, (−b ; a) = ("+N(-b)+" ; "+N(a)+"), est normal à d′ : d′ : "+lc([[-b,"x"],[a,"y"],[c2,""]])+" = 0.");}
+if(L>=3){var det=a*a+b*b,xi=(-c*a-(-c2)*b)/det,yi=(a*(-c2)-(-b)*(-c))/det;qs.push("Déterminer les coordonnées du point d'intersection de d et d′.");cs.push("On résout le système formé par les deux équations : on obtient x = "+fr(-c*a+c2*b,det)+" et y = "+fr(-a*c2-b*c,det)+".");}
+return{i:"Le plan est muni d'un repère orthonormé.",q:qs,c:cs};}},
+{n:"Équation de cercle",lv:[1,2,3],f:function(R,L){var a=R.i(-4,4),b=R.i(-4,4),k=R.p([1,2]),r=5*k,V=R.p([[3,4],[4,-3],[-3,4],[0,5],[-4,-3]]),on=R.f()<0.5,xp=a+V[0]*k,yp=b+V[1]*k+(on?0:1),dd=(xp-a)*(xp-a)+(yp-b)*(yp-b);
+var qs=["Déterminer une équation du cercle 𝒞 de centre Ω("+N(a)+" ; "+N(b)+") et de rayon "+r+".","Le point P("+N(xp)+" ; "+N(yp)+") appartient-il à 𝒞 ?"],cs=["𝒞 : "+X(a)+"² + "+X(b,"y")+"² = "+(r*r)+".",X(a)+"² + "+X(b,"y")+"² en P : "+N((xp-a)*(xp-a))+" + "+N((yp-b)*(yp-b))+" = "+dd+(dd===r*r?" = "+(r*r)+" : P ∈ 𝒞.":" ≠ "+(r*r)+" : P ∉ 𝒞.")];
+if(L>=2){var a2=R.i(-4,4),b2=R.i(-4,4),r2=R.i(1,6),p=-2*a2,q=-2*b2,s=a2*a2+b2*b2-r2*r2;qs.push("Montrer que l'ensemble des points M(x ; y) tels que "+lc([[1,"x<sup>2</sup>"],[1,"y<sup>2</sup>"],[p,"x"],[q,"y"],[s,""]])+" = 0 est un cercle ; préciser son centre et son rayon.");cs.push("On complète les carrés : "+X(a2)+"² − "+(a2*a2)+" + "+X(b2,"y")+"² − "+(b2*b2)+S(s)+" = 0 ⇔ "+X(a2)+"² + "+X(b2,"y")+"² = "+(r2*r2)+". Cercle de centre ("+N(a2)+" ; "+N(b2)+") et de rayon "+r2+".");}
+return{i:"Le plan est muni d'un repère orthonormé.",q:qs,c:cs};}},
+{n:"Médiatrice, hauteurs, orthocentre",lv:[2,3,4],f:function(R,L){var xa,ya,xb,yb,xc,yc,g=0;do{xa=R.i(-4,4);ya=R.i(-4,4);xb=xa+2*R.i(-3,3);yb=ya+2*R.i(-3,3);xc=R.i(-5,5);yc=R.i(-5,5);g++;}while(((xb-xa)*(yc-ya)-(yb-ya)*(xc-xa)===0)&&g<200);if(g>=200){xa=0;ya=0;xb=4;yb=0;xc=1;yc=3;}
+var u=xb-xa,v=yb-ya,mx=(xa+xb)/2,my=(ya+yb)/2,c1=-(u*mx+v*my),c2=-(u*xc+v*yc),u3=xc-xb,v3=yc-yb,c3=-(u3*xa+v3*ya),det=u*v3-u3*v;
+var qs=["Déterminer une équation de la médiatrice de [AB].","Déterminer une équation de la hauteur issue de C."],cs=["Elle passe par le milieu("+N(mx)+" ; "+N(my)+") de [AB] et a pour vecteur normal AB⃗("+N(u)+" ; "+N(v)+") : "+lc([[u,"x"],[v,"y"],[c1,""]])+" = 0.","Elle passe par C et a pour vecteur normal AB⃗ : "+lc([[u,"x"],[v,"y"],[c2,""]])+" = 0."];
+if(L>=3){qs.push("Déterminer une équation de la hauteur issue de A.");cs.push("Vecteur normal BC⃗("+N(u3)+" ; "+N(v3)+"), passe par A : "+lc([[u3,"x"],[v3,"y"],[c3,""]])+" = 0.");}
+if(L>=4){qs.push("En déduire les coordonnées de l'orthocentre H du triangle ABC.");cs.push("H est l'intersection des deux hauteurs. En résolvant le système : H("+fr(-c2*v3+c3*v,det)+" ; "+fr(-u*c3+u3*c2,det)+").");}
+return{i:"Dans un repère orthonormé : A("+N(xa)+" ; "+N(ya)+"), B("+N(xb)+" ; "+N(yb)+"), C("+N(xc)+" ; "+N(yc)+").",q:qs,c:cs};}},
+{n:"Parabole et droite",lv:[2,3],f:function(R,L){var m=R.i(-3,3),p=R.i(-4,4),r1=R.i(-4,2),r2=R.i(r1+1,4),b=m-(r1+r2),c=p+r1*r2,qs=["Déterminer les coordonnées des points d'intersection de 𝒫 et d."],cs=["On résout "+P([1,b,c])+" = "+P([m,p])+" ⇔ "+P([1,-(r1+r2),r1*r2])+" = 0. Δ = "+N((r2-r1)*(r2-r1))+", x = "+N(r1)+" ou x = "+N(r2)+". Points ("+N(r1)+" ; "+N(m*r1+p)+") et ("+N(r2)+" ; "+N(m*r2+p)+")."];
+qs.push("Étudier la position relative de 𝒫 et d.");cs.push("(x² "+(b>=0?"+ ":"− ")+Math.abs(b)+"x"+S(c)+") − ("+P([m,p])+") = "+X(r1)+X(r2)+" : négatif entre les racines. 𝒫 est en dessous de d sur ]"+N(r1)+" ; "+N(r2)+"[, au-dessus ailleurs.");
+if(L>=3){qs.push("Déterminer les coordonnées du sommet de 𝒫.");cs.push("α = "+F("−b",2)+" = "+fr(-b,2)+" ; β = f(α) = "+fr(4*c-b*b,4)+". Sommet S("+fr(-b,2)+" ; "+fr(4*c-b*b,4)+").");}
+return{i:"On considère la parabole 𝒫 : y = "+P([1,b,c])+" et la droite d : y = "+P([m,p])+".",q:qs,c:cs};}},
+{n:"Cercle, axe et tangente",lv:[3,4],f:function(R,L){var a=R.i(-3,3),bb=R.p([3,-3,4,-4]),w=Math.sqrt(25-bb*bb),V=R.p([[3,4],[-4,3],[0,-5],[4,-3],[-3,-4],[5,0]]),u=V[0],v=V[1],xa=a+u,ya=bb+v,cc=-(u*xa+v*ya);
+var qs=["Écrire une équation du cercle 𝒞 de centre Ω("+N(a)+" ; "+N(bb)+") et de rayon 5.","Déterminer les points d'intersection de 𝒞 avec l'axe des abscisses.","Vérifier que A("+N(xa)+" ; "+N(ya)+") appartient à 𝒞, puis déterminer une équation de la tangente à 𝒞 en A."],cs=["𝒞 : "+X(a)+"² + "+X(bb,"y")+"² = 25.","y = 0 : "+X(a)+"² + "+(bb*bb)+" = 25 ⇔ "+X(a)+"² = "+(w*w)+" ⇔ x = "+N(a-w)+" ou x = "+N(a+w)+". Points ("+N(a-w)+" ; 0) et ("+N(a+w)+" ; 0).","ΩA² = "+(u*u)+" + "+(v*v)+" = 25 ✓. La tangente en A est perpendiculaire à (ΩA) : vecteur normal ΩA⃗("+N(u)+" ; "+N(v)+"). Équation : "+lc([[u,"x"],[v,"y"],[cc,""]])+" = 0."];
+if(L>=4){qs.push("Cette tangente coupe-t-elle l'axe des abscisses ? Si oui, en quel point ?");cs.push(u===0?"La tangente a pour équation y = "+N(ya)+" : elle est parallèle à l'axe des abscisses"+(ya===0?" (et confondue avec lui).":", donc ne le coupe pas."):"y = 0 ⇒ "+N(u)+"x = "+N(-cc)+" ⇒ x = "+fr(-cc,u)+". Point ("+fr(-cc,u)+" ; 0).");}
+return{i:"Le plan est muni d'un repère orthonormé.",q:qs,c:cs};}}
+]},
+{n:"Probabilités conditionnelles",ic:"🎲",ct:[1,0,3,2,4],T:[
+{n:"Arbre pondéré",lv:[1,2,3],f:function(R,L){var p=R.p([20,30,40,60,70]),q=R.p([10,15,25,35,45,60,75,80]),s=R.p([20,30,40,50,65,85]),C=R.p([["I","S","Dans un lycée, "+p+" % des élèves sont internes (I). Parmi les internes, "+q+" % pratiquent un sport (S) ; parmi les externes, "+s+" % pratiquent un sport."],["M","D","Une usine a deux machines. La machine M fabrique "+p+" % des pièces, l'autre le reste. "+q+" % des pièces de M sont défectueuses (D), contre "+s+" % pour l'autre machine."]]),A=C[0],B=C[1],ab=p*q,pb=p*q+(100-p)*s;
+var qs=["Représenter la situation par un arbre pondéré.","Calculer P("+A+" ∩ "+B+").","Calculer P("+B+").","Calculer P<sub>"+B+"</sub>("+A+"), arrondie à 10⁻³."],cs=[tree(A,B,[N(p/100),N((100-p)/100),N(q/100),N((100-q)/100),N(s/100),N((100-s)/100)]),"P("+A+" ∩ "+B+") = P("+A+") × P<sub>"+A+"</sub>("+B+") = "+N(p/100)+" × "+N(q/100)+" = "+N(ab/10000)+".","Probabilités totales : P("+B+") = P("+A+" ∩ "+B+") + P("+bar(A)+" ∩ "+B+") = "+N(ab/10000)+" + "+N((100-p)/100)+" × "+N(s/100)+" = "+N(pb/10000)+".","P<sub>"+B+"</sub>("+A+") = "+F("P("+A+" ∩ "+B+")","P("+B+")")+" = "+F(N(ab/10000),N(pb/10000))+" ≈ "+D(ab/pb,3)+"."];
+if(L>=3){qs.push("Calculer P("+bar(A)+" ∩ "+bar(B)+").");cs.push(N((100-p)/100)+" × "+N((100-s)/100)+" = "+N((100-p)*(100-s)/10000)+".");}
+return{i:C[2]+" On choisit un individu au hasard.",q:qs,c:cs};}},
+{n:"Tableau croisé d'effectifs",lv:[1,2],f:function(R,L){var a=R.i(10,60),b=R.i(10,60),c=R.i(10,60),d=R.i(10,60),Nt=a+b+c+d,show=L>=2?"…":d;
+var tab=tb([["","Musique (M)","Pas de musique","Total"],["Fille (F)",a,b,a+b],["Garçon",c,show,c+d],["Total",a+c,b+d,Nt]]),qs=[],cs=[];
+if(L>=2){qs.push("Compléter la case manquante.");cs.push("Case manquante : "+(c+d)+" − "+c+" = "+d+".");}
+qs.push("Calculer P(F) et P(F ∩ M).");cs.push("P(F) = "+F(a+b,Nt)+" = "+fr(a+b,Nt)+" ; P(F ∩ M) = "+F(a,Nt)+" = "+fr(a,Nt)+".");
+qs.push("Calculer P<sub>F</sub>(M).");cs.push("P<sub>F</sub>(M) = "+F(a,a+b)+" = "+fr(a,a+b)+" (on se restreint aux filles).");
+qs.push("Calculer P<sub>M</sub>(F).");cs.push("P<sub>M</sub>(F) = "+F(a,a+c)+" = "+fr(a,a+c)+".");
+if(L>=2){qs.push("Calculer P(F ∪ M).");cs.push("P(F ∪ M) = P(F) + P(M) − P(F ∩ M) = "+F(a+b+c,Nt)+" = "+fr(a+b+c,Nt)+".");}
+return{i:"On interroge "+Nt+" élèves sur la pratique de la musique."+tab+"On choisit un élève au hasard.",q:qs,c:cs};}},
+{n:"Indépendance de deux événements",lv:[2,3],f:function(R,L){var i=R.i(2,8),j=R.i(2,8),pA=10*i,pB=10*j,ind=R.f()<0.5,it=i*j;if(!ind){it=i*j+R.p([2,4,5]);if(it>Math.min(pA,pB)||pA+pB-it>100){it=i*j;ind=true;}}
+var qs=["A et B sont-ils indépendants ?","Calculer P(A ∪ B).","Calculer P<sub>A</sub>(B)."],cs=["P(A) × P(B) = "+N(pA/100)+" × "+N(pB/100)+" = "+N(i*j/100)+(ind?" = P(A ∩ B) : A et B sont indépendants.":" ≠ P(A ∩ B) = "+N(it/100)+" : A et B ne sont pas indépendants."),"P(A ∪ B) = "+N(pA/100)+" + "+N(pB/100)+" − "+N(it/100)+" = "+N((pA+pB-it)/100)+".","P<sub>A</sub>(B) = "+F(N(it/100),N(pA/100))+" = "+fr(it,pA)+(ind?" = P(B) (cohérent avec l'indépendance).":".")];
+if(L>=3){qs.push("Calculer P("+bar("A")+" ∩ B).");cs.push("P("+bar("A")+" ∩ B) = P(B) − P(A ∩ B) = "+N(pB/100)+" − "+N(it/100)+" = "+N((pB-it)/100)+".");}
+return{i:"A et B sont deux événements tels que P(A) = "+N(pA/100)+", P(B) = "+N(pB/100)+" et P(A ∩ B) = "+N(it/100)+".",q:qs,c:cs};}},
+{n:"Test de dépistage",lv:[3,4],f:function(R,L){var m=R.p([1,2,4,5]),se=R.p([90,95,98,99]),f=R.p([2,3,5,10]),mt=m*se,pt_=m*se+(100-m)*f;
+var qs=["Construire un arbre pondéré.","Calculer la probabilité qu'une personne soit malade et ait un test positif.","Calculer P(T).","Une personne a un test positif. Quelle est la probabilité qu'elle soit malade ? (arrondir à 10⁻³)"],cs=[tree("M","T",[N(m/100),N((100-m)/100),N(se/100),N((100-se)/100),N(f/100),N((100-f)/100)]),"P(M ∩ T) = "+N(m/100)+" × "+N(se/100)+" = "+N(mt/10000)+".","P(T) = "+N(mt/10000)+" + "+N((100-m)/100)+" × "+N(f/100)+" = "+N(pt_/10000)+".","P<sub>T</sub>(M) = "+F(N(mt/10000),N(pt_/10000))+" ≈ "+D(mt/pt_,3)+". Seulement environ "+D(100*mt/pt_,1)+" % des personnes positives sont malades : un test positif doit être confirmé."];
+if(L>=4){var nn=(100-m)*(100-f),dn=nn+m*(100-se);qs.push("Calculer P<sub>"+bar("T")+"</sub>("+bar("M")+"), arrondie à 10⁻⁴, et interpréter.");cs.push("P("+bar("T")+") = "+N(dn/10000)+"; P<sub>"+bar("T")+"</sub>("+bar("M")+") = "+F(N(nn/10000),N(dn/10000))+" ≈ "+D(nn/dn,4)+" : un test négatif est très fiable.");}
+return{i:"Une maladie touche "+m+" % d'une population. Un test est positif chez "+se+" % des malades et chez "+f+" % des non-malades. On note M « malade » et T « test positif ».",q:qs,c:cs};}},
+{n:"Tirages sans remise",lv:[2,3,4],f:function(R,L){var r=R.i(3,7),b=R.i(3,7),n=r+b,dd=n*(n-1);
+var qs=["Calculer la probabilité d'obtenir deux boules rouges.","Calculer la probabilité d'obtenir deux boules de la même couleur.","Calculer la probabilité que la 2ᵉ boule soit rouge.","Sachant que la 2ᵉ boule est rouge, quelle est la probabilité que la 1ʳᵉ soit rouge ?"],cs=["P(R₁ ∩ R₂) = "+F(r,n)+" × "+F(r-1,n-1)+" = "+fr(r*(r-1),dd)+".","P = "+F(r*(r-1),dd)+" + "+F(b*(b-1),dd)+" = "+fr(r*(r-1)+b*(b-1),dd)+".","P(R₂) = "+F(r,n)+" × "+F(r-1,n-1)+" + "+F(b,n)+" × "+F(r,n-1)+" = "+fr(r*(r-1)+b*r,dd)+" = "+fr(r,n)+".","P<sub>R₂</sub>(R₁) = "+F("P(R₁ ∩ R₂)","P(R₂)")+" = "+fr(r-1,n-1)+"."];
+return{i:"Une urne contient "+r+" boules rouges et "+b+" boules bleues. On tire successivement et sans remise deux boules.",q:qs,c:cs};}}
+]},
+{n:"Variables aléatoires",ic:"🎯",ct:[3,0,4,1,2],T:[
+{n:"Loi, espérance et variance",lv:[1,2,3],f:function(R,L){var xs=[],g=0;while(xs.length<4&&g<200){var v=R.i(-10,20);if(xs.indexOf(v)<0)xs.push(v);g++;}xs.sort(function(a,b){return a-b;});var ps,s;do{ps=[R.p([5,10,15,20,25,30,35]),R.p([5,10,15,20,25,30,35]),R.p([5,10,15,20,25,30,35])];s=ps[0]+ps[1]+ps[2];}while(s>95);ps.push(100-s);var mi=R.i(0,3);
+var E1=0,E2=0;for(var i=0;i<4;i++){E1+=xs[i]*ps[i];E2+=xs[i]*xs[i]*ps[i];}var E=E1/100,V=E2/100-E*E;var shown=ps.map(function(p,i){return i===mi?"p":N(p/100);});
+var qs=["Déterminer p.","Calculer E(X)."],cs=["La somme des probabilités vaut 1 : p = 1 − ("+ps.filter(function(x,i){return i!==mi;}).map(function(x){return N(x/100);}).join(" + ")+") = "+N(ps[mi]/100)+".","E(X) = "+xs.map(function(x,i){return par(x)+" × "+N(ps[i]/100);}).join(" + ")+" = "+N(E)+"."];
+if(L>=2){qs.push("Calculer V(X) et σ(X) (arrondi à 0,01).");cs.push("V(X) = E(X²) − E(X)² = "+N(E2/100)+" − "+par(E)+"² = "+N(V)+" ; σ(X) = √V(X) ≈ "+D(Math.sqrt(V),2)+".");}
+if(L>=3){var pp=0;for(var j=0;j<4;j++)if(xs[j]>=0)pp+=ps[j];qs.push("Calculer P(X ≥ 0).");cs.push("P(X ≥ 0) = "+N(pp/100)+".");}
+return{i:"Une variable aléatoire X a la loi suivante :"+tb([["xᵢ"].concat(xs.map(N)),["P(X = xᵢ)"].concat(shown)]),q:qs,c:cs};}},
+{n:"Jeu équitable ?",lv:[1,2,3],f:function(R,L){var b=R.i(1,5),k=R.i(2,4),a=6*k-2*b,m=R.i(1,k+2);if(m===k)m=k+1;var E=k-m;
+var qs=["Donner la loi de probabilité du gain algébrique X (gain − mise).","Calculer E(X). Le jeu est-il favorable au joueur ?","Quelle mise rendrait le jeu équitable ?"],cs=[tb([["xᵢ",N(-m),N(b-m),N(a-m)],["P(X = xᵢ)",F(1,2),F(1,3),F(1,6)]]),"E(X) = "+par(-m)+" × "+F(1,2)+" + "+par(b-m)+" × "+F(1,3)+" + "+par(a-m)+" × "+F(1,6)+" = "+N(E)+". "+(E>0?"E(X) > 0 : favorable au joueur.":"E(X) &lt; 0 : défavorable au joueur."),"Avec une mise x : E = "+F(a+" + 2 × "+b,6)+" − x = "+k+" − x = 0 ⇔ x = "+k+" €."];
+if(L>=3){var e2=((a-m)*(a-m)+2*(b-m)*(b-m)+3*m*m);qs.push("Calculer V(X).");cs.push("E(X²) = "+fr(e2,6)+", V(X) = E(X²) − E(X)² = "+fr(e2-6*E*E,6)+".");}
+return{i:"Un joueur mise "+m+" € puis lance un dé équilibré. S'il obtient 6, il reçoit "+a+" € ; s'il obtient 4 ou 5, il reçoit "+b+" € ; sinon il ne reçoit rien.",q:qs,c:cs};}},
+{n:"Pièce truquée lancée deux fois",lv:[2,3],f:function(R,L){var k=R.p([3,4,6,7]),p0=(10-k)*(10-k),p1=2*k*(10-k),p2=k*k;
+var qs=["Construire un arbre et donner la loi de X.","Calculer E(X).","Calculer V(X)."],cs=[tree("P","P",[N(k/10),N((10-k)/10),N(k/10),N((10-k)/10),N(k/10),N((10-k)/10)])+tb([["k","0","1","2"],["P(X = k)",N(p0/100),N(p1/100),N(p2/100)]]),"E(X) = 0 × "+N(p0/100)+" + 1 × "+N(p1/100)+" + 2 × "+N(p2/100)+" = "+N(2*k/10)+".","E(X²) = "+N(p1/100)+" + 4 × "+N(p2/100)+" = "+N((p1+4*p2)/100)+" ; V(X) = "+N((p1+4*p2)/100)+" − "+N(2*k/10)+"² = "+N(2*k*(10-k)/100)+"."];
+return{i:"Une pièce truquée tombe sur Pile (P) avec la probabilité "+N(k/10)+". On la lance deux fois (lancers indépendants). X est le nombre de Pile obtenus.",q:qs,c:cs};}},
+{n:"Transformation affine",lv:[1,2],f:function(R,L){var e=R.i(5,20),v=R.i(2,12),a=R.p([20,30,50]),b=R.p([500,800,1200]);
+return{i:"Un vendeur vend X objets par jour, avec E(X) = "+e+" et V(X) = "+v+". Sa rémunération journalière (en €) est Y = "+a+"X + "+b+".",q:["Calculer E(Y) et interpréter.","Calculer V(Y).","Calculer σ(Y), arrondi à 0,01."],c:["E(Y) = "+a+"E(X) + "+b+" = "+(a*e+b)+" € : rémunération moyenne par jour.","V(Y) = "+a+"² × V(X) = "+(a*a*v)+".","σ(Y) = "+a+" × √"+v+" ≈ "+D(a*Math.sqrt(v),2)+"."]};}},
+{n:"Choisir la meilleure option",lv:[3,4],f:function(R,L){var p=R.p([20,25,40,50]),Ls=R.p([100,200,300]),g=R.p([50,100,150]),G=R.p([400,500,600,800,1000]),EB=p*G/100-(100-p)*Ls/100,th=(100*g+(100-p)*Ls)/p;
+return{i:"Un candidat à un jeu a le choix. Option A : il reçoit "+g+" € à coup sûr. Option B : il gagne "+G+" € avec une probabilité de "+N(p/100)+", et perd "+Ls+" € sinon.",q:["On note X le gain algébrique avec l'option B. Donner la loi de X.","Calculer E(X).","Quelle option est la plus avantageuse en moyenne ?","Quel gain G faudrait-il proposer dans l'option B pour qu'elle soit plus intéressante que A en moyenne ?"],
+c:[tb([["xᵢ",N(-Ls),N(G)],["P(X = xᵢ)",N((100-p)/100),N(p/100)]]),"E(X) = "+N(-Ls)+" × "+N((100-p)/100)+" + "+G+" × "+N(p/100)+" = "+N(EB)+" €.",EB>g?"E(X) > "+g+" : l'option B est plus avantageuse en moyenne.":(EB===g?"E(X) = "+g+" : les options sont équivalentes en moyenne.":"E(X) &lt; "+g+" : l'option A est plus avantageuse."),N(p/100)+"G − "+N(Ls*(100-p)/100)+" > "+g+" ⇔ G > "+F(N(g+Ls*(100-p)/100),N(p/100))+" ≈ "+D(th,2)+" €."]};}}
+]},
+{n:"Algorithmique (Python)",ic:"🐍",ct:[0,2,1,4,3],T:[
+{n:"Lire un programme (boucle for)",lv:[1,2],f:function(R,L){var u0=R.i(1,5),a=R.p([2,3,-1]),b=R.n(-3,3),n=R.p([3,4]),u=[u0];for(var i=0;i<n;i++)u.push(a*u[i]+b);var ex=(a===1?"u":a+"*u")+(b<0?" - "+(-b):" + "+b);
+return{i:"On considère le programme Python :"+code(["u = "+u0,"for i in range("+n+"):","    u = "+ex,"print(u)"]),q:["Combien de fois la boucle est-elle exécutée ?","Qu'affiche ce programme ? Détailler les étapes.","Quelle suite ce programme permet-il de calculer ?"],c:["range("+n+") donne i = 0, 1, …, "+(n-1)+" : "+n+" passages.",u.map(function(x,i){return "étape "+i+" : u = "+N(x);}).join(" ; ")+". Affichage : "+u[n]+".","Le terme "+U("u",n)+" de la suite définie par "+U("u",0)+" = "+u0+" et "+U("u","n+1")+" = "+lc([[a,U("u","n")],[b,""]])+"."]};}},
+{n:"Algorithme de seuil",lv:[2,3,4],f:function(R,L){var u0=R.p([1,2,3,5]),q=R.p([2,3]),S0=R.p([100,500,1000,5000]),u=u0,n=0;while(u<=S0&&n<100){u=q*u;n++;}
+var qs=["Qu'affiche ce programme ?","Que représente le nombre affiché pour la suite "+U("u","n")+" = "+u0+" × "+q+"<sup>n</sup> ?"],cs=["La boucle s'arrête dès que u > "+S0+" : u prend les valeurs "+(function(){var t=[],v=u0;for(var k=0;k<=n;k++){t.push(v);v*=q;}return t.join(", ");})()+". Affichage : "+n+".","C'est le plus petit entier n tel que "+U("u","n")+" > "+S0+"."];
+if(L>=3){qs.push("Comment modifier le programme pour afficher aussi la valeur de ce terme ?");cs.push("Ajouter à la fin la ligne print(u). Elle affiche "+u+".");}
+return{i:"On considère le programme :"+code(["u = "+u0,"n = 0","while u &lt;= "+S0+":","    u = "+q+"*u","    n = n + 1","print(n)"]),q:qs,c:cs};}},
+{n:"Écrire une fonction Python",lv:[2,3],f:function(R,L){var u0=R.i(1,6),a=R.p([2,3,-2]),b=R.n(-4,4),ex=a+"*u"+(b<0?" - "+(-b):" + "+b),u=[u0];for(var i=0;i<4;i++)u.push(a*u[i]+b);
+var qs=["Compléter la fonction suite(n) qui renvoie "+U("u","n")+".","Que renvoie suite(3) ?"],cs=[code(["def suite(n):","    u = "+u0,"    for i in range(n):","        u = "+ex,"    return u"]),"suite(3) = "+U("u",3)+" : "+u.slice(0,4).join(" → ")+", donc "+u[3]+"."];
+if(L>=3){qs.push("Écrire une fonction liste(n) qui renvoie la liste [u₀, u₁, …, uₙ].");cs.push(code(["def liste(n):","    u = "+u0,"    L = [u]","    for i in range(n):","        u = "+ex,"        L.append(u)","    return L"]));}
+return{i:"On considère la suite définie par "+U("u",0)+" = "+u0+" et "+U("u","n+1")+" = "+lc([[a,U("u","n")],[b,""]])+"."+code(["def suite(n):","    u = ……","    for i in range(……):","        u = ……","    return u"]),q:qs,c:cs};}},
+{n:"Somme avec une boucle",lv:[2,3,4],f:function(R,L){var a=R.p([1,2,3]),b=R.i(0,3),n=R.p([5,10,20]),sm=a*n*(n-1)/2+b*n,ex=(a===1?"k":a+"*k")+(b?" + "+b:"");
+var qs=["Que calcule ce programme ? Écrire la somme avec des points de suspension.","Quelle valeur est affichée ?"],cs=["Il calcule S = "+(b?b:"0")+" + "+(a+b)+" + "+(2*a+b)+" + … + "+(a*(n-1)+b)+" (k va de 0 à "+(n-1)+").","C'est une somme de "+n+" termes d'une suite arithmétique : S = "+n+" × "+F(b+" + "+(a*(n-1)+b),2)+" = "+sm+"."];
+if(L>=4){var m=0,s=0;while(s<=1000&&m<1000){s+=a*m+b;m++;}qs.push("Écrire un programme qui affiche le plus petit n tel que la somme dépasse 1000, et donner ce n.");cs.push(code(["s = 0","k = 0","while s &lt;= 1000:","    s = s + "+ex,"    k = k + 1","print(k)"])+"Il affiche "+m+".");}
+return{i:"On considère le programme :"+code(["s = 0","for k in range("+n+"):","    s = s + "+ex,"print(s)"]),q:qs,c:cs};}},
+{n:"Listes en Python",lv:[1,2,3],f:function(R,L){var n=R.p([5,6,7]),a=R.p([2,3,-1]),b=R.i(-3,4),L1=[],L2=[];for(var k=0;k<n;k++){L1.push(a*k+b);if(k%2===0)L2.push(k*k);}var ex=(a===1?"k":a+"*k")+(b<0?" - "+(-b):(b?" + "+b:""));
+var lines=["L1 = ["+ex+" for k in range("+n+")]","L2 = [k**2 for k in range("+n+") if k % 2 == 0]"],qs=["Que contient L1 ?","Que contient L2 ?"],cs=["L1 = ["+L1.join(", ")+"].","On garde les k pairs : L2 = ["+L2.join(", ")+"]."];
+if(L>=2){qs.push("Que valent len(L1), L1[2] et L1[-1] ?");cs.push("len(L1) = "+n+" ; L1[2] = "+L1[2]+" (3ᵉ élément, l'indice commence à 0) ; L1[-1] = "+L1[n-1]+" (dernier élément).");}
+if(L>=3){var sm=0;L1.forEach(function(x){sm+=x;});qs.push("Que vaut sum(L1) ?");cs.push("sum(L1) = "+sm+".");}
+return{i:"On considère les instructions Python suivantes :"+code(lines),q:qs,c:cs};}}
+]}
 ];
-var LV=['Facile','Moyen','Difficile','Très difficile'];
-function lvOf(k){return k<=8?1:(k<=15?2:(k<=23?3:4));}
-function genEx(c,gi,seed,L){try{var g=CH[c].g[gi%CH[c].g.length];return g(mk(seed),L);}catch(e){return {t:'Exercice indisponible',q:'<p style="color:#b91c1c">Erreur dans cet exercice : '+e.message+'</p>',s:'—'};}}
-function exK(c,k){return genEx(c,k-1,hs('ex'+c+'-'+k),lvOf(k));}
-var CT_PTS=[3,5,6,3,3],CT_LV=[2,3,4,2,3];
-function ctItems(c,i){var it=[];for(var j=0;j<5;j++)it.push({pts:CT_PTS[j],ex:genEx(c,i+j,hs('ct'+c+'-'+i+'-'+j),CT_LV[j])});return it;}
-var CB_PTS=[3,3,3,3,4,4],CB_LV=[3,3,3,4,4,4];
-function cbItems(c,i){var it=[];for(var j=0;j<6;j++)it.push({pts:CB_PTS[j],ex:genEx(c,i*2+j,hs('cb'+c+'-'+i+'-'+j),CB_LV[j])});return it;}
-function bacItems(b){var r=mk(b.seed),n=[3,4,6,8][b.h-1],base=Math.floor(20/n),rem=20-base*n,it=[];
- for(var j=0;j<n;j++){var c=b.chs[j%b.chs.length];it.push({pts:base+(j>=n-rem?1:0),ex:genEx(c,ri(r,0,5),ri(r,1,1e9),j%2===0?3:4),c:c});}return it;}
 
-/* ================= INTERFACE ================= */
-var S={tab:'ex',ch:0,lv:0,view:null,bac:null,sel:[],dur:2};
-var DONE={};try{DONE=JSON.parse(localStorage.getItem('m1done')||'{}')||{};}catch(e){DONE={};}
-function saveDone(){try{localStorage.setItem('m1done',JSON.stringify(DONE));}catch(e){}}
-var TM={left:3600,id:null};
-function fmt(s){var m=Math.floor(s/60),x=s%60;return (m<10?'0':'')+m+':'+(x<10?'0':'')+x;}
-function tReset(min){if(TM.id){clearInterval(TM.id);TM.id=null;}TM.left=min*60;}
-function tStart(){var b=document.getElementById('tmb');if(TM.id){clearInterval(TM.id);TM.id=null;if(b)b.innerHTML='▶ Reprendre';return;}
- TM.id=setInterval(function(){TM.left--;var e=document.getElementById('tm');if(e)e.innerHTML=fmt(Math.max(TM.left,0));if(TM.left<=0){clearInterval(TM.id);TM.id=null;alert('⏰ Temps écoulé !');}},1000);if(b)b.innerHTML='⏸ Pause';}
-function tg(id){var e=document.getElementById(id);if(e)e.classList.toggle('show');}
-function showAll(){var els=document.querySelectorAll('.sol'),hid=false,i;for(i=0;i<els.length;i++)if(!els[i].classList.contains('show'))hid=true;for(i=0;i<els.length;i++){if(hid)els[i].classList.add('show');else els[i].classList.remove('show');}}
-function goTab(t){S.tab=t;S.view=null;tReset(60);render();window.scrollTo(0,0);}
-function setCh(i){S.ch=i;S.view=null;render();}
-function setLv(i){S.lv=i;render();}
-function back(){S.view=null;tReset(60);render();window.scrollTo(0,0);}
-function openEx(k){S.view={k:k};render();window.scrollTo(0,0);}
-function openCt(k){S.view={k:k};tReset(60);render();window.scrollTo(0,0);}
-function openCb(k){S.view={k:k};tReset(120);render();window.scrollTo(0,0);}
-function tgDone(key){if(DONE[key])delete DONE[key];else DONE[key]=1;saveDone();render();}
-function selAll(v){for(var i=0;i<CH.length;i++)S.sel[i]=v;render();}
-function genBac(){var chs=[];for(var i=0;i<CH.length;i++)if(S.sel[i])chs.push(i);if(!chs.length){alert('Coche au moins un chapitre.');return;}
- var d=document.getElementById('dur');S.dur=d?parseInt(d.value,10):2;S.bac={chs:chs,h:S.dur,seed:Math.floor(Math.random()*1e9)};tReset(S.dur*60);render();}
-function chips(){var h='<div class="chips noprint">';for(var i=0;i<CH.length;i++)h+='<button class="chip'+(S.ch===i?' on':'')+'" onclick="setCh('+i+')">'+CH[i].ic+' '+CH[i].n+'</button>';return h+'</div>';}
-function toolbar(){return '<div class="top noprint box"><span class="timer" id="tm">'+fmt(Math.max(TM.left,0))+'</span><span><button class="btn" id="tmb" onclick="tStart()">'+(TM.id?'⏸ Pause':'▶ Lancer le chrono')+'</button><button class="btn g" onclick="showAll()">Afficher / masquer tout le corrigé</button><button class="btn g" onclick="window.print()">🖨 Imprimer</button></span></div>';}
-function paper(title,sub,dur,items){
- var h='<div class="paper"><div class="head"><div class="row"><span>Nom et prénom : ……………………………</span><span>Classe : ……</span></div><h2>'+title+'</h2><div>'+sub+'</div><div>Durée : '+dur+' — Calculatrice autorisée — Note sur 20 points</div></div>';
- for(var j=0;j<items.length;j++){var it=items[j];h+='<div class="ex"><h4>Exercice '+(j+1)+' ('+it.pts+' points) — '+it.ex.t+'</h4>'+it.ex.q+'<button class="btn g noprint" onclick="tg(\'s'+j+'\')">Voir la correction</button><div class="sol" id="s'+j+'"><b>Correction</b>'+it.ex.s+'</div></div>';}
- return h+'</div>';}
-function vExList(){var c=S.ch,h=chips()+'<h2>'+CH[c].ic+' '+CH[c].n+' — Exercices</h2>',d=0,k;
- for(k=1;k<=30;k++)if(DONE[c+'-'+k])d++;
- h+='<div class="mut">'+d+' / 30 exercices faits</div><div class="bar"><i style="width:'+Math.round(d/30*100)+'%"></i></div><div class="chips">';
- var lab=['Tous'].concat(LV);for(var i=0;i<lab.length;i++)h+='<button class="chip'+(S.lv===i?' on':'')+'" onclick="setLv('+i+')">'+lab[i]+'</button>';
- h+='</div><div class="grid">';
- for(k=1;k<=30;k++){var L=lvOf(k);if(S.lv&&S.lv!==L)continue;var e=exK(c,k);
-  h+='<div class="card" onclick="openEx('+k+')">'+(DONE[c+'-'+k]?'<span class="done">✓</span>':'')+'<b>Exercice '+k+'</b><div class="mut">'+e.t+'</div><span class="badge l'+L+'">'+LV[L-1]+'</span></div>';}
- return h+'</div>';}
-function vEx(){var c=S.ch,k=S.view.k,L=lvOf(k),e=exK(c,k),key=c+'-'+k;
- var h='<div class="top noprint"><button class="btn g" onclick="back()">← Retour à la liste</button><span><button class="btn g" '+(k>1?'onclick="openEx('+(k-1)+')"':'disabled')+'>◀</button> <b>'+k+' / 30</b> <button class="btn g" '+(k<30?'onclick="openEx('+(k+1)+')"':'disabled')+'>▶</button></span></div>';
- h+='<div class="paper"><div class="mut">'+CH[c].ic+' '+CH[c].n+' · <span class="badge l'+L+'">'+LV[L-1]+'</span></div><h3>Exercice '+k+' — '+e.t+'</h3>'+e.q;
- h+='<div class="noprint"><button class="btn" onclick="tg(\'s0\')">Voir la correction</button><button class="btn '+(DONE[key]?'ok':'g')+'" onclick="tgDone(\''+key+'\')">'+(DONE[key]?'✓ Fait':'Marquer comme fait')+'</button></div><div class="sol" id="s0"><b>Correction</b>'+e.s+'</div></div>';
- return h;}
-function vCtList(){var c=S.ch,h=chips()+'<h2>'+CH[c].ic+' '+CH[c].n+' — Contrôles</h2><p class="mut">30 contrôles de 1 heure, tous construits sur le modèle de l’interrogation écrite : 5 exercices (3 + 5 + 6 + 3 + 3 points = 20 points).</p><div class="grid">';
- for(var k=1;k<=30;k++){var it=ctItems(c,k-1);h+='<div class="card" onclick="openCt('+k+')"><b>Contrôle n°'+k+'</b><div class="mut">'+it.map(function(x){return x.ex.t;}).join(' · ')+'</div><span class="badge l3">1 h · 20 pts</span></div>';}
- return h+'</div>';}
-function vCt(){var c=S.ch,k=S.view.k;return '<div class="top noprint"><button class="btn g" onclick="back()">← Retour</button></div>'+toolbar()+paper('Contrôle n°'+k,CH[c].n,'1 heure',ctItems(c,k-1));}
-function vCbList(){var c=S.ch,h=chips()+'<h2>'+CH[c].ic+' '+CH[c].n+' — Contrôles blancs</h2><p class="mut">5 contrôles blancs de 2 heures sur tout le chapitre (6 exercices, 20 points).</p><div class="grid">';
- for(var k=1;k<=5;k++){var it=cbItems(c,k-1);h+='<div class="card" onclick="openCb('+k+')"><b>Contrôle blanc n°'+k+'</b><div class="mut">'+it.map(function(x){return x.ex.t;}).join(' · ')+'</div><span class="badge l4">2 h · 20 pts</span></div>';}
- return h+'</div>';}
-function vCb(){var c=S.ch,k=S.view.k;return '<div class="top noprint"><button class="btn g" onclick="back()">← Retour</button></div>'+toolbar()+paper('Contrôle blanc n°'+k,CH[c].n,'2 heures',cbItems(c,k-1));}
-function vBac(){var h='<h2>🎓 Révision / Bac blanc</h2><p class="mut">Coche les chapitres à réviser, choisis la durée, puis génère un sujet noté sur 20 avec son corrigé complet.</p><div class="box noprint">';
- for(var i=0;i<CH.length;i++)h+='<label class="ck"><input type="checkbox" '+(S.sel[i]?'checked':'')+' onchange="S.sel['+i+']=this.checked"> '+CH[i].ic+' '+CH[i].n+'</label>';
- h+='<p><button class="btn g" onclick="selAll(true)">Tout cocher</button><button class="btn g" onclick="selAll(false)">Tout décocher</button></p><p>Durée : <select id="dur">';
- for(var x=1;x<=4;x++)h+='<option value="'+x+'"'+(S.dur===x?' selected':'')+'>'+x+' h</option>';
- h+='</select> <button class="btn" onclick="genBac()">✨ Générer un sujet</button></p></div>';
- if(S.bac){var names=S.bac.chs.map(function(c){return CH[c].n;}).join(' — ');h+=toolbar()+paper('Bac blanc — Sujet n°'+(S.bac.seed%10000),names,S.bac.h+' heure'+(S.bac.h>1?'s':''),bacItems(S.bac));}
- return h;}
-function render(){
- try{var h;
-  if(S.tab==='ex')h=S.view?vEx():vExList();
-  else if(S.tab==='ct')h=S.view?vCt():vCtList();
-  else if(S.tab==='cb')h=S.view?vCb():vCbList();
-  else h=vBac();
-  document.getElementById('app').innerHTML=h;
-  var ids={ex:'t-ex',ct:'t-ct',cb:'t-cb',bac:'t-bac'};
-  for(var t in ids){var b=document.getElementById(ids[t]);if(b)b.className=(S.tab===t?'on':'');}
- }catch(e){
-  var er=document.getElementById('err');
-  if(er){er.style.display='block';er.innerHTML+='<b>Erreur :</b> '+e.message+'<br>';}
-  var ap=document.getElementById('app');if(ap)ap.innerHTML='<p>Une erreur empêche l’affichage. Envoie une capture du cadre rouge.</p>';
- }
-}
-render();
+/* ---------- Génération ---------- */
+function lvOf(i){return i<8?1:(i<15?2:(i<23?3:4));}
+function cands(ch,L){var r=[];CH[ch].T.forEach(function(t,i){if(t.lv.indexOf(L)>=0)r.push(i);});return r.length?r:[0];}
+function exTi(ch,i){var c=cands(ch,lvOf(i));return c[Math.floor(i/1)%c.length];}
+function mkE(ch,ti,R,L){var t=CH[ch].T[ti];try{var e=t.f(R,L);e.t=t.n;return e;}catch(err){return{t:t.n,i:"<em>Cet exercice n'a pas pu être généré ("+err.message+").</em>",q:[],c:[]};}}
+function genEx(ch,i){var L=lvOf(i),R=mk(ch*7919+i*104729+17),e=mkE(ch,exTi(ch,i),R,L);e.L=L;return e;}
+function genCt(ch,k){var R=mk(50021+ch*1000+k*37),pts=[3,5,6,3,3];return CH[ch].ct.map(function(ti,j){var e=mkE(ch,ti,R,3);e.pts=pts[j];return e;});}
+function dist(n){var b=Math.floor(20/n),r=20-b*n,a=[];for(var i=0;i<n;i++)a.push(b+(i<r?1:0));return a;}
+function genCb(ch,k){var R=mk(90031+ch*1000+k*53),T=CH[ch].T,ps=dist(T.length);return T.map(function(t,j){var e=mkE(ch,j,R,4);e.pts=ps[j];return e;});}
+function genRv(){var R=mk(ST.rv.seed),chs=[],c;for(c=0;c<CH.length;c++)if(ST.rv.sel[c])chs.push(c);var max={1:4,2:6,3:8,4:10}[ST.rv.dur],list=chs.slice();
+for(var i=list.length-1;i>0;i--){var j=Math.floor(R.f()*(i+1)),t=list[i];list[i]=list[j];list[j]=t;}if(list.length>max)list=list.slice(0,max);var k=0;while(list.length<max&&k<chs.length){list.push(chs[k]);k++;}list.sort(function(a,b){return a-b;});
+var used={},ps=dist(list.length);return list.map(function(c,j){var cs=[];CH[c].T.forEach(function(t,ti){if((t.lv.indexOf(3)>=0||t.lv.indexOf(4)>=0)&&!used[c+"_"+ti])cs.push(ti);});if(!cs.length)cs=[0];var ti=R.p(cs);used[c+"_"+ti]=1;var e=mkE(c,ti,R,4);e.pts=ps[j];e.ch=CH[c].ic+" "+CH[c].n;return e;});}
+
+/* ---------- Interface ---------- */
+var ST={tab:"ex",ch:0,view:null,lv:0,rv:{sel:{},dur:2,seed:1}},TM={id:null,left:0};
+function sg(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function ss(k,v){try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k);}catch(e){}}
+function dk(ch,i){return "mp1_done_"+ch+"_"+i;}
+function stopT(){if(TM.id){clearInterval(TM.id);TM.id=null;}}
+function fmtT(s){var m=Math.floor(s/60),x=s%60;return(m<10?"0":"")+m+":"+(x<10?"0":"")+x;}
+function chips(){var h="<div class='chips'>";CH.forEach(function(c,i){h+="<button class='chip"+(i===ST.ch?" on":"")+"' data-a='ch' data-v='"+i+"'>"+c.ic+" "+c.n+"</button>";});return h+"</div>";}
+function exHtml(e,k,pts){var id="s"+k,h="<div class='exo'><h3>Exercice "+(k+1)+(pts?" ("+pts+" points)":"")+" — "+e.t+"</h3>";if(e.ch)h+="<div class='tag'>"+e.ch+"</div>";h+="<div class='en'>"+e.i+"</div><ol class='qs'>";e.q.forEach(function(q){h+="<li>"+q+"</li>";});h+="</ol><button class='btn sec' data-a='sol' data-v='"+id+"'>👁 Voir la correction</button><div class='sol' id='"+id+"'><h4>Correction</h4><ol class='qs'>";e.c.forEach(function(c){h+="<li>"+c+"</li>";});return h+"</ol></div></div>";}
+function paper(title,sub,body,min){return "<div class='paper'><div class='phead'><span>Nom et prénom : ……………………………</span><span>Classe : ………</span></div><div class='ptitle'><h1>"+title+"</h1><div>"+sub+"</div></div>"+body+"</div>";}
+function tools(min,extra){var h="<div class='tools'><button class='btn sec' data-a='back'>← Retour</button>"+(extra||"")+"<button class='btn sec' data-a='all'>✅ Tout le corrigé</button><button class='btn sec' data-a='print'>🖨 Imprimer</button>";if(min){TM.left=min*60;h+="<button class='btn warn' data-a='timer' id='tbtn'>▶ Chrono</button><span class='timer' id='tm'>"+fmtT(TM.left)+"</span>";}return h+"</div>";}
+function listPage(){var c=CH[ST.ch],h="";
+if(ST.tab==="ex"){var done=0,cards="";for(var i=0;i<30;i++){var L=lvOf(i),d=sg(dk(ST.ch,i));if(d)done++;if(ST.lv&&ST.lv!==L)continue;cards+="<div class='card' data-a='open' data-v='"+i+"'>"+(d?"<span class='done'>✓</span>":"")+"<span class='badge b"+L+"'>"+LVN[L]+"</span><div class='t'>Exercice "+(i+1)+"</div><div class='s'>"+c.T[exTi(ST.ch,i)].n+"</div></div>";}
+h+="<h2>"+c.ic+" "+c.n+" — Exercices</h2><div class='muted'>Progression : "+done+" / 30 exercices faits</div><div class='bar'><div style='width:"+(done/30*100)+"%'></div></div><div class='filters'>";["Tous","Facile","Moyen","Difficile","Très difficile"].forEach(function(n,i){h+="<button class='btn "+(ST.lv===i?"":"sec")+"' data-a='lv' data-v='"+i+"'>"+n+"</button>";});h+="</div><div class='grid'>"+cards+"</div>";}
+else if(ST.tab==="ct"){h+="<h2>"+c.ic+" "+c.n+" — Contrôles</h2><p class='muted'>30 contrôles construits comme une interrogation écrite : 5 exercices (3 + 5 + 6 + 3 + 3 points), durée 1 heure, note sur 20.</p><div class='grid'>";for(var k=0;k<30;k++)h+="<div class='card' data-a='open' data-v='"+k+"'><span class='badge b0'>⏱ 1 h · 20 pts</span><div class='t'>Contrôle n°"+(k+1)+"</div><div class='s'>5 exercices · niveau interrogation écrite</div></div>";h+="</div>";}
+else if(ST.tab==="cb"){h+="<h2>"+c.ic+" "+c.n+" — Contrôles blancs</h2><p class='muted'>5 contrôles blancs complets de 2 heures sur tout le chapitre, au niveau le plus exigeant.</p><div class='grid'>";for(var b=0;b<5;b++)h+="<div class='card' data-a='open' data-v='"+b+"'><span class='badge b4'>⏱ 2 h · 20 pts</span><div class='t'>Contrôle blanc n°"+(b+1)+"</div><div class='s'>"+c.T.length+" exercices · tout le chapitre</div></div>";h+="</div>";}
+return chips()+h;}
+function rvPage(){var n=0,h="<h2>🎓 Révision / Bac blanc</h2><div class='box'><b>1. Choisis les chapitres</b><div style='margin:8px 0'><button class='btn sec' data-a='rvall' data-v='1'>Tout sélectionner</button><button class='btn sec' data-a='rvall' data-v='0'>Tout désélectionner</button></div><div class='chips' style='flex-wrap:wrap'>";CH.forEach(function(c,i){if(ST.rv.sel[i])n++;h+="<button class='chip"+(ST.rv.sel[i]?" on":"")+"' data-a='rvc' data-v='"+i+"'>"+c.ic+" "+c.n+"</button>";});
+h+="</div></div><div class='box'><b>2. Choisis la durée</b><div style='margin-top:8px'>";[1,2,3,4].forEach(function(d){h+="<button class='btn "+(ST.rv.dur===d?"":"sec")+"' data-a='dur' data-v='"+d+"'>"+d+" h</button>";});
+var max={1:4,2:6,3:8,4:10}[ST.rv.dur];h+="</div><p class='muted'>"+n+" chapitre(s) choisi(s) · "+Math.min(max,Math.min(2*n,Math.max(n,max)))+" exercices au maximum · note sur 20.</p><button class='btn ok' data-a='gen'"+(n?"":" disabled")+">✨ Créer le sujet</button></div>";return h;}
+function viewPage(){var v=ST.view,c=CH[ST.ch],h="";
+if(v.k==="ex"){var e=genEx(ST.ch,v.i),d=sg(dk(ST.ch,v.i)),ex="<button class='btn sec' data-a='nav' data-v='-1'"+(v.i>0?"":" disabled")+">◀</button><button class='btn sec' data-a='nav' data-v='1'"+(v.i<29?"":" disabled")+">▶</button><button class='btn "+(d?"ok":"sec")+"' data-a='done'>"+(d?"✓ Fait":"Marquer comme fait")+"</button>";h=tools(0,ex)+paper("Exercice "+(v.i+1),c.ic+" "+c.n+" · <span class='badge b"+e.L+"'>"+LVN[e.L]+"</span>",exHtml(e,0,0));}
+else if(v.k==="ct"){var es=genCt(ST.ch,v.i),b="";es.forEach(function(e,j){b+=exHtml(e,j,e.pts);});h=tools(60)+paper("Contrôle n°"+(v.i+1)+" — "+c.n,"Durée : 1 heure · Calculatrice autorisée · Note sur 20 points<br>Niveau : interrogation écrite",b);}
+else if(v.k==="cb"){var es2=genCb(ST.ch,v.i),b2="";es2.forEach(function(e,j){b2+=exHtml(e,j,e.pts);});h=tools(120)+paper("Contrôle blanc n°"+(v.i+1)+" — "+c.n,"Durée : 2 heures · Calculatrice autorisée · Note sur 20 points",b2);}
+else if(v.k==="rv"){var es3=genRv(),b3="";es3.forEach(function(e,j){b3+=exHtml(e,j,e.pts);});h=tools(ST.rv.dur*60,"<button class='btn' data-a='gen'>🔄 Nouveau sujet</button>")+paper("Bac blanc de révision","Durée : "+ST.rv.dur+" h · Calculatrice autorisée · Note sur 20 points",b3);}
+return h;}
+function render(){stopT();var tabs=document.querySelectorAll("#tabs button");for(var i=0;i<tabs.length;i++)tabs[i].className=tabs[i].getAttribute("data-v")===ST.tab?"on":"";
+var h;if(ST.view)h=viewPage();else if(ST.tab==="rv")h=rvPage();else h=listPage();document.getElementById("app").innerHTML=h;}
+function tick(){TM.left--;var el=document.getElementById("tm");if(el)el.textContent=TM.left>0?fmtT(TM.left):"Temps écoulé !";if(TM.left<=0)stopT();}
+function act(a,v,t){
+if(a==="tab"){ST.tab=v;ST.view=null;ST.lv=0;render();window.scrollTo(0,0);}
+else if(a==="ch"){ST.ch=+v;render();}
+else if(a==="lv"){ST.lv=+v;render();}
+else if(a==="open"){ST.view={k:ST.tab,i:+v};render();window.scrollTo(0,0);}
+else if(a==="back"){ST.view=null;render();window.scrollTo(0,0);}
+else if(a==="sol"){var el=document.getElementById(v);if(el){el.classList.toggle("show");t.textContent=el.classList.contains("show")?"🙈 Masquer la correction":"👁 Voir la correction";}}
+else if(a==="all"){var s=document.querySelectorAll(".sol");for(var i=0;i<s.length;i++)s[i].classList.add("show");}
+else if(a==="print"){window.print();}
+else if(a==="done"){var k=dk(ST.ch,ST.view.i);ss(k,sg(k)?null:"1");render();}
+else if(a==="nav"){var n=ST.view.i+(+v);if(n>=0&&n<30){ST.view.i=n;render();window.scrollTo(0,0);}}
+else if(a==="timer"){if(TM.id){stopT();t.textContent="▶ Reprendre";}else if(TM.left>0){TM.id=setInterval(tick,1000);t.textContent="⏸ Pause";}}
+else if(a==="rvc"){ST.rv.sel[v]=!ST.rv.sel[v];render();}
+else if(a==="rvall"){for(var c=0;c<CH.length;c++)ST.rv.sel[c]=v==="1";render();}
+else if(a==="dur"){ST.rv.dur=+v;render();}
+else if(a==="gen"){ST.rv.seed=Math.floor(Math.random()*1e9);ST.view={k:"rv",i:0};render();window.scrollTo(0,0);}}
+function showErr(e){var b=document.getElementById("err");b.style.display="block";b.textContent="Erreur : "+(e&&e.message?e.message:e);}
+document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document&&!(t.getAttribute&&t.getAttribute("data-a")))t=t.parentNode;if(!t||t===document)return;if(t.disabled)return;try{act(t.getAttribute("data-a"),t.getAttribute("data-v"),t);}catch(err){showErr(err);}});
+try{render();}catch(e){showErr(e);}
 </script>
-<footer style="text-align:center;color:#6b6f8e;font-size:14px;padding:30px 10px">Maths Première – exercices générés automatiquement avec corrigés détaillés.</footer>
-<script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="ff158454c494ed7f810bee30-|49" defer></script></body>
+<script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="c0659fde5dbbc287d71c85ba-|49" defer></script></body>
 </html>
